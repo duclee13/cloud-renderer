@@ -254,43 +254,78 @@ export const CoralReefStage: React.FC<CoralReefStageProps> = ({
         </>
       )}
 
-      {/* BEAT 33 (BURROW_MOLT): Hero sealing cave opening with coral pebbles before molting */}
+      {/* BEAT 33 (BURROW_MOLT): Hero stacking coral stones high to seal ~85% of cave entrance! */}
       {detail === "MANTIS_REEF_B33_SEAL_BURROW" && (
         <>
           <CuteMantisShrimp x={840} y={784} scale={1.34} frame={frame} pose="idle" accessory="headband_red" />
-          {/* Stack of coral pebbles sealing the right-hand burrow entrance */}
-          <g id="mantis-b33-burrow-stones" stroke={INK} strokeWidth={4}>
-            <ellipse cx={1360} cy={768} rx={58} ry={34} fill="#A8A29E" />
-            <ellipse cx={1455} cy={772} rx={64} ry={36} fill="#78716C" />
-            <ellipse cx={1408} cy={722} rx={54} ry={32} fill="#D6D3D1" />
-            <ellipse cx={1485} cy={712} rx={48} ry={30} fill="#A8A29E" />
-            <ellipse cx={1436} cy={666} rx={46} ry={28} fill="#78716C" />
+          {/* Tall interlocking coral-stone barricade sealing ~85% of archway (y=776 up to y=395, leaving narrow top slit!) */}
+          <g id="mantis-burrow-rock-barricade" stroke={INK} strokeWidth={4.5}>
+            {/* Row 1 (base) */}
+            <ellipse cx={1330} cy={768} rx={68} ry={38} fill="#A8A29E" />
+            <ellipse cx={1455} cy={770} rx={76} ry={40} fill="#78716C" />
+            <ellipse cx={1580} cy={768} rx={74} ry={38} fill="#A8A29E" />
+            <ellipse cx={1675} cy={766} rx={58} ry={36} fill="#78716C" />
+            {/* Row 2 */}
+            <ellipse cx={1355} cy={704} rx={72} ry={38} fill="#D6D3D1" />
+            <ellipse cx={1485} cy={700} rx={76} ry={40} fill="#A8A29E" />
+            <ellipse cx={1612} cy={702} rx={72} ry={38} fill="#78716C" />
+            {/* Row 3 */}
+            <ellipse cx={1360} cy={636} rx={68} ry={38} fill="#78716C" />
+            <ellipse cx={1488} cy={632} rx={78} ry={40} fill="#D6D3D1" />
+            <ellipse cx={1615} cy={634} rx={70} ry={38} fill="#A8A29E" />
+            {/* Row 4 */}
+            <ellipse cx={1375} cy={568} rx={68} ry={38} fill="#A8A29E" />
+            <ellipse cx={1500} cy={562} rx={76} ry={40} fill="#78716C" />
+            <ellipse cx={1618} cy={566} rx={68} ry={36} fill="#D6D3D1" />
+            {/* Row 5 */}
+            <ellipse cx={1395} cy={498} rx={68} ry={38} fill="#D6D3D1" />
+            <ellipse cx={1515} cy={494} rx={74} ry={38} fill="#A8A29E" />
+            <ellipse cx={1622} cy={498} rx={62} ry={34} fill="#78716C" />
+            {/* Row 6 (seals ~85% up to y=395; leaves narrow top peep slit y=280..385!) */}
+            <ellipse cx={1425} cy={432} rx={68} ry={36} fill="#78716C" />
+            <ellipse cx={1545} cy={430} rx={72} ry={36} fill="#A8A29E" />
+            <ellipse cx={1635} cy={436} rx={54} ry={32} fill="#D6D3D1" />
           </g>
         </>
       )}
 
-      {/* BEAT 35 (BURROW_MOLT): Vulnerable soft post-molt hero hiding still while predator shadow glides outside! */}
+      {/* BEAT 35 (BURROW_MOLT): Predator shadow gliding outside narrow top slit BEHIND the sealed 85% rock wall! */}
       {detail === "MANTIS_REEF_B35_PREDATOR_PASS" && (() => {
-        const predX = interpolate(activeLocal, [0, safeDur], [1340, 1660], {
+        const predX = interpolate(activeLocal, [0, safeDur], [1345, 1655], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         });
         return (
           <>
-            {/* Dark predatory fish silhouette passing outside the sealed rocky opening */}
-            <g transform={`translate(${predX.toFixed(1)}, 470)`} opacity={0.72}>
+            {/* Dark predatory fish silhouette gliding safely OUTSIDE the top peep slit (behind rock wall!) */}
+            <g transform={`translate(${predX.toFixed(1)}, 342)`} opacity={0.78}>
               <path
-                d="M -140,0 C -85,-48 35,-54 115,-8 L 165,-42 L 152,0 L 165,42 L 115,8 C 35,54 -85,48 -140,0 Z"
+                d="M -125,0 C -75,-38 30,-42 100,-6 L 145,-34 L 134,0 L 145,34 L 100,6 C 30,42 -75,38 -125,0 Z"
                 fill="#020617"
               />
-              <circle cx={-95} cy={-8} r={7} fill="#EF4444" />
+              <circle cx={-82} cy={-6} r={6} fill="#EF4444" />
             </g>
-            {/* Sealed coral rocks */}
-            <g stroke={INK} strokeWidth={4}>
-              <ellipse cx={1360} cy={768} rx={58} ry={34} fill="#A8A29E" />
-              <ellipse cx={1455} cy={772} rx={64} ry={36} fill="#78716C" />
-              <ellipse cx={1408} cy={722} rx={54} ry={32} fill="#D6D3D1" />
-              <ellipse cx={1436} cy={666} rx={46} ry={28} fill="#78716C" />
+            {/* Full 85%-Height Sealed Coral-Rock Barricade blocking the doorway! */}
+            <g id="mantis-burrow-rock-barricade" stroke={INK} strokeWidth={4.5}>
+              <ellipse cx={1330} cy={768} rx={68} ry={38} fill="#A8A29E" />
+              <ellipse cx={1455} cy={770} rx={76} ry={40} fill="#78716C" />
+              <ellipse cx={1580} cy={768} rx={74} ry={38} fill="#A8A29E" />
+              <ellipse cx={1675} cy={766} rx={58} ry={36} fill="#78716C" />
+              <ellipse cx={1355} cy={704} rx={72} ry={38} fill="#D6D3D1" />
+              <ellipse cx={1485} cy={700} rx={76} ry={40} fill="#A8A29E" />
+              <ellipse cx={1612} cy={702} rx={72} ry={38} fill="#78716C" />
+              <ellipse cx={1360} cy={636} rx={68} ry={38} fill="#78716C" />
+              <ellipse cx={1488} cy={632} rx={78} ry={40} fill="#D6D3D1" />
+              <ellipse cx={1615} cy={634} rx={70} ry={38} fill="#A8A29E" />
+              <ellipse cx={1375} cy={568} rx={68} ry={38} fill="#A8A29E" />
+              <ellipse cx={1500} cy={562} rx={76} ry={40} fill="#78716C" />
+              <ellipse cx={1618} cy={566} rx={68} ry={36} fill="#D6D3D1" />
+              <ellipse cx={1395} cy={498} rx={68} ry={38} fill="#D6D3D1" />
+              <ellipse cx={1515} cy={494} rx={74} ry={38} fill="#A8A29E" />
+              <ellipse cx={1622} cy={498} rx={62} ry={34} fill="#78716C" />
+              <ellipse cx={1425} cy={432} rx={68} ry={36} fill="#78716C" />
+              <ellipse cx={1545} cy={430} rx={72} ry={36} fill="#A8A29E" />
+              <ellipse cx={1635} cy={436} rx={54} ry={32} fill="#D6D3D1" />
             </g>
             {/* Pale vulnerable post-molt hero crouched silently inside */}
             <CuteMantisShrimp x={760} y={786} scale={1.3} frame={frame} pose="soft" hideEmotionBadge={true} accessory="headband_red" />
@@ -298,13 +333,19 @@ export const CoralReefStage: React.FC<CoralReefStageProps> = ({
         );
       })()}
 
-      {/* BEAT 38 (REEF_SUNLIT): Territorial 1v1 Duel! Protagonist (headband_red) vs Rival (STRICTLY accessory="none"!) */}
+      {/* BEAT 38 (REEF_SUNLIT): Territorial Tail-Duel! Protagonist (headband_red) punches directly into Rival's curved armored tail shield (accessory="none")! */}
       {detail === "MANTIS_REEF_B38_RIVAL_DUEL" && (
         <>
-          <CuteMantisShrimp x={720} y={788} scale={1.32} frame={frame} pose="punch" accessory="headband_red" />
-          <CuteMantisShrimp x={1230} y={788} scale={1.32} flipX={true} frame={frame + 17} pose="cocked" accessory="none" />
-          {/* Crisp central impact clash spark */}
-          <g transform="translate(970, 695)">
+          <CuteMantisShrimp x={755} y={788} scale={1.32} frame={frame} pose="punch" accessory="headband_red" />
+          {/* Rival facing RIGHT (flipX=false) presenting armored telson tail toward protagonist's punch! */}
+          <CuteMantisShrimp x={1225} y={788} scale={1.32} flipX={false} frame={frame + 17} pose="idle" accessory="none" />
+          {/* Curved Emerald Armored Tail Shield on Rival's rear absorbing protagonist's strike (seamless bridge into Beat 39!) */}
+          <g id="mantis-b38-rival-tail-shield" transform="translate(1062, 742)" stroke={INK} strokeWidth={4.5} strokeLinejoin="round">
+            <path d="M -22,-54 C 34,-50 62,-22 62,0 C 62,22 34,50 -22,54 C 4,34 4,-34 -22,-54 Z" fill="#10B981" />
+            <path d="M -4,-38 C 28,-32 42,-14 42,0 C 42,14 28,32 -4,38" fill="none" stroke="#A7F3D0" strokeWidth={6} strokeLinecap="round" />
+          </g>
+          {/* Crisp impact clash spark right at club-to-tail contact point! */}
+          <g transform="translate(1018, 740)">
             <polygon
               points="0,-54 12,-14 52,-22 18,6 44,44 6,20 -14,54 -18,14 -54,18 -20,-8 -42,-44 -8,-18"
               fill="#FEF08A"
@@ -364,10 +405,50 @@ export const CoralReefStage: React.FC<CoralReefStageProps> = ({
         <CuteMantisShrimp x={880} y={786} scale={1.52} frame={frame} pose="idle" swivelEyes={true} hideEmotionBadge={true} accessory="headband_red" />
       )}
 
-      {/* BEAT 52 (DEEP_TWILIGHT): Wide serene coral reef vista with tiny glowing protagonist */}
-      {detail === "MANTIS_REEF_B52_OCEAN_MYSTERY" && (
-        <CuteMantisShrimp x={860} y={786} scale={0.98} frame={frame} pose="idle" hideEmotionBadge={true} accessory="headband_red" />
-      )}
+      {/* BEAT 52 (DEEP_TWILIGHT): Distinct Wide Pull-Back Vista (scale ~0.92) + Twilight Light Shafts + Rising Bioluminescent Motes! */}
+      {detail === "MANTIS_REEF_B52_OCEAN_MYSTERY" && (() => {
+        const vistaScale = interpolate(activeLocal, [0, safeDur], [0.95, 0.90], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        return (
+          <g id="mantis-b52-wide-vista">
+            {/* 4 Luminous Diagonal Twilight Ocean Light Shafts streaming from surface */}
+            <g opacity={0.18} stroke="none">
+              <polygon points="180,0 410,0 130,840 -40,840" fill="#7DD3FC" />
+              <polygon points="620,0 890,0 560,840 320,840" fill="#BAE6FD" />
+              <polygon points="1120,0 1380,0 1050,840 820,840" fill="#C4B5FD" />
+              <polygon points="1540,0 1790,0 1500,840 1280,840" fill="#7DD3FC" />
+            </g>
+            {/* 12 Rising Bioluminescent Deep-Sea Motes drifting softly upward */}
+            <g id="mantis-b52-bioluminescent-motes" stroke="none">
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((mi) => {
+                const mx = 190 + mi * 142 + Math.sin(frame * 0.05 + mi * 1.1) * 18;
+                const my = 760 - ((frame * 1.8 + mi * 58) % 540);
+                const r = 4 + (mi % 3) * 2.5;
+                const col = mi % 3 === 0 ? "#FEF08A" : mi % 3 === 1 ? "#38BDF8" : "#C084FC";
+                return (
+                  <g key={mi}>
+                    <circle cx={mx} cy={my} r={r * 2.4} fill={col} opacity={0.16} />
+                    <circle cx={mx} cy={my} r={r} fill={col} opacity={0.82} />
+                  </g>
+                );
+              })}
+            </g>
+            {/* Pulled-back Distant Coral Silhouette Ridge + Small Peaceful Hero Gazing Out */}
+            <g transform={`translate(960, 760) scale(${vistaScale.toFixed(3)}) translate(-960, -760)`}>
+              <path
+                d="M 1180,775 C 1220,665 1350,620 1480,670 C 1560,700 1620,740 1660,778 Z"
+                fill="#1E293B"
+                opacity={0.75}
+                stroke={INK}
+                strokeWidth={4}
+              />
+              <CuteMantisShrimp x={640} y={786} scale={0.84} frame={frame} pose="idle" hideEmotionBadge={true} accessory="headband_red" />
+            </g>
+          </g>
+        );
+      })()}
     </g>
   );
 };

@@ -1410,7 +1410,7 @@ test("V24 #10: Episode 13 Mantis Shrimp (62 beats ANIMAL_POV, CuteMantisShrimp, 
     "MANTIS_JELLY_TEASER",
   ]);
   const expectedHiddenHorizonExplainerBeats = new Set([
-    "b20", "b22", "b24", "b27", "b36", "b39", "b40", "b41",
+    "b20", "b22", "b24", "b27", "b36", "b37", "b39", "b40", "b41",
     "b44", "b48", "b49", "b53", "b54", "b55", "b57", "b58", "b59",
   ]);
   const seenVisuals = new Set<string>();
@@ -1449,9 +1449,16 @@ test("V24 #10: Episode 13 Mantis Shrimp (62 beats ANIMAL_POV, CuteMantisShrimp, 
       assert.ok(beat.reefEnv, `${beat.id} specifies reefEnv`);
       seenEnvs.add(beat.reefEnv!);
       assert.ok(svg.includes('id="stage-coral-reef"'), `${beat.id} renders CoralReefStage`);
+      if (beat.id === "b33" || beat.id === "b35") {
+        assert.ok(svg.includes('id="mantis-burrow-rock-barricade"'), `${beat.id} renders tall 85% sealed coral rock barricade`);
+      }
       if (beat.id === "b38") {
         const hbCount = (svg.match(/id="animal-accessory-headband_red"/g) || []).length;
         assert.equal(hbCount, 1, "Beat 38 rival duel must render headband_red ONLY on protagonist (rival accessory='none')");
+        assert.ok(svg.includes('id="mantis-b38-rival-tail-shield"'), "Beat 38 rival presents armored tail shield into protagonist punch");
+      }
+      if (beat.id === "b52") {
+        assert.ok(svg.includes('id="mantis-b52-wide-vista"') && svg.includes('id="mantis-b52-bioluminescent-motes"'), "Beat 52 renders distinct wide twilight pull-back vista with bioluminescent motes");
       }
     } else if (beat.customVisual) {
       fullBleedVisualCount++;
@@ -1463,6 +1470,7 @@ test("V24 #10: Episode 13 Mantis Shrimp (62 beats ANIMAL_POV, CuteMantisShrimp, 
       assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
       if (beat.id === "b03") assert.ok(svg.includes("~80 km/h"), "Beat 3 displays ~80 km/h");
       if (beat.id === "b04") assert.ok(svg.includes("~1.500 N"), "Beat 4 displays ~1.500 N");
+      if (beat.id === "b06" || beat.id === "b07") assert.ok(svg.includes('data-direct-contact="true"'), `${beat.id} places punching club in direct contact with glass/acrylic wall`);
       if (beat.id === "b10") assert.ok(svg.includes("~4.400°C"), "Beat 10 displays ~4.400°C");
       if (beat.id === "b18") assert.ok(svg.includes("Bouligand"), "Beat 18 displays Bouligand label");
       if (beat.id === "b23") assert.ok(svg.includes("12–16"), "Beat 23 displays 12–16 color channels");
@@ -1479,14 +1487,24 @@ test("V24 #10: Episode 13 Mantis Shrimp (62 beats ANIMAL_POV, CuteMantisShrimp, 
         assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} diagram/crossover/teaser beat hides y=790 horizon`);
         assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
       }
+      if (beat.id === "b27") assert.ok(svg.includes('id="v24-mantis-b27-title"'), "Beat 27 lifts chart title cleanly above Rất tinh");
+      if (beat.id === "b30") assert.ok(svg.includes('id="v24-mantis-b30-pedestal"') && svg.includes('width="320"'), "Beat 30 widens trophy pedestal to 320px for VÔ ĐỊCH ĐẠI DƯƠNG");
+      if (beat.id === "b39") assert.ok(svg.includes('id="v24-mantis-b39-tail-label"'), "Beat 39 shifts GIÁP ĐUÔI label onto clean white background right of shield");
       if (beat.id === "b40") {
         const hbCount = (svg.match(/id="animal-accessory-headband_red"/g) || []).length;
         assert.equal(hbCount, 0, "Beat 40 mother mantis shrimp must NOT wear headband_red");
         assert.ok(svg.includes('id="mantis-b40-egg-cluster"'), "Beat 40 renders coral-pink egg cluster");
       }
-      if (beat.id === "b44" || beat.id === "b61") {
-        assert.ok(svg.includes('id="animal-cute-tardigrade-active"') && svg.includes('id="animal-accessory-scarf_yellow"'), `${beat.id} reuses Ep12 CuteTardigrade(scarf_yellow) crossover`);
-        assert.ok(svg.includes('id="animal-accessory-headband_red"'), `${beat.id} shows Ep13 protagonist headband_red`);
+      if (beat.id === "b44") {
+        assert.ok(svg.includes('id="animal-cute-tardigrade-active"') && svg.includes('id="animal-accessory-scarf_yellow"'), "b44 reuses Ep12 CuteTardigrade(scarf_yellow)");
+        assert.ok(svg.includes('scale(-1.240, 1.240)'), "b44 flips Mantis Shrimp left to face Tardigrade");
+      }
+      if (beat.id === "b54") {
+        assert.ok(svg.includes('id="v24-mantis-b54-ghost-jelly"') && svg.includes('id="v24-immortal-jellyfish-silhouette-teaser"'), "Beat 54 renders translucent ghost jellyfish silhouette inside dashed ring");
+      }
+      if (beat.id === "b61") {
+        assert.ok(svg.includes('id="v24-mantis-b61-hoac-badge"') && svg.includes("HOẶC") && !svg.includes(">OR<"), "Beat 61 displays Vietnamese HOẶC instead of OR");
+        assert.ok(svg.includes('scale(-1.320, 1.320)'), "Beat 61 flips Tardigrade left to face Mantis Shrimp");
       }
       if (beat.id === "b57" || beat.id === "b59" || beat.id === "b62") {
         assert.ok(svg.includes('id="v24-immortal-jellyfish-silhouette-teaser"'), `${beat.id} renders neon Immortal Jellyfish teaser`);

@@ -12,14 +12,14 @@ import type { ReefDetailId } from "../../lib/v7/episodeJsonSchema";
 const INK = "#1E293B";
 const FONT = "'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif";
 
-/** Auto-compute safe horizontal pill width with >= 36px padding on BOTH sides (0% text overflow!). */
-function computeSafePillWidth(text: string, fontSize: number, minW = 240, padEachSide = 38): number {
+/** Auto-compute safe horizontal pill width with >= 56px padding on BOTH sides (0% text overflow!). */
+function computeSafePillWidth(text: string, fontSize: number, minW = 260, padEachSide = 56): number {
   const est = Array.from(text).reduce((acc, ch) => {
     if ("I1l .,:;-•!✓✕➔()~".includes(ch)) return acc + fontSize * 0.44;
     if (ch === ch.toUpperCase() && ch !== ch.toLowerCase()) {
-      return acc + fontSize * ("MWÔƠƯĂÂĐGHNQO".includes(ch) ? 0.84 : 0.74);
+      return acc + fontSize * ("MWÔƠƯĂÂĐGHNQO".includes(ch) ? 0.86 : 0.76);
     }
-    return acc + fontSize * 0.62;
+    return acc + fontSize * 0.64;
   }, 0);
   return Math.max(minW, Math.ceil(est) + padEachSide * 2);
 }
@@ -34,9 +34,10 @@ const SafePill: React.FC<{
   stroke: string;
   textColor: string;
   minWidth?: number;
+  padEachSide?: number;
   id?: string;
-}> = ({ cx, cy, text, fontSize = 23, height = 60, fill, stroke, textColor, minWidth = 240, id }) => {
-  const w = computeSafePillWidth(text, fontSize, minWidth, 38);
+}> = ({ cx, cy, text, fontSize = 23, height = 60, fill, stroke, textColor, minWidth = 260, padEachSide = 56, id }) => {
+  const w = computeSafePillWidth(text, fontSize, minWidth, padEachSide);
   return (
     <g id={id} transform={`translate(${cx}, ${cy})`}>
       <rect x={-w / 2} y={-height / 2} width={w} height={height} rx={height / 2} fill={fill} stroke={stroke} strokeWidth={3.8} />
@@ -57,6 +58,7 @@ const HIDE_HORIZON_MANTIS_MODES = new Set<string>([
   "V24_MANTIS_EXPLAIN_B24_UV_POLARIZED",
   "V24_MANTIS_EXPLAIN_B27_BEE_BUTTERFLY",
   "V24_MANTIS_EXPLAIN_B36_FRESH_CLUBS",
+  "V24_MANTIS_EXPLAIN_B37_LONELY_TERRITORY",
   "V24_MANTIS_EXPLAIN_B39_TAIL_SANDBAG",
   "V24_MANTIS_EXPLAIN_B40_MOTHER_EGGS",
   "V24_MANTIS_EXPLAIN_B41_LIFESPAN_3_6Y",
@@ -73,7 +75,7 @@ const HIDE_HORIZON_MANTIS_MODES = new Set<string>([
 
 /**
  * Bắt buộc ẩn vạch chân trời y=790 trên CleanExplainerStage cho toàn bộ các beat
- * sơ đồ, infographic, crossover & teaser Sứa bất tử (Beat 20, 22, 24, 27, 36, 39, 40, 41, 44, 48, 49, 53–59).
+ * sơ đồ, infographic, vùng lãnh thổ Beat 37, crossover & teaser Sứa bất tử.
  */
 export function shouldHideHorizonForMantisExplainer(detail?: ReefDetailId): boolean {
   return typeof detail === "string" && HIDE_HORIZON_MANTIS_MODES.has(detail);
@@ -81,10 +83,6 @@ export function shouldHideHorizonForMantisExplainer(detail?: ReefDetailId): bool
 
 /* ============================================================================
  * MantisV24ExplainerKit — 28 Non-SVG CLEAN_EXPLAINER Beats (Episode 13 V24.0)
- *   - 0 blur, 0 drop-shadow, 0 foreignObject, 100% crisp 2D flat vector!
- *   - Safe zone: y=220..820; every pill auto-sized via SafePill (>= 38px padding each side!)
- *   - Crossover Ep12: Reuses CuteTardigrade(accessory="scarf_yellow") at Beat 44 & Beat 61!
- *   - Exclusive micro-prop: ONLY protagonist wears headband_red (Beat 40 mother uses accessory="none"!)
  * ========================================================================== */
 
 export const MantisV24ExplainerKit: React.FC<{
@@ -205,13 +203,10 @@ export const MantisV24ExplainerKit: React.FC<{
   if (mode === "V24_MANTIS_EXPLAIN_B22_TRINOCULAR_EYE") {
     return (
       <g id="v24-mantis-explain-b22">
-        {/* Giant 3-Zone Mantis Compound Eye on Left */}
         <g transform="translate(560, 485)">
           <circle cx={0} cy={0} r={168} fill="#FFFFFF" stroke={INK} strokeWidth={6} />
-          {/* Top, Middle (Midband), and Bottom Eye Hemispheres */}
           <path d="M -154,-56 L 154,-56 M -154,56 L 154,56" stroke="#0284C7" strokeWidth={5} strokeDasharray="10 8" />
           <rect x={-162} y={-50} width={324} height={100} rx={24} fill="#38BDF8" fillOpacity={0.28} stroke="none" />
-          {/* 3 Independent Focal Pupils */}
           <circle cx={68} cy={-102} r={22} fill="#0F172A" />
           <circle cx={88} cy={0} r={24} fill="#EC4899" />
           <circle cx={68} cy={102} r={22} fill="#0F172A" />
@@ -220,7 +215,6 @@ export const MantisV24ExplainerKit: React.FC<{
           <text x={-62} y={108} textAnchor="middle" fill="#0369A1" fontSize={22} fontWeight={900} fontFamily={FONT}>PHẦN 3</text>
         </g>
 
-        {/* 3 Converging Depth-Lock Sightlines with clear arrowheads meeting on target crab! */}
         <g strokeWidth={5} strokeLinecap="round">
           <line x1={650} y1={383} x2={1280} y2={485} stroke="#0284C7" strokeDasharray="12 8" />
           <line x1={672} y1={485} x2={1280} y2={485} stroke="#EC4899" strokeDasharray="12 8" />
@@ -228,7 +222,6 @@ export const MantisV24ExplainerKit: React.FC<{
           <polygon points="1298,485 1266,470 1266,500" fill="#EC4899" />
         </g>
 
-        {/* Right: Target Crab Locked in Depth Reticle */}
         <g transform="translate(1395, 515)">
           <circle cx={0} cy={-30} r={104} fill="#FEF3C7" fillOpacity={0.65} stroke="#F59E0B" strokeWidth={4.5} strokeDasharray="14 8" />
           <CuteReefCrab x={0} y={14} scale={0.94} flipX={true} frame={frame} />
@@ -253,7 +246,6 @@ export const MantisV24ExplainerKit: React.FC<{
     const waveShift = (frame * 4) % 80;
     return (
       <g id="v24-mantis-explain-b24">
-        {/* Left: Incoming Invisible Rays (UV Purple + Circular Spiral Wave) */}
         <g transform="translate(520, 485)">
           <rect x={-260} y={-180} width={520} height={360} rx={36} fill="#0F172A" stroke="#64748B" strokeWidth={4.5} />
           <text x={0} y={-122} textAnchor="middle" fill="#94A3B8" fontSize={24} fontWeight={900} fontFamily={FONT}>
@@ -263,24 +255,20 @@ export const MantisV24ExplainerKit: React.FC<{
           <path d={`M -190,60 Q -120,10 -50,60 T 90,60 T 190,60`} fill="none" stroke="#38BDF8" strokeWidth={5} strokeDasharray="10 10" opacity={0.45} />
         </g>
 
-        {/* Center Arrow with bold head */}
         <g transform="translate(960, 485)">
           <line x1={-110} y1={0} x2={75} y2={0} stroke="#7C3AED" strokeWidth={11} strokeLinecap="round" />
           <polygon points="110,0 64,-28 64,28" fill="#7C3AED" />
         </g>
 
-        {/* Right: Mantis Eye Lens Revealing Brilliant UV + Circular Polarized Light */}
         <g transform="translate(1400, 485)">
           <rect x={-260} y={-180} width={520} height={360} rx={36} fill="#1E1B4B" stroke="#C084FC" strokeWidth={5.5} />
           <text x={0} y={-122} textAnchor="middle" fill="#FEF08A" fontSize={24} fontWeight={900} fontFamily={FONT}>
             MẮT TÔM TÍCH: HIỆN RÕ NÉT!
           </text>
-          {/* Bright UV Purple Wave */}
           <path d={`M -195,-36 Q ${-130 + waveShift * 0.2},-92 -65,-36 T 65,-36 T 195,-36`} fill="none" stroke="#E879F9" strokeWidth={9} strokeLinecap="round" />
           <text x={0} y={14} textAnchor="middle" fill="#F5D0FE" fontSize={22} fontWeight={900} fontFamily={FONT}>
             TIA CỰC TÍM (UV)
           </text>
-          {/* Circular Polarized Corkscrew Wave */}
           <ellipse cx={-110} cy={84} rx={42} ry={22} fill="none" stroke="#38BDF8" strokeWidth={6} />
           <ellipse cx={0} cy={84} rx={42} ry={22} fill="none" stroke="#38BDF8" strokeWidth={6} />
           <ellipse cx={110} cy={84} rx={42} ry={22} fill="none" stroke="#38BDF8" strokeWidth={6} />
@@ -298,7 +286,6 @@ export const MantisV24ExplainerKit: React.FC<{
       <g id="v24-mantis-explain-b25">
         <GroundShadow cx={660} cy={792} rx={142} ry={20} />
         <CuteMantisShrimp x={660} y={774} scale={1.34} frame={frame} pose="idle" accessory="headband_red" />
-        {/* Crisp Rainbow Arc + Big Question Mark cleanly above floor (y=310..625) */}
         <g transform="translate(1255, 540)">
           {[
             { r: 195, col: "#EF4444" },
@@ -326,7 +313,8 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 27 (SKY_BLUE, hideHorizon=true): Color Discrimination Precision Bar Chart (Human & Bee > Mantis!) */
+  /* BEAT 27 (SKY_BLUE, hideHorizon=true): Color Discrimination Precision Bar Chart
+   *   - Title lifted to y=-420; max Human bar height lowered to 285px -> "Rất tinh" sits >= 56px below title! */
   if (mode === "V24_MANTIS_EXPLAIN_B27_BEE_BUTTERFLY") {
     const grow = interpolate(localFrame, [0, 32], [0, 1], {
       extrapolateLeft: "clamp",
@@ -334,25 +322,25 @@ export const MantisV24ExplainerKit: React.FC<{
       easing: Easing.out(Easing.cubic),
     });
     const bars = [
-      { x: -340, h: Math.round(350 * grow), col: "#10B981", stroke: "#047857", title: "Con người", tag: "Rất tinh" },
-      { x: 0, h: Math.round(285 * grow), col: "#F59E0B", stroke: "#B45309", title: "Ong & Bướm", tag: "Tốt" },
-      { x: 340, h: Math.round(115 * grow), col: "#EF4444", stroke: "#B91C1C", title: "Tôm tích", tag: "Kém hơn!" },
+      { x: -340, h: Math.round(285 * grow), col: "#10B981", stroke: "#047857", title: "Con người", tag: "Rất tinh" },
+      { x: 0, h: Math.round(230 * grow), col: "#F59E0B", stroke: "#B45309", title: "Ong & Bướm", tag: "Tốt" },
+      { x: 340, h: Math.round(96 * grow), col: "#EF4444", stroke: "#B91C1C", title: "Tôm tích", tag: "Kém hơn!" },
     ];
     return (
       <g id="v24-mantis-explain-b27">
         <g transform="translate(960, 720)">
-          <rect x={-560} y={-470} width={1120} height={540} rx={38} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
-          <text x={0} y={-402} textAnchor="middle" fill={INK} fontSize={29} fontWeight={900} fontFamily={FONT}>
+          <rect x={-565} y={-478} width={1130} height={554} rx={38} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+          <text id="v24-mantis-b27-title" x={0} y={-420} textAnchor="middle" fill={INK} fontSize={29} fontWeight={900} fontFamily={FONT}>
             KHẢ NĂNG PHÂN BIỆT SẮC ĐỘ MÀU GẦN NHAU
           </text>
-          <line x1={-470} y1={-40} x2={470} y2={-40} stroke="#94A3B8" strokeWidth={5} />
+          <line x1={-475} y1={-24} x2={475} y2={-24} stroke="#94A3B8" strokeWidth={5} />
           {bars.map((b, idx) => (
-            <g key={idx} transform={`translate(${b.x}, -40)`}>
+            <g key={idx} transform={`translate(${b.x}, -24)`}>
               <rect x={-96} y={-b.h} width={192} height={b.h} rx={18} fill={b.col} stroke={b.stroke} strokeWidth={4} />
               <text x={0} y={-b.h - 20} textAnchor="middle" fill={b.stroke} fontSize={26} fontWeight={900} fontFamily={FONT}>
                 {b.tag}
               </text>
-              <text x={0} y={44} textAnchor="middle" fill={INK} fontSize={27} fontWeight={900} fontFamily={FONT}>
+              <text x={0} y={46} textAnchor="middle" fill={INK} fontSize={27} fontWeight={900} fontFamily={FONT}>
                 {b.title}
               </text>
             </g>
@@ -362,24 +350,21 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 30 (WARM_CREAM): Cracked Gold Ocean Champion Trophy beside Hero */
+  /* BEAT 30 (WARM_CREAM): Cracked Gold Ocean Champion Trophy — Widened pedestal (320px!) so label fits cleanly */
   if (mode === "V24_MANTIS_EXPLAIN_B30_CRACKED_TROPHY") {
     return (
       <g id="v24-mantis-explain-b30">
         <GroundShadow cx={660} cy={792} rx={142} ry={20} />
         <CuteMantisShrimp x={660} y={774} scale={1.34} frame={frame} pose="idle" accessory="headband_red" />
-        {/* Cracked Gold Trophy cleanly above floor (y=280..650) */}
-        <g transform={`translate(1250, 445) scale(${popIn.toFixed(3)})`} stroke={INK} strokeWidth={5} strokeLinejoin="round">
-          {/* Trophy Handles */}
+        <g transform={`translate(1250, 440) scale(${popIn.toFixed(3)})`} stroke={INK} strokeWidth={5} strokeLinejoin="round">
           <path d="M -86,-106 C -144,-106 -144,-22 -74,-12 M 86,-106 C 144,-106 144,-22 74,-12" fill="none" stroke="#D97706" strokeWidth={12} />
-          {/* Cup Body */}
           <path d="M -90,-124 L 90,-124 L 74,8 C 66,56 32,78 0,84 C -32,78 -66,56 -74,8 Z" fill="#FACC15" />
-          {/* Crisp Crack Zigzag on Cup */}
           <polyline points="18,-122 -4,-74 22,-42 -12,8 8,54" fill="none" stroke="#DC2626" strokeWidth={6} strokeLinecap="round" />
-          {/* Stem & Pedestal */}
-          <rect x={-18} y={84} width={36} height={48} fill="#EAB308" />
-          <rect x={-96} y={132} width={192} height={46} rx={12} fill="#1E293B" />
-          <text x={0} y={163} textAnchor="middle" fill="#FEF08A" fontSize={20} fontWeight={900} stroke="none" fontFamily={FONT}>
+          <rect x={-18} y={84} width={36} height={42} fill="#EAB308" />
+          {/* Stepped Trophy Pedestal widened to 320px so "VÔ ĐỊCH ĐẠI DƯƠNG" has generous side padding */}
+          <rect x={-110} y={118} width={220} height={18} rx={6} fill="#334155" />
+          <rect id="v24-mantis-b30-pedestal" x={-160} y={134} width={320} height={54} rx={14} fill="#1E293B" />
+          <text x={0} y={169} textAnchor="middle" fill="#FEF08A" fontSize={21} fontWeight={900} stroke="none" fontFamily={FONT}>
             VÔ ĐỊCH ĐẠI DƯƠNG
           </text>
         </g>
@@ -404,7 +389,6 @@ export const MantisV24ExplainerKit: React.FC<{
       <g id="v24-mantis-explain-b36">
         <g transform="translate(960, 485)">
           <circle cx={0} cy={-24} r={206} fill="#FFFFFF" stroke="#10B981" strokeWidth={6} />
-          {/* Gleaming Twin New Smashing Clubs */}
           <g stroke={INK} strokeWidth={5} strokeLinejoin="round">
             <path d="M -128,44 L -32,-12 C 18,-36 52,8 22,52 L -68,94 Z" fill="#F97316" />
             <circle cx={-10} cy={22} r={54} fill="#FACC15" />
@@ -413,7 +397,6 @@ export const MantisV24ExplainerKit: React.FC<{
             <circle cx={42} cy={14} r={52} fill="#FDE047" />
             <circle cx={28} cy={-4} r={15} fill="#FFFFFF" opacity={0.78} stroke="none" />
           </g>
-          {/* Crisp 4-point sparkle stars */}
           {[
             { x: -130, y: -115 },
             { x: 138, y: -108 },
@@ -443,15 +426,15 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 37 (SOFT_SLATE): Solitary Territorial Circle — Small Fish & Crab Backing Away! */
+  /* BEAT 37 (SOFT_SLATE, hideHorizon=true): Solitary Territorial Circle — ZERO horizon line slicing ring! */
   if (mode === "V24_MANTIS_EXPLAIN_B37_LONELY_TERRITORY") {
     const fleeDx = interpolate(localFrame, [0, safeDur], [0, 75], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return (
       <g id="v24-mantis-explain-b37">
-        {/* Red Territorial Keep-Out Ring */}
-        <ellipse cx={960} cy={732} rx={320} ry={76} fill="#EF4444" fillOpacity={0.14} stroke="#EF4444" strokeWidth={5} strokeDasharray="16 10" />
-        <GroundShadow cx={960} cy={788} rx={138} ry={18} />
-        <CuteMantisShrimp x={960} y={770} scale={1.26} frame={frame} pose="idle" accessory="headband_red" />
+        {/* Clean Red Territorial Keep-Out Ring seated completely under hero (no y=790 horizon!) */}
+        <ellipse cx={960} cy={738} rx={325} ry={66} fill="#EF4444" fillOpacity={0.14} stroke="#EF4444" strokeWidth={5} strokeDasharray="16 10" />
+        <GroundShadow cx={960} cy={756} rx={138} ry={18} />
+        <CuteMantisShrimp x={960} y={740} scale={1.26} frame={frame} pose="idle" accessory="headband_red" />
         {/* Little Blue Reef Fish fleeing left */}
         <g transform={`translate(${(430 - fleeDx).toFixed(1)}, 475)`} stroke={INK} strokeWidth={4}>
           <path d="M -52,0 C -26,-32 24,-32 48,0 C 24,32 -26,32 -52,0 Z" fill="#38BDF8" />
@@ -459,7 +442,7 @@ export const MantisV24ExplainerKit: React.FC<{
           <circle cx={-26} cy={-4} r={5} fill={INK} stroke="none" />
         </g>
         {/* Reef Crab retreating right */}
-        <CuteReefCrab x={1485 + fleeDx} y={778} scale={0.92} flipX={false} frame={frame} />
+        <CuteReefCrab x={1485 + fleeDx} y={748} scale={0.92} flipX={false} frame={frame} />
         <SafePill
           cx={960}
           cy={312}
@@ -474,30 +457,34 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 39 (WARM_CREAM, hideHorizon=true): Armored Telson Tail as Punching-Bag Shield! */
+  /* BEAT 39 (WARM_CREAM, hideHorizon=true): Armored Telson Tail as Punching-Bag Shield
+   *   - Shield shifted left (x=115, outer edge +230); label shifted far right to x=+410 (>= 95px clean white gap!) */
   if (mode === "V24_MANTIS_EXPLAIN_B39_TAIL_SANDBAG") {
     const impactPulse = Math.sin(frame * 0.2) * 8;
     return (
       <g id="v24-mantis-explain-b39">
         <g transform="translate(960, 485)">
-          <rect x={-560} y={-205} width={1120} height={370} rx={38} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+          <rect x={-595} y={-205} width={1190} height={370} rx={38} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
           {/* Left: Incoming Rival Punch Arrow */}
-          <g transform={`translate(${(-250 + impactPulse).toFixed(1)}, 0)`}>
+          <g transform={`translate(${(-295 + impactPulse).toFixed(1)}, 0)`}>
             <line x1={-190} y1={0} x2={76} y2={0} stroke="#F97316" strokeWidth={14} strokeLinecap="round" />
             <polygon points="116,0 64,-32 64,32" fill="#F97316" />
             <text x={-55} y={-36} textAnchor="middle" fill="#EA580C" fontSize={25} fontWeight={900} fontFamily={FONT}>
               LỰC ĐẤM ĐỐI THỦ
             </text>
           </g>
-          {/* Right: Curved Thick Armored Telson Shield absorbing shock cleanly */}
-          <g transform="translate(185, 0)" stroke={INK} strokeWidth={5} strokeLinejoin="round">
+          {/* Center-Right: Curved Thick Armored Telson Shield (ends at x=115+115=230) */}
+          <g transform="translate(115, 0)" stroke={INK} strokeWidth={5} strokeLinejoin="round">
             <path d="M -85,-125 C 45,-120 115,-56 115,0 C 115,56 45,120 -85,125 C -20,82 -20,-82 -85,-125 Z" fill="#10B981" />
             <path d="M -42,-92 C 38,-82 78,-36 78,0 C 78,36 38,82 -42,92" fill="none" stroke="#A7F3D0" strokeWidth={9} strokeLinecap="round" />
             <circle cx={-60} cy={0} r={24} fill="#FACC15" opacity={0.8} stroke="none" />
-            <text x={155} y={-12} textAnchor="middle" fill="#047857" fontSize={26} fontWeight={900} stroke="none" fontFamily={FONT}>
+          </g>
+          {/* Far Right Clean White Area: Label >= 95px completely clear right of green shield! */}
+          <g id="v24-mantis-b39-tail-label" transform="translate(410, 0)">
+            <text x={0} y={-12} textAnchor="middle" fill="#047857" fontSize={28} fontWeight={900} fontFamily={FONT}>
               GIÁP ĐUÔI
             </text>
-            <text x={155} y={24} textAnchor="middle" fill="#059669" fontSize={23} fontWeight={800} stroke="none" fontFamily={FONT}>
+            <text x={0} y={28} textAnchor="middle" fill="#059669" fontSize={24} fontWeight={800} fontFamily={FONT}>
               (Bao cát dày)
             </text>
           </g>
@@ -522,9 +509,7 @@ export const MantisV24ExplainerKit: React.FC<{
       <g id="v24-mantis-explain-b40">
         <g transform="translate(960, 520)">
           <circle cx={0} cy={-36} r={225} fill="#FFF1F2" fillOpacity={0.78} stroke="#FB7185" strokeWidth={5} />
-          {/* Female Mantis Shrimp — STRICTLY accessory="none"! */}
           <CuteMantisShrimp x={-52} y={78} scale={1.34} frame={frame} pose="idle" hideEmotionBadge={true} accessory="none" />
-          {/* Warm Glowing Coral-Pink Egg Cluster gently held in front of chest */}
           <g id="mantis-b40-egg-cluster" transform="translate(104, 18)">
             {[
               { x: 0, y: 0 }, { x: 24, y: -14 }, { x: -24, y: -12 }, { x: 16, y: 20 },
@@ -563,7 +548,6 @@ export const MantisV24ExplainerKit: React.FC<{
       <g id="v24-mantis-explain-b41">
         <g transform="translate(960, 505)">
           <rect x={-590} y={-225} width={1180} height={450} rx={40} fill="#0F172A" fillOpacity={0.85} stroke="#475569" strokeWidth={4} />
-          {/* Title cleanly elevated >= 120px above CuteMantisShrimp! */}
           <text x={0} y={-152} textAnchor="middle" fill="#CBD5E1" fontSize={29} fontWeight={800} fontFamily={FONT}>
             TUỔI THỌ NGOÀI TỰ NHIÊN CỦA TÔM TÍCH
           </text>
@@ -582,7 +566,7 @@ export const MantisV24ExplainerKit: React.FC<{
             3 – 6 năm ngoài tự nhiên
           </text>
           <text x={450} y={148} textAnchor="end" fill="#94A3B8" fontSize={24} fontWeight={700} fontFamily={FONT}>
-            (Rực rỡ & ngắn ngủi)
+            (Rực rỡ &amp; ngắn ngủi)
           </text>
         </g>
       </g>
@@ -593,7 +577,6 @@ export const MantisV24ExplainerKit: React.FC<{
   if (mode === "V24_MANTIS_EXPLAIN_B42_BRIGHT_BRIEF") {
     return (
       <g id="v24-mantis-explain-b42">
-        {/* Shimmering soft top-down ocean surface shafts */}
         <polygon points="740,0 1180,0 1320,790 600,790" fill="#38BDF8" opacity={0.1} stroke="none" />
         {[0, 1, 2, 3, 4, 5].map((i) => {
           const sx = 660 + i * 120;
@@ -606,11 +589,11 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 44 (LAVENDER_NIGHT, hideHorizon=true): CROSSOVER Ep12 CuteTardigrade vs Ep13 CuteMantisShrimp! */
+  /* BEAT 44 (LAVENDER_NIGHT, hideHorizon=true): CROSSOVER Ep12 CuteTardigrade vs Ep13 CuteMantisShrimp facing each other! */
   if (mode === "V24_MANTIS_EXPLAIN_B44_TARDI_VS_MANTIS") {
     return (
       <g id="v24-mantis-explain-b44">
-        {/* Left Card: Ep12 Tardigrade — Max Defense */}
+        {/* Left Card: Ep12 Tardigrade facing RIGHT */}
         <g transform="translate(530, 505)">
           <rect x={-345} y={-230} width={690} height={460} rx={38} fill="#0F172A" fillOpacity={0.85} stroke="#38BDF8" strokeWidth={5} />
           <CuteTardigrade x={0} y={56} scale={1.34} frame={frame} pose="wave" tunState="active" emotion="proud" hideEmotionBadge={true} accessory="scarf_yellow" />
@@ -618,7 +601,7 @@ export const MantisV24ExplainerKit: React.FC<{
             cx={0}
             cy={158}
             text="Gấu nước • Phòng thủ tối đa"
-            fontSize={24}
+            fontSize={23}
             height={62}
             fill="#0284C7"
             stroke="#BAE6FD"
@@ -627,20 +610,20 @@ export const MantisV24ExplainerKit: React.FC<{
         </g>
         {/* Center VS Emblem */}
         <g transform="translate(960, 505)">
-          <circle cx={0} cy={0} r={46} fill="#FACC15" stroke={INK} strokeWidth={5} />
+          <circle cx={0} cy={0} r={48} fill="#FACC15" stroke={INK} strokeWidth={5} />
           <text x={0} y={13} textAnchor="middle" fill={INK} fontSize={34} fontWeight={900} fontFamily={FONT}>
             VS
           </text>
         </g>
-        {/* Right Card: Ep13 Mantis Shrimp — Max Offense */}
+        {/* Right Card: Ep13 Mantis Shrimp flipped horizontally (flipX=true) facing LEFT toward Tardigrade! */}
         <g transform="translate(1390, 505)">
           <rect x={-345} y={-230} width={690} height={460} rx={38} fill="#0F172A" fillOpacity={0.85} stroke="#F97316" strokeWidth={5} />
-          <CuteMantisShrimp x={-10} y={62} scale={1.24} frame={frame} pose="punch" hideEmotionBadge={true} accessory="headband_red" />
+          <CuteMantisShrimp x={12} y={62} scale={1.24} flipX={true} frame={frame} pose="punch" hideEmotionBadge={true} accessory="headband_red" />
           <SafePill
             cx={0}
             cy={158}
             text="Tôm tích • Tấn công tối đa"
-            fontSize={24}
+            fontSize={23}
             height={62}
             fill="#EA580C"
             stroke="#FED7AA"
@@ -657,7 +640,6 @@ export const MantisV24ExplainerKit: React.FC<{
       <g id="v24-mantis-explain-b45">
         <ellipse cx={960} cy={788} rx={170} ry={22} fill="#020617" opacity={0.42} stroke="none" />
         <CuteMantisShrimp x={920} y={774} scale={1.38} frame={frame} pose="cocked" hideEmotionBadge={true} accessory="headband_red" />
-        {/* Single crisp golden focus beam right on the coiled smashing claws */}
         <g transform="translate(1038, 728)" stroke="none">
           <circle cx={0} cy={0} r={62} fill="#FACC15" opacity={0.18} />
           <path d="M 0,-32 L 7,-7 L 32,0 L 7,7 L 0,32 L -7,7 L -32,0 L -7,-7 Z" fill="#FEF08A" />
@@ -727,11 +709,10 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 53 (LAVENDER_NIGHT, hideHorizon=true): Shield (Tardigrade) + Boxing Glove (Mantis) + Mysterious Purple "?" */
+  /* BEAT 53 (LAVENDER_NIGHT, hideHorizon=true): Shield + Punching Club + Widened "LỐI ĐI THỨ BA" pill! */
   if (mode === "V24_MANTIS_EXPLAIN_B53_THIRD_PATH") {
     return (
       <g id="v24-mantis-explain-b53">
-        {/* Left: Shield Badge */}
         <g transform="translate(460, 505)">
           <rect x={-210} y={-155} width={420} height={310} rx={34} fill="#0F172A" stroke="#38BDF8" strokeWidth={4.5} />
           <path d="M 0,-96 L 74,-66 L 66,14 C 58,56 26,84 0,98 C -26,84 -58,56 -66,14 L -74,-66 Z" fill="#0284C7" stroke="#BAE6FD" strokeWidth={4} />
@@ -739,16 +720,14 @@ export const MantisV24ExplainerKit: React.FC<{
             KHIÊN • GẤU NƯỚC
           </text>
         </g>
-        {/* Center: Glowing Purple Third Path Mystery */}
         <g transform={`translate(960, 505) scale(${popIn.toFixed(3)})`}>
           <circle cx={0} cy={0} r={144} fill="#A855F7" opacity={0.18} stroke="none" />
           <circle cx={0} cy={0} r={108} fill="#1E1B4B" stroke="#C084FC" strokeWidth={6} />
           <text x={0} y={40} textAnchor="middle" fill="#E9D5FF" fontSize={122} fontWeight={900} fontFamily={FONT}>
             ?
           </text>
-          <SafePill cx={0} cy={176} text="LỐI ĐI THỨ BA" fontSize={24} height={58} fill="#581C87" stroke="#C084FC" textColor="#F3E8FF" />
+          <SafePill cx={0} cy={176} text="LỐI ĐI THỨ BA" fontSize={24} height={60} fill="#581C87" stroke="#C084FC" textColor="#F3E8FF" minWidth={340} />
         </g>
-        {/* Right: Punching Club Badge */}
         <g transform="translate(1460, 505)">
           <rect x={-210} y={-155} width={420} height={310} rx={34} fill="#0F172A" stroke="#F97316" strokeWidth={4.5} />
           <circle cx={0} cy={-16} r={66} fill="#EA580C" stroke="#FED7AA" strokeWidth={4.5} />
@@ -761,8 +740,9 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 54 (LAVENDER_NIGHT, hideHorizon=true): Ethereal Deep-Ocean Bioluminescent Glow Motes */
+  /* BEAT 54 (LAVENDER_NIGHT, hideHorizon=true): Translucent Pulsing Ghost Immortal Jellyfish inside Dashed Ring! */
   if (mode === "V24_MANTIS_EXPLAIN_B54_TRANSPARENT_GLOW") {
+    const ghostOp = 0.23 + Math.sin(frame * 0.08) * 0.05; // 0.18..0.28 ethereal pulse
     return (
       <g id="v24-mantis-explain-b54">
         {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => {
@@ -776,10 +756,13 @@ export const MantisV24ExplainerKit: React.FC<{
             </g>
           );
         })}
-        {/* Subtle Translucent Outline teasing a soft, armorless ocean creature */}
-        <g transform="translate(960, 515)" opacity={0.45}>
-          <circle cx={0} cy={0} r={168} fill="#38BDF8" opacity={0.12} />
-          <circle cx={0} cy={0} r={116} fill="none" stroke="#7DD3FC" strokeWidth={4} strokeDasharray="12 10" />
+        {/* Dashed Mystery Circle enclosing Translucent Pulsing Immortal Jellyfish Silhouette (opacity 0.18..0.28) */}
+        <g transform="translate(960, 495)">
+          <circle cx={0} cy={0} r={184} fill="#38BDF8" opacity={0.1} />
+          <circle cx={0} cy={0} r={146} fill="none" stroke="#7DD3FC" strokeWidth={4} strokeDasharray="12 10" opacity={0.55} />
+          <g id="v24-mantis-b54-ghost-jelly" opacity={ghostOp.toFixed(3)}>
+            <ImmortalJellyfishSilhouetteHero x={0} y={-8} scale={0.78} frame={frame} />
+          </g>
         </g>
         <SafePill
           cx={960}
@@ -795,7 +778,7 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 55 (LAVENDER_NIGHT, hideHorizon=true): Expanding Cyan-Violet Glow + Counter-Clockwise Rewinding Clock! */
+  /* BEAT 55 (LAVENDER_NIGHT, hideHorizon=true): Counter-Clockwise Clock + Widened "PHÁ VỠ QUY LUẬT THỜI GIAN" pill! */
   if (mode === "V24_MANTIS_EXPLAIN_B55_REVERSE_CLOCK") {
     const revDeg = -(frame * 5) % 360;
     return (
@@ -803,7 +786,6 @@ export const MantisV24ExplainerKit: React.FC<{
         <g transform="translate(960, 500)">
           <circle cx={0} cy={0} r={240} fill="#818CF8" opacity={0.11} />
           <circle cx={0} cy={0} r={185} fill="#38BDF8" opacity={0.14} />
-          {/* Clock Dial */}
           <circle cx={0} cy={0} r={138} fill="#0F172A" stroke="#38BDF8" strokeWidth={7} />
           {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
             const rad = (deg * Math.PI) / 180;
@@ -819,11 +801,9 @@ export const MantisV24ExplainerKit: React.FC<{
               />
             );
           })}
-          {/* Counter-clockwise spinning clock hands */}
           <line x1={0} y1={0} x2={0} y2={-88} stroke="#FACC15" strokeWidth={8} strokeLinecap="round" transform={`rotate(${revDeg})`} />
           <line x1={0} y1={0} x2={58} y2={0} stroke="#C084FC" strokeWidth={8} strokeLinecap="round" transform={`rotate(${(revDeg * 0.25).toFixed(1)})`} />
           <circle cx={0} cy={0} r={12} fill="#FFFFFF" />
-          {/* Bold Counter-Clockwise Rewind Arc + Arrowhead */}
           <path d="M 185,-54 A 192,192 0 1,0 136,136" fill="none" stroke="#C084FC" strokeWidth={9} strokeLinecap="round" />
           <polygon points="164,-82 198,-32 146,-46" fill="#C084FC" />
         </g>
@@ -832,35 +812,42 @@ export const MantisV24ExplainerKit: React.FC<{
           cy={758}
           text="PHÁ VỠ QUY LUẬT THỜI GIAN"
           fontSize={24}
-          height={62}
+          height={64}
           fill="#1E1B4B"
           stroke="#C084FC"
           textColor="#F3E8FF"
+          minWidth={560}
         />
       </g>
     );
   }
 
-  /* BEAT 57 (LAVENDER_NIGHT, hideHorizon=true): Adult Jellyfish Rewinding Back into Infant Polyp Bud! */
+  /* BEAT 57 (LAVENDER_NIGHT, hideHorizon=true): Rewind to Infant Bud + Widened "TỰ LẬP TRÌNH LẠI TẾ BÀO" pill! */
   if (mode === "V24_MANTIS_EXPLAIN_B57_BECOME_BABY") {
     return (
       <g id="v24-mantis-explain-b57">
-        {/* Left: Adult Immortal Jellyfish */}
-        <g transform="translate(540, 480)">
+        <g transform="translate(500, 480)">
           <ImmortalJellyfishSilhouetteHero x={0} y={0} scale={0.94} frame={frame} />
           <SafePill cx={0} cy={218} text="Sứa trưởng thành (Bị thương / Già)" fontSize={22} height={58} fill="#1E1B4B" stroke="#38BDF8" textColor="#BAE6FD" />
         </g>
-        {/* Center: Glowing Curved Rewind Arrow */}
         <g transform="translate(960, 470)">
           <path d="M -120,0 Q 0,-96 112,-14" fill="none" stroke="#C084FC" strokeWidth={11} strokeLinecap="round" />
           <polygon points="140,8 90,-28 118,-48" fill="#C084FC" />
-          <SafePill cx={0} cy={52} text="TỰ LẬP TRÌNH LẠI TẾ BÀO" fontSize={21} height={54} fill="#581C87" stroke="#E9D5FF" textColor="#FFFFFF" />
+          <SafePill
+            cx={0}
+            cy={52}
+            text="TỰ LẬP TRÌNH LẠI TẾ BÀO"
+            fontSize={21}
+            height={58}
+            fill="#581C87"
+            stroke="#E9D5FF"
+            textColor="#FFFFFF"
+            minWidth={470}
+          />
         </g>
-        {/* Right: Tiny Newborn Polyp Bud */}
-        <g transform="translate(1390, 505)">
+        <g transform="translate(1420, 505)">
           <circle cx={0} cy={-24} r={136} fill="#38BDF8" opacity={0.14} />
           <circle cx={0} cy={-24} r={96} fill="#0F172A" stroke="#4ADE80" strokeWidth={5.5} />
-          {/* Cute glowing newborn polyp sprout */}
           <path d="M 0,34 L 0,-26 M 0,-22 L -28,-54 M 0,-22 L 28,-54 M 0,-26 L -14,-66 M 0,-26 L 14,-66" fill="none" stroke="#4ADE80" strokeWidth={7} strokeLinecap="round" />
           <circle cx={0} cy={-22} r={16} fill="#BAE6FD" stroke="#38BDF8" strokeWidth={4} />
           <SafePill cx={0} cy={193} text="Trạng thái sơ sinh (Em bé!)" fontSize={22} height={58} fill="#064E3B" stroke="#4ADE80" textColor="#A7F3D0" />
@@ -879,9 +866,7 @@ export const MantisV24ExplainerKit: React.FC<{
     ];
     return (
       <g id="v24-mantis-explain-b58">
-        {/* Smooth Circular Loop Track */}
         <ellipse cx={960} cy={505} rx={450} ry={215} fill="none" stroke="#38BDF8" strokeWidth={7} strokeDasharray="18 12" opacity={0.75} />
-        {/* Center Infinity Sign */}
         <text x={960} y={536} textAnchor="middle" fill="#FACC15" fontSize={128} fontWeight={900} fontFamily={FONT}>
           ∞
         </text>
@@ -919,24 +904,26 @@ export const MantisV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 61 (SKY_BLUE): Crossover Audience Choice — Mantis Shrimp (left) vs Tardigrade + Shield (right)! */
+  /* BEAT 61 (SKY_BLUE): Crossover Audience Choice — "HOẶC" + Mantis (facing RIGHT) vs Tardigrade (flipped facing LEFT)! */
   if (mode === "V24_MANTIS_EXPLAIN_B61_WHICH_SIDE") {
     return (
       <g id="v24-mantis-explain-b61">
-        <GroundShadow cx={610} cy={792} rx={145} ry={20} />
-        <CuteMantisShrimp x={610} y={774} scale={1.32} frame={frame} pose="punch" accessory="headband_red" />
-        <SafePill cx={610} cy={355} text="CÚ ĐẤM XÉ NƯỚC" fontSize={24} height={60} fill="#FFF7ED" stroke="#EA580C" textColor="#C2410C" />
+        <GroundShadow cx={600} cy={792} rx={145} ry={20} />
+        <CuteMantisShrimp x={600} y={774} scale={1.32} frame={frame} pose="punch" accessory="headband_red" />
+        <SafePill cx={600} cy={355} text="CÚ ĐẤM XÉ NƯỚC" fontSize={24} height={62} fill="#FFF7ED" stroke="#EA580C" textColor="#C2410C" />
 
-        <g transform="translate(960, 520)">
-          <circle cx={0} cy={0} r={46} fill="#FACC15" stroke={INK} strokeWidth={5} />
-          <text x={0} y={13} textAnchor="middle" fill={INK} fontSize={32} fontWeight={900} fontFamily={FONT}>
-            OR
+        {/* Enlarged Gold Circle with Vietnamese "HOẶC" */}
+        <g id="v24-mantis-b61-hoac-badge" transform="translate(960, 520)">
+          <circle cx={0} cy={0} r={66} fill="#FACC15" stroke={INK} strokeWidth={5.5} />
+          <text x={0} y={11} textAnchor="middle" fill={INK} fontSize={30} fontWeight={900} fontFamily={FONT}>
+            HOẶC
           </text>
         </g>
 
-        <GroundShadow cx={1310} cy={792} rx={145} ry={20} />
-        <CuteTardigrade x={1310} y={774} scale={1.32} flipX={true} frame={frame} pose="wave" tunState="active" emotion="happy" accessory="scarf_yellow" />
-        <SafePill cx={1310} cy={355} text="GIÁP VŨ TRỤ" fontSize={24} height={60} fill="#F0F9FF" stroke="#0284C7" textColor="#0369A1" />
+        <GroundShadow cx={1320} cy={792} rx={145} ry={20} />
+        {/* Tardigrade flipped horizontally (scale(-1, 1)) facing LEFT opposite Mantis Shrimp! */}
+        <CuteTardigrade x={1320} y={774} scale={1.32} flipX={true} frame={frame} pose="wave" tunState="active" emotion="happy" accessory="scarf_yellow" />
+        <SafePill cx={1320} cy={355} text="GIÁP VŨ TRỤ" fontSize={24} height={62} fill="#F0F9FF" stroke="#0284C7" textColor="#0369A1" />
       </g>
     );
   }
@@ -954,7 +941,7 @@ export const MantisV24ExplainerKit: React.FC<{
           cy={112}
           text="TẬP SAU: SỨA BẤT TỬ"
           fontSize={22}
-          height={54}
+          height={56}
           fill="#FACC15"
           stroke={INK}
           textColor={INK}
