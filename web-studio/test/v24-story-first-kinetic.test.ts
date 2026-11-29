@@ -35,10 +35,12 @@ import {
   CuteDolphin,
   CuteWoodFrog,
   CuteTardigrade,
+  CuteMantisShrimp,
   type AnimalAccessoryType,
   type AnimalAgeVariant,
   type WoodFrogFreezeState,
   type TardigradeTunState,
+  type CuteMantisPose,
 } from "../src/components/AnimalSpriteKit";
 import {
   UniversalAutoStage,
@@ -1339,4 +1341,197 @@ test("V24 #9: Episode 12 Tardigrade (62 beats ANIMAL_POV, CuteTardigrade, 5-env 
   const registered = validatorMod.loadRegisteredCustomVisuals();
   const report = validatorMod.validateEpisodeData(rawJson, registered);
   assert.equal(report.errors.length, 0, `Ep12 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
+});
+
+test("V24 #10: Episode 13 Mantis Shrimp (62 beats ANIMAL_POV, CuteMantisShrimp, 5-env CoralReefStage, 8 Full-Bleed Science Visuals, Ep12 crossover & Ep14 Immortal Jellyfish Teaser)", async () => {
+  // 1. Static zero-blur/forbidden SVG audit on all new Episode 13 source files
+  for (const rel of [
+    "../src/components/MantisShrimpSpriteKit.tsx",
+    "../src/components/CoralReefStage.tsx",
+    "../src/components/v7/MantisV24ExplainerKit.tsx",
+    "../src/components/v7/episodeVisuals/mantisVisualsV24.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(__dirname, rel), "utf8");
+    assertZeroForbiddenSvg(src, rel);
+  }
+
+  // 2. CuteMantisShrimp renders all 4 poses + exclusive headband_red + #1E293B strokeWidth=4 with 0 blur
+  for (const pose of ["idle", "cocked", "punch", "soft"] as readonly CuteMantisPose[]) {
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CuteMantisShrimp, {
+          x: 960,
+          y: 780,
+          frame: 24,
+          pose,
+          accessory: "headband_red",
+        })
+      )
+    );
+    assert.ok(svg.includes(`data-pose="${pose}"`), `CuteMantisShrimp renders pose=${pose}`);
+    assert.ok(svg.includes('id="animal-accessory-headband_red"'), `CuteMantisShrimp renders exclusive headband_red on pose=${pose}`);
+    assert.ok(svg.includes('stroke="#1E293B"'), "CuteMantisShrimp preserves #1E293B stroke");
+    assert.ok(svg.includes('stroke-width="4"'), "CuteMantisShrimp preserves strokeWidth=4");
+    if (pose === "punch") {
+      assert.ok(svg.includes('id="mantis-punch-speed-burst"'), "Punch pose renders orange-gold speed burst");
+    }
+    assertZeroForbiddenSvg(svg, `CuteMantisShrimp(${pose})`);
+  }
+
+  // 3. Load & verify Episode 13 JSON (synced studio + root copies)
+  const epStudioPath = path.resolve(__dirname, "../episodes/tai_sao_tom_tich_dam_nhanh_nhu_vien_dan_v24.json");
+  const epRootPath = path.resolve(__dirname, "../../tai_sao_tom_tich_dam_nhanh_nhu_vien_dan_v24.json");
+  assert.ok(fs.existsSync(epStudioPath), "Missing web-studio/episodes/tai_sao_tom_tich_dam_nhanh_nhu_vien_dan_v24.json");
+  assert.ok(fs.existsSync(epRootPath), "Missing synced root tai_sao_tom_tich_dam_nhanh_nhu_vien_dan_v24.json");
+
+  const rawText = fs.readFileSync(epStudioPath, "utf8");
+  const rootText = fs.readFileSync(epRootPath, "utf8");
+  assert.equal(rawText, rootText, "Root copy and web-studio copy of Ep13 V24 JSON must stay synced");
+
+  const rawJson = JSON.parse(rawText);
+  const ep = sanitizeAndValidateEpisode(rawJson);
+
+  assert.equal(ep.storyMode, "ANIMAL_POV");
+  assert.equal(ep.bgmEnabled, true);
+  assert.equal(ep.sfxEnabled, true);
+  assert.equal(ep.beats.length, 62, "Ep13 must have exactly 62 beats");
+  assert.ok(!/\b\d{2}:\d{2}\b/.test(rawText), "Ep13 JSON must contain 0 digital clock timestamps (HH:MM)");
+
+  const expectedMantisVisuals = new Set([
+    "MANTIS_PUNCH_SPEED",
+    "MANTIS_CAVITATION",
+    "MANTIS_SADDLE_SPRING",
+    "MANTIS_ARMOR_SHIELD",
+    "MANTIS_EYE_TWIST",
+    "MANTIS_GLASS_BREAK",
+    "MANTIS_MOLT_CYCLE",
+    "MANTIS_JELLY_TEASER",
+  ]);
+  const expectedHiddenHorizonExplainerBeats = new Set([
+    "b20", "b22", "b24", "b27", "b36", "b39", "b40", "b41",
+    "b44", "b48", "b49", "b53", "b54", "b55", "b57", "b58", "b59",
+  ]);
+  const seenVisuals = new Set<string>();
+  const seenEnvs = new Set<string>();
+  let reefStageCount = 0;
+  let explainerKitCount = 0;
+  let fullBleedVisualCount = 0;
+
+  for (const beat of ep.beats) {
+    assert.notEqual(beat.stageType, "HOST_EXPLAIN_OVERLAY", `${beat.id} must not use HOST_EXPLAIN_OVERLAY`);
+    assert.equal(beat.chapterBanner, undefined, `${beat.id} must hide HỒI X banner`);
+    assert.ok(beat.kineticHeadline && beat.kineticHeadline.text.length <= 21, `${beat.id} headline "${beat.kineticHeadline?.text}" must be <= 21 chars`);
+    assert.ok(!/[0-9zZ—]/.test(beat.ttsText), `${beat.id} ttsText must be pure Vietnamese without digits, z/Z, or em-dash: ${beat.ttsText}`);
+    assert.equal(beat.transitionIn, "CUT", `${beat.id} uses 0-frame CUT`);
+    assert.equal(beat.transitionFrames, 0, `${beat.id} transitionFrames === 0`);
+
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(UniversalAutoStage, {
+          spec: beat,
+          frame: 30,
+          localFrame: 30,
+          durationFrames: 180,
+          u: 0.25,
+          fps: 45,
+        })
+      )
+    );
+    assert.ok(svg.includes('id="layer-kinetic-headline"'), `${beat.id} renders KineticHeadlineLayer`);
+    assertZeroForbiddenSvg(svg, `Ep13 ${beat.id}`);
+
+    if (beat.stageType === "CORAL_REEF_STAGE") {
+      reefStageCount++;
+      assert.ok(beat.reefEnv, `${beat.id} specifies reefEnv`);
+      seenEnvs.add(beat.reefEnv!);
+      assert.ok(svg.includes('id="stage-coral-reef"'), `${beat.id} renders CoralReefStage`);
+      if (beat.id === "b38") {
+        const hbCount = (svg.match(/id="animal-accessory-headband_red"/g) || []).length;
+        assert.equal(hbCount, 1, "Beat 38 rival duel must render headband_red ONLY on protagonist (rival accessory='none')");
+      }
+    } else if (beat.customVisual) {
+      fullBleedVisualCount++;
+      assert.ok(expectedMantisVisuals.has(beat.customVisual), `${beat.id} uses expected MANTIS_* visual`);
+      assert.ok(beat.customVisual in EPISODE_VISUAL_REGISTRY, `${beat.id} visual registered in EPISODE_VISUAL_REGISTRY`);
+      seenVisuals.add(beat.customVisual);
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on MANTIS_* visual`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      if (beat.id === "b03") assert.ok(svg.includes("~80 km/h"), "Beat 3 displays ~80 km/h");
+      if (beat.id === "b04") assert.ok(svg.includes("~1.500 N"), "Beat 4 displays ~1.500 N");
+      if (beat.id === "b10") assert.ok(svg.includes("~4.400°C"), "Beat 10 displays ~4.400°C");
+      if (beat.id === "b18") assert.ok(svg.includes("Bouligand"), "Beat 18 displays Bouligand label");
+      if (beat.id === "b23") assert.ok(svg.includes("12–16"), "Beat 23 displays 12–16 color channels");
+      if (beat.id === "b60") {
+        assert.ok(svg.includes('id="v24-immortal-jellyfish-silhouette-teaser"'), "Beat 60 renders neon Immortal Jellyfish silhouette");
+        assert.ok(svg.includes('id="v24-mantis-b60-ep14-badge"') && svg.includes("SỨA BẤT TỬ"), "Beat 60 displays SỨA BẤT TỬ circular badge");
+      }
+    } else {
+      explainerKitCount++;
+      assert.equal(beat.stageType, "CLEAN_EXPLAINER");
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} renders CleanExplainerStage`);
+      assert.ok(svg.includes("v24-mantis-explain-"), `${beat.id} renders MantisV24ExplainerKit (never empty!)`);
+      if (expectedHiddenHorizonExplainerBeats.has(beat.id)) {
+        assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} diagram/crossover/teaser beat hides y=790 horizon`);
+        assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      }
+      if (beat.id === "b40") {
+        const hbCount = (svg.match(/id="animal-accessory-headband_red"/g) || []).length;
+        assert.equal(hbCount, 0, "Beat 40 mother mantis shrimp must NOT wear headband_red");
+        assert.ok(svg.includes('id="mantis-b40-egg-cluster"'), "Beat 40 renders coral-pink egg cluster");
+      }
+      if (beat.id === "b44" || beat.id === "b61") {
+        assert.ok(svg.includes('id="animal-cute-tardigrade-active"') && svg.includes('id="animal-accessory-scarf_yellow"'), `${beat.id} reuses Ep12 CuteTardigrade(scarf_yellow) crossover`);
+        assert.ok(svg.includes('id="animal-accessory-headband_red"'), `${beat.id} shows Ep13 protagonist headband_red`);
+      }
+      if (beat.id === "b57" || beat.id === "b59" || beat.id === "b62") {
+        assert.ok(svg.includes('id="v24-immortal-jellyfish-silhouette-teaser"'), `${beat.id} renders neon Immortal Jellyfish teaser`);
+      }
+    }
+  }
+
+  assert.equal(reefStageCount, 14, "Ep13 must have 14 CORAL_REEF_STAGE beats");
+  assert.equal(explainerKitCount, 28, "Ep13 must have 28 MantisV24ExplainerKit CLEAN_EXPLAINER beats");
+  assert.equal(fullBleedVisualCount, 20, "Ep13 must have 20 full-bleed science visual beats");
+  assert.equal(seenVisuals.size, 8, "All 8 MANTIS_* full-bleed science visuals are used");
+  assert.equal(seenEnvs.size, 5, "All 5 CoralReefStage environments are covered");
+
+  // 4. Verify Beat 31 & 45 SILENT + sfxCue="none", plus 0 pop/headline_pop on ALL EMOTIONAL/SILENT beats
+  for (const silentIdx of [30, 44]) {
+    assert.equal(ep.beats[silentIdx].bgmMood, "SILENT", `Beat ${silentIdx + 1} must use SILENT mood`);
+    assert.equal(ep.beats[silentIdx].sfxCue, "none", `Beat ${silentIdx + 1} must set sfxCue="none"`);
+  }
+  const timeline = ep.beats.map((b, idx) => ({
+    id: b.id,
+    startFrame: idx * 180,
+    durationFrames: 180,
+    stageType: b.stageType,
+    autoStageSpec: b,
+  }));
+  const sfxPlan = resolveAutoSfxPlan(timeline, 45, true, ep.storyMode);
+  for (const ev of sfxPlan) {
+    const beat = ep.beats[ev.beatIndex];
+    if (beat.bgmMood === "EMOTIONAL" || beat.bgmMood === "SILENT") {
+      assert.notEqual(ev.cueId, "pop", `${beat.id} (${beat.bgmMood}) must NEVER play pop`);
+      assert.notEqual(ev.cueId, "headline_pop", `${beat.id} (${beat.bgmMood}) must NEVER play headline_pop`);
+    }
+  }
+  const bgmSegs = resolveV24BgmSegments(timeline, 45, true);
+  for (const silentIdx of [30, 44]) {
+    const f = silentIdx * 180;
+    assert.ok(
+      bgmSegs.every((seg) => f < seg.startFrame || f >= seg.startFrame + seg.durationFrames),
+      `Beat ${silentIdx + 1} (SILENT) has zero active BGM`
+    );
+  }
+
+  // 5. Run validate_episode.mjs programmatic validation -> must achieve 0 critical errors!
+  const validatorMod = await import("../scripts/validate_episode.mjs");
+  const registered = validatorMod.loadRegisteredCustomVisuals();
+  const report = validatorMod.validateEpisodeData(rawJson, registered);
+  assert.equal(report.errors.length, 0, `Ep13 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
 });

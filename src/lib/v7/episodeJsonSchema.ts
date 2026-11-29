@@ -16,6 +16,7 @@ export type AutoStageType =
   | "FOREST_PARK"
   | "FOREST_WINTER_STAGE"
   | "MOSS_MICRO_STAGE"
+  | "CORAL_REEF_STAGE"
   | "OCEAN_UNDERWATER"
   | "BACKYARD_BALCONY_PET"
   | "SCIENCE_LAB_ROOM"
@@ -419,6 +420,62 @@ export type MossDetailId =
   | "V24_TARDI_EXPLAIN_B61_EP13_BADGE"
   | "V24_TARDI_EXPLAIN_B62_OUTRO_WAVE";
 
+/** V24.0 Tập 13: 5 môi trường rạn san hô cho bối cảnh CORAL_REEF_STAGE */
+export type ReefEnvId =
+  | "REEF_SUNLIT"
+  | "REEF_HUNTER"
+  | "CAVITATION_FLASH"
+  | "BURROW_MOLT"
+  | "DEEP_TWILIGHT";
+
+/** V24.0 Tập 13: Chi tiết sân khấu CORAL_REEF_STAGE (14 cảnh) & CLEAN_EXPLAINER MantisV24ExplainerKit (28 cảnh) */
+export type ReefDetailId =
+  | "NONE"
+  // CORAL_REEF_STAGE continuous story scenes (14 beats)
+  | "MANTIS_REEF_B01_BOXER_STARE"
+  | "MANTIS_REEF_B02_FLASH_PUNCH"
+  | "MANTIS_REEF_B15_SLINGSHOT_STALK"
+  | "MANTIS_REEF_B21_SWIVEL_EYES"
+  | "MANTIS_REEF_B29_TARGET_LOCK"
+  | "MANTIS_REEF_B33_SEAL_BURROW"
+  | "MANTIS_REEF_B35_PREDATOR_PASS"
+  | "MANTIS_REEF_B38_RIVAL_DUEL"
+  | "MANTIS_REEF_B43_BURROW_DUSK"
+  | "MANTIS_REEF_B46_DAWN_GUARDIAN"
+  | "MANTIS_REEF_B47_SHARK_VS_TINY"
+  | "MANTIS_REEF_B50_QUIET_HOME"
+  | "MANTIS_REEF_B51_KEEP_DISTANCE"
+  | "MANTIS_REEF_B52_OCEAN_MYSTERY"
+  // CLEAN_EXPLAINER MantisV24ExplainerKit scenes (28 beats)
+  | "V24_MANTIS_EXPLAIN_B05_HELLO"
+  | "V24_MANTIS_EXPLAIN_B08_MISS_STILL_HIT"
+  | "V24_MANTIS_EXPLAIN_B16_WHY_NO_BREAK"
+  | "V24_MANTIS_EXPLAIN_B20_BIOMIMICRY"
+  | "V24_MANTIS_EXPLAIN_B22_TRINOCULAR_EYE"
+  | "V24_MANTIS_EXPLAIN_B24_UV_POLARIZED"
+  | "V24_MANTIS_EXPLAIN_B25_RAINBOW_MYTH"
+  | "V24_MANTIS_EXPLAIN_B27_BEE_BUTTERFLY"
+  | "V24_MANTIS_EXPLAIN_B30_CRACKED_TROPHY"
+  | "V24_MANTIS_EXPLAIN_B31_WEAKEST_MOMENT"
+  | "V24_MANTIS_EXPLAIN_B36_FRESH_CLUBS"
+  | "V24_MANTIS_EXPLAIN_B37_LONELY_TERRITORY"
+  | "V24_MANTIS_EXPLAIN_B39_TAIL_SANDBAG"
+  | "V24_MANTIS_EXPLAIN_B40_MOTHER_EGGS"
+  | "V24_MANTIS_EXPLAIN_B41_LIFESPAN_3_6Y"
+  | "V24_MANTIS_EXPLAIN_B42_BRIGHT_BRIEF"
+  | "V24_MANTIS_EXPLAIN_B44_TARDI_VS_MANTIS"
+  | "V24_MANTIS_EXPLAIN_B45_ALL_IN_STRIKE"
+  | "V24_MANTIS_EXPLAIN_B48_THREE_WONDERS"
+  | "V24_MANTIS_EXPLAIN_B49_400M_YEARS"
+  | "V24_MANTIS_EXPLAIN_B53_THIRD_PATH"
+  | "V24_MANTIS_EXPLAIN_B54_TRANSPARENT_GLOW"
+  | "V24_MANTIS_EXPLAIN_B55_REVERSE_CLOCK"
+  | "V24_MANTIS_EXPLAIN_B57_BECOME_BABY"
+  | "V24_MANTIS_EXPLAIN_B58_INFINITE_LOOP"
+  | "V24_MANTIS_EXPLAIN_B59_JELLY_MYSTERY"
+  | "V24_MANTIS_EXPLAIN_B61_WHICH_SIDE"
+  | "V24_MANTIS_EXPLAIN_B62_OUTRO_WAVE";
+
 /** V23.0: Chủ đề giao diện bảng nghiên cứu cho HOST_EXPLAIN_OVERLAY (mặc định LAB_WHITEBOARD) */
 export type HostBoardTheme = "LAB_WHITEBOARD" | "NATURE_FIELD_BOARD";
 
@@ -538,6 +595,10 @@ export interface AutoEpisodeBeat {
   mossEnv?: MossEnvId;
   /** V24.0 Tập 12: Chi tiết sân khấu MOSS_MICRO_STAGE & CLEAN_EXPLAINER (TardigradeV24ExplainerKit) */
   mossDetail?: MossDetailId;
+  /** V24.0 Tập 13: Sắc thái rạn san hô cho CORAL_REEF_STAGE ("REEF_SUNLIT" | "REEF_HUNTER" | "CAVITATION_FLASH" | "BURROW_MOLT" | "DEEP_TWILIGHT") */
+  reefEnv?: ReefEnvId;
+  /** V24.0 Tập 13: Chi tiết sân khấu CORAL_REEF_STAGE & CLEAN_EXPLAINER (MantisV24ExplainerKit) */
+  reefDetail?: ReefDetailId;
   /** V22.5: Chế độ Freeze-Frame Host giải thích (phủ màn trắng sữa 0.84 phẳng lên nền freezeStage) */
   overlayMode?: "HOST_EXPLAIN";
   /** V22.5: Bối cảnh đời thường đứng yên làm nền cho HOST_EXPLAIN_OVERLAY (vd: SCHOOL_CLASSROOM, CITY_LIVING_ROOM) */
@@ -613,6 +674,7 @@ export const VALID_STAGE_TYPES: readonly AutoStageType[] = [
   "FOREST_PARK",
   "FOREST_WINTER_STAGE",
   "MOSS_MICRO_STAGE",
+  "CORAL_REEF_STAGE",
   "OCEAN_UNDERWATER",
   "BACKYARD_BALCONY_PET",
   "SCIENCE_LAB_ROOM",
@@ -1789,6 +1851,75 @@ function sanitizeMossDetailId(raw: unknown): MossDetailId | undefined {
     : undefined;
 }
 
+const VALID_REEF_ENVS: readonly ReefEnvId[] = [
+  "REEF_SUNLIT",
+  "REEF_HUNTER",
+  "CAVITATION_FLASH",
+  "BURROW_MOLT",
+  "DEEP_TWILIGHT",
+];
+const VALID_REEF_DETAILS: readonly ReefDetailId[] = [
+  "NONE",
+  "MANTIS_REEF_B01_BOXER_STARE",
+  "MANTIS_REEF_B02_FLASH_PUNCH",
+  "MANTIS_REEF_B15_SLINGSHOT_STALK",
+  "MANTIS_REEF_B21_SWIVEL_EYES",
+  "MANTIS_REEF_B29_TARGET_LOCK",
+  "MANTIS_REEF_B33_SEAL_BURROW",
+  "MANTIS_REEF_B35_PREDATOR_PASS",
+  "MANTIS_REEF_B38_RIVAL_DUEL",
+  "MANTIS_REEF_B43_BURROW_DUSK",
+  "MANTIS_REEF_B46_DAWN_GUARDIAN",
+  "MANTIS_REEF_B47_SHARK_VS_TINY",
+  "MANTIS_REEF_B50_QUIET_HOME",
+  "MANTIS_REEF_B51_KEEP_DISTANCE",
+  "MANTIS_REEF_B52_OCEAN_MYSTERY",
+  "V24_MANTIS_EXPLAIN_B05_HELLO",
+  "V24_MANTIS_EXPLAIN_B08_MISS_STILL_HIT",
+  "V24_MANTIS_EXPLAIN_B16_WHY_NO_BREAK",
+  "V24_MANTIS_EXPLAIN_B20_BIOMIMICRY",
+  "V24_MANTIS_EXPLAIN_B22_TRINOCULAR_EYE",
+  "V24_MANTIS_EXPLAIN_B24_UV_POLARIZED",
+  "V24_MANTIS_EXPLAIN_B25_RAINBOW_MYTH",
+  "V24_MANTIS_EXPLAIN_B27_BEE_BUTTERFLY",
+  "V24_MANTIS_EXPLAIN_B30_CRACKED_TROPHY",
+  "V24_MANTIS_EXPLAIN_B31_WEAKEST_MOMENT",
+  "V24_MANTIS_EXPLAIN_B36_FRESH_CLUBS",
+  "V24_MANTIS_EXPLAIN_B37_LONELY_TERRITORY",
+  "V24_MANTIS_EXPLAIN_B39_TAIL_SANDBAG",
+  "V24_MANTIS_EXPLAIN_B40_MOTHER_EGGS",
+  "V24_MANTIS_EXPLAIN_B41_LIFESPAN_3_6Y",
+  "V24_MANTIS_EXPLAIN_B42_BRIGHT_BRIEF",
+  "V24_MANTIS_EXPLAIN_B44_TARDI_VS_MANTIS",
+  "V24_MANTIS_EXPLAIN_B45_ALL_IN_STRIKE",
+  "V24_MANTIS_EXPLAIN_B48_THREE_WONDERS",
+  "V24_MANTIS_EXPLAIN_B49_400M_YEARS",
+  "V24_MANTIS_EXPLAIN_B53_THIRD_PATH",
+  "V24_MANTIS_EXPLAIN_B54_TRANSPARENT_GLOW",
+  "V24_MANTIS_EXPLAIN_B55_REVERSE_CLOCK",
+  "V24_MANTIS_EXPLAIN_B57_BECOME_BABY",
+  "V24_MANTIS_EXPLAIN_B58_INFINITE_LOOP",
+  "V24_MANTIS_EXPLAIN_B59_JELLY_MYSTERY",
+  "V24_MANTIS_EXPLAIN_B61_WHICH_SIDE",
+  "V24_MANTIS_EXPLAIN_B62_OUTRO_WAVE",
+];
+
+function sanitizeReefEnvId(raw: unknown): ReefEnvId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_REEF_ENVS as readonly string[]).includes(norm)
+    ? (norm as ReefEnvId)
+    : undefined;
+}
+
+function sanitizeReefDetailId(raw: unknown): ReefDetailId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_REEF_DETAILS as readonly string[]).includes(norm)
+    ? (norm as ReefDetailId)
+    : undefined;
+}
+
 function sanitizeHostBoardHighlightId(raw: unknown): HostBoardHighlightId | undefined {
   if (typeof raw !== "string") return undefined;
   const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
@@ -1942,6 +2073,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
     const forestDetail = sanitizeForestDetailId(rb?.forestDetail ?? rb?.frogDetail);
     const mossEnv = sanitizeMossEnvId(rb?.mossEnv ?? rb?.env);
     const mossDetail = sanitizeMossDetailId(rb?.mossDetail ?? rb?.tardiDetail);
+    const reefEnv = sanitizeReefEnvId(rb?.reefEnv ?? rb?.env);
+    const reefDetail = sanitizeReefDetailId(rb?.reefDetail ?? rb?.mantisDetail);
     const oceanBubble =
       typeof rb?.oceanBubble === "string" && rb.oceanBubble.trim()
         ? rb.oceanBubble.trim().slice(0, 96)
@@ -2066,6 +2199,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
       ...(forestDetail && forestDetail !== "NONE" ? { forestDetail } : {}),
       ...(mossEnv ? { mossEnv } : {}),
       ...(mossDetail && mossDetail !== "NONE" ? { mossDetail } : {}),
+      ...(reefEnv ? { reefEnv } : {}),
+      ...(reefDetail && reefDetail !== "NONE" ? { reefDetail } : {}),
       ...(oceanBubble ? { oceanBubble } : {}),
       ...(oceanSpeaker ? { oceanSpeaker } : {}),
       ...(overlayMode ? { overlayMode } : {}),

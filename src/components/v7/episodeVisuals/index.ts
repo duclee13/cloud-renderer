@@ -20,6 +20,16 @@ import {
   TardiFragileTruthVisual,
 } from './tardigradeVisualsV24';
 import {
+  MantisPunchSpeedVisual,
+  MantisCavitationVisual,
+  MantisSaddleSpringVisual,
+  MantisArmorShieldVisual,
+  MantisEyeTwistVisual,
+  MantisGlassBreakVisual,
+  MantisMoltCycleVisual,
+  MantisJellyTeaserVisual,
+} from './mantisVisualsV24';
+import {
   GumIngredientsSplitVisual,
   EsophagusSlideVisual,
   StomachAcidDissolveVisual,
@@ -492,4 +502,14 @@ export const EPISODE_VISUAL_REGISTRY: Record<string, React.FC<EpisodeVisualProps
   TARDI_SPACE_FOTON: TardiSpaceFotonVisual,
   TARDI_30_YEARS_ICE: Tardi30YearsIceVisual,
   TARDI_FRAGILE_TRUTH: TardiFragileTruthVisual,
+
+  // Episode 13 V24.0 Story-First Animal POV (8 Full-Bleed Science Visuals: Mantis Shrimp Bullet Punch)
+  MANTIS_PUNCH_SPEED: MantisPunchSpeedVisual,
+  MANTIS_CAVITATION: MantisCavitationVisual,
+  MANTIS_SADDLE_SPRING: MantisSaddleSpringVisual,
+  MANTIS_ARMOR_SHIELD: MantisArmorShieldVisual,
+  MANTIS_EYE_TWIST: MantisEyeTwistVisual,
+  MANTIS_GLASS_BREAK: MantisGlassBreakVisual,
+  MANTIS_MOLT_CYCLE: MantisMoltCycleVisual,
+  MANTIS_JELLY_TEASER: MantisJellyTeaserVisual,
 };

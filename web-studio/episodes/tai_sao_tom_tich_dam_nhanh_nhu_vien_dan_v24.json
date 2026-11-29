@@ -1,0 +1,1738 @@
+{
+  "title": "Tôi Đấm Nhanh Ngang Viên Đạn... Làm Sôi Cả Nước Biển!",
+  "slug": "tai_sao_tom_tich_dam_nhanh_nhu_vien_dan_v24",
+  "topic": "Tại sao tôm tích đấm nhanh ngang viên đạn và làm sôi cả nước biển",
+  "storyMode": "ANIMAL_POV",
+  "bgmEnabled": true,
+  "sfxEnabled": true,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "Nhìn tôi sặc sỡ như đồ chơi dưới đáy biển đúng không? Nhưng chỉ một cú vung càng của tôi là đủ làm nứt kính bể cá.",
+      "ttsText": "Nhìn tôi sặc sỡ như đồ chơi dưới đáy biển đúng không? Nhưng chỉ một cú vung càng của tôi là đủ làm nứt kính bể cá.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_HUNTER",
+      "reefDetail": "MANTIS_REEF_B01_BOXER_STARE",
+      "timeBadge": "ĐÁY RẠN SAN HÔ",
+      "kineticHeadline": {
+        "text": "ĐỪNG NHÌN VẺ NGOÀI",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "HOOK_INTRIGUE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 920,
+        "focusY": 700
+      }
+    },
+    {
+      "id": "b02",
+      "text": "Bạn vừa chớp mắt xong phải không? Cú vung càng của tôi còn nhanh gấp năm mươi lần cái chớp mắt đó, bạn không kịp thấy đâu.",
+      "ttsText": "Bạn vừa chớp mắt xong phải không? Cú vung càng của tôi còn nhanh gấp năm mươi lần cái chớp mắt đó, bạn không kịp thấy đâu.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "CAVITATION_FLASH",
+      "reefDetail": "MANTIS_REEF_B02_FLASH_PUNCH",
+      "timeBadge": "ĐÁY RẠN SAN HÔ",
+      "kineticHeadline": {
+        "text": "NHANH GẤP 50 CHỚP MẮT",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.02,
+        "toScale": 1.07,
+        "focusX": 1000,
+        "focusY": 690
+      }
+    },
+    {
+      "id": "b03",
+      "text": "Đôi càng trước của tôi lao đi dưới nước với vận tốc khoảng tám mươi cây số một giờ, gia tốc ngang một viên đạn súng ngắn.",
+      "ttsText": "Đôi càng trước của tôi lao đi dưới nước với vận tốc khoảng tám mươi cây số một giờ, gia tốc ngang một viên đạn súng ngắn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_PUNCH_SPEED",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "NHANH NGANG VIÊN ĐẠN",
+        "tone": "GOLD"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b04",
+      "text": "Cú va đập mạnh gấp hàng trăm lần trọng lượng cơ thể tôi, dư sức đập tan vỏ cua, vỏ ốc cứng như đá chỉ trong một phát.",
+      "ttsText": "Cú va đập mạnh gấp hàng trăm lần trọng lượng cơ thể tôi, dư sức đập tan vỏ cua, vỏ ốc cứng như đá chỉ trong một phát.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_PUNCH_SPEED",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "LỰC ĐẤM GẤP TRĂM LẦN",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b05",
+      "text": "Tôi là tôm tích công, võ sĩ đáng gờm nhất đại dương, dù chiều dài cả người chỉ cỡ một bàn tay của bạn.",
+      "ttsText": "Tôi là tôm tích công, võ sĩ đáng gờm nhất đại dương, dù chiều dài cả người chỉ cỡ một bàn tay của bạn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B05_HELLO",
+      "kineticHeadline": {
+        "text": "TÔI LÀ TÔM TÍCH",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b06",
+      "text": "Nhiều người mê bộ giáp cầu vồng của tôi nên mang về nuôi trong bể kính, rồi tá hỏa khi tôi đấm nứt toác cả vách kính.",
+      "ttsText": "Nhiều người mê bộ giáp cầu vồng của tôi nên mang về nuôi trong bể kính, rồi tá hỏa khi tôi đấm nứt toác cả vách kính.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "customVisual": "MANTIS_GLASS_BREAK",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "ĐẬP NỨT KÍNH BỂ CÁ",
+        "tone": "ALERT"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b07",
+      "text": "Vì vậy các thủy cung muốn nuôi tôi đều phải dùng bể nhựa chịu lực thật dày, và tuyệt đối không dám thả chung con vật nào khác.",
+      "ttsText": "Vì vậy các thủy cung muốn nuôi tôi đều phải dùng bể nhựa chịu lực thật dày, và tuyệt đối không dám thả chung con vật nào khác.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "customVisual": "MANTIS_GLASS_BREAK",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "PHẢI NUÔI BỂ NHỰA DÀY",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b08",
+      "text": "Nhưng phần điên rồ nhất còn chưa tới đâu. Ngay cả khi tôi đấm trượt mục tiêu, con mồi trước mặt vẫn có thể gục tại chỗ.",
+      "ttsText": "Nhưng phần điên rồ nhất còn chưa tới đâu. Ngay cả khi tôi đấm trượt mục tiêu, con mồi trước mặt vẫn có thể gục tại chỗ.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B08_MISS_STILL_HIT",
+      "kineticHeadline": {
+        "text": "ĐÁNH TRƯỢT VẪN TRÚNG!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b09",
+      "text": "Khi càng tôi lao quá nhanh, nước phía sau không kịp tràn vào lấp chỗ trống, làm áp suất tụt mạnh và sinh ra một bong bóng khí.",
+      "ttsText": "Khi càng tôi lao quá nhanh, nước phía sau không kịp tràn vào lấp chỗ trống, làm áp suất tụt mạnh và sinh ra một bong bóng khí.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_CAVITATION",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "XÉ NƯỚC TẠO BONG BÓNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b10",
+      "text": "Chỉ một phần nghìn giây sau, bong bóng ấy sụp đổ dữ dội, phát ra một tia sáng nhỏ và nhiệt độ tức thời hơn bốn nghìn độ.",
+      "ttsText": "Chỉ một phần nghìn giây sau, bong bóng ấy sụp đổ dữ dội, phát ra một tia sáng nhỏ và nhiệt độ tức thời hơn bốn nghìn độ.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_CAVITATION",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "NÓNG NHƯ MẶT TRỜI!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "sparkle",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b11",
+      "text": "Sóng xung kích từ vụ nổ ấy đập bồi thêm một cú thứ hai cực mạnh, khiến con mồi choáng váng hoặc vỡ vỏ ngay tức khắc.",
+      "ttsText": "Sóng xung kích từ vụ nổ ấy đập bồi thêm một cú thứ hai cực mạnh, khiến con mồi choáng váng hoặc vỡ vỏ ngay tức khắc.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_CAVITATION",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "HAI ĐÒN MỘT PHÁT!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b12",
+      "text": "Khoan đã. Nếu tôi chỉ dùng cơ bắp vung tay bình thường như con người thì không bao giờ đạt nổi tốc độ kinh khủng đó dưới nước.",
+      "ttsText": "Khoan đã. Nếu tôi chỉ dùng cơ bắp vung tay bình thường như con người thì không bao giờ đạt nổi tốc độ kinh khủng đó dưới nước.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "MANTIS_SADDLE_SPRING",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "CƠ BẮP KHÔNG ĐỦ NHANH",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b13",
+      "text": "Bí mật nằm ở mảnh vỏ hình yên ngựa ngay khớp càng của tôi, hoạt động như chiếc lò xo siêu cứng có chốt khóa.",
+      "ttsText": "Bí mật nằm ở mảnh vỏ hình yên ngựa ngay khớp càng của tôi, hoạt động như chiếc lò xo siêu cứng có chốt khóa.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "MANTIS_SADDLE_SPRING",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "LÒ XO HÌNH YÊN NGỰA",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b14",
+      "text": "Tôi từ từ gồng cơ nén chặt chiếc lò xo này lại. Đến đúng khoảnh khắc, tôi nhả chốt khóa, toàn bộ năng lượng bung nổ tức thì.",
+      "ttsText": "Tôi từ từ gồng cơ nén chặt chiếc lò xo này lại. Đến đúng khoảnh khắc, tôi nhả chốt khóa, toàn bộ năng lượng bung nổ tức thì.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "MANTIS_SADDLE_SPRING",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "BUÔNG CHỐT LÀ PHÓNG!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b15",
+      "text": "Cơ chế này giống hệt bạn kéo căng dây ná thun rồi bất ngờ thả tay, giúp tôi tung lực vượt xa giới hạn cơ bắp bình thường.",
+      "ttsText": "Cơ chế này giống hệt bạn kéo căng dây ná thun rồi bất ngờ thả tay, giúp tôi tung lực vượt xa giới hạn cơ bắp bình thường.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_SUNLIT",
+      "reefDetail": "MANTIS_REEF_B15_SLINGSHOT_STALK",
+      "timeBadge": "RÌNH MỒI SAN HÔ",
+      "kineticHeadline": {
+        "text": "CHIẾC NÁ THUN SỐNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 940,
+        "focusY": 720
+      }
+    },
+    {
+      "id": "b16",
+      "text": "Nhưng một câu hỏi lớn đặt ra: nếu bạn đấm vào tường bằng lực như vậy, tay bạn sẽ nát bét. Tại sao càng tôi không vỡ?",
+      "ttsText": "Nhưng một câu hỏi lớn đặt ra: nếu bạn đấm vào tường bằng lực như vậy, tay bạn sẽ nát bét. Tại sao càng tôi không vỡ?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B16_WHY_NO_BREAK",
+      "kineticHeadline": {
+        "text": "SAO CÀNG KHÔNG VỠ?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b17",
+      "text": "Đôi càng của tôi là một kiệt tác kỹ thuật của tự nhiên. Mặt ngoài phủ lớp khoáng cực cứng để chịu cú va chạm đầu tiên.",
+      "ttsText": "Đôi càng của tôi là một kiệt tác kỹ thuật của tự nhiên. Mặt ngoài phủ lớp khoáng cực cứng để chịu cú va chạm đầu tiên.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "MANTIS_ARMOR_SHIELD",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "GIÁP KHOÁNG SIÊU CỨNG",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b18",
+      "text": "Ngay bên dưới là hàng chục lớp sợi xếp xoay góc dần như cầu thang xoắn. Nếu có vết nứt, nó bị bẻ cong và tắt ngấm ngay.",
+      "ttsText": "Ngay bên dưới là hàng chục lớp sợi xếp xoay góc dần như cầu thang xoắn. Nếu có vết nứt, nó bị bẻ cong và tắt ngấm ngay.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "MANTIS_ARMOR_SHIELD",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "GIÁP XOẮN CHẶN NỨT",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b19",
+      "text": "Nghiên cứu năm hai nghìn không trăm hai mươi lăm còn phát hiện lớp xoắn ốc này lọc sạch sóng chấn động bảo vệ mô mềm bên trong.",
+      "ttsText": "Nghiên cứu năm hai nghìn không trăm hai mươi lăm còn phát hiện lớp xoắn ốc này lọc sạch sóng chấn động bảo vệ mô mềm bên trong.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "MANTIS_ARMOR_SHIELD",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "BỘ LỌC SÓNG CHẤN ĐỘNG",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b20",
+      "text": "Nhờ cấu trúc ấy, các kỹ sư đang mô phỏng càng của tôi để chế tạo áo giáp chống đạn và thân máy bay bền hơn.",
+      "ttsText": "Nhờ cấu trúc ấy, các kỹ sư đang mô phỏng càng của tôi để chế tạo áo giáp chống đạn và thân máy bay bền hơn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B20_BIOMIMICRY",
+      "kineticHeadline": {
+        "text": "CON NGƯỜI HỌC THEO",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b21",
+      "text": "Chưa hết đâu. Ngoài cú đấm trời giáng, tôi còn nổi tiếng khắp thế giới nhờ đôi mắt kỳ dị gắn trên hai cuống xoay độc lập.",
+      "ttsText": "Chưa hết đâu. Ngoài cú đấm trời giáng, tôi còn nổi tiếng khắp thế giới nhờ đôi mắt kỳ dị gắn trên hai cuống xoay độc lập.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_SUNLIT",
+      "reefDetail": "MANTIS_REEF_B21_SWIVEL_EYES",
+      "timeBadge": "VŨ KHÍ THỨ HAI",
+      "kineticHeadline": {
+        "text": "ĐÔI MẮT KỲ LẠ NHẤT",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 920,
+        "focusY": 690
+      }
+    },
+    {
+      "id": "b22",
+      "text": "Con người phải dùng cả hai mắt mới đoán được khoảng cách. Còn mỗi con mắt của tôi chia làm ba phần, tự đo độ sâu độc lập.",
+      "ttsText": "Con người phải dùng cả hai mắt mới đoán được khoảng cách. Còn mỗi con mắt của tôi chia làm ba phần, tự đo độ sâu độc lập.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B22_TRINOCULAR_EYE",
+      "kineticHeadline": {
+        "text": "MỖI MẮT TỰ ĐO ĐỘ SÂU",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b23",
+      "text": "Sốc hơn nữa: mắt người chỉ có ba loại tế bào nhận màu cơ bản, còn mắt tôi có tới mười hai đến mười sáu loại.",
+      "ttsText": "Sốc hơn nữa: mắt người chỉ có ba loại tế bào nhận màu cơ bản, còn mắt tôi có tới mười hai đến mười sáu loại.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "MANTIS_EYE_TWIST",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "16 KÊNH NHẬN MÀU!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b24",
+      "text": "Tôi nhìn được cả tia cực tím lẫn ánh sáng phân cực xoắn tròn, thứ mà mắt người hoàn toàn mù tịt không bao giờ thấy nổi.",
+      "ttsText": "Tôi nhìn được cả tia cực tím lẫn ánh sáng phân cực xoắn tròn, thứ mà mắt người hoàn toàn mù tịt không bao giờ thấy nổi.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B24_UV_POLARIZED",
+      "kineticHeadline": {
+        "text": "THẤY CẢ TIA CỰC TÍM",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b25",
+      "text": "Nghe tới đây, chắc bạn tưởng tôi nhìn thấy cả tỷ màu sắc đẹp hơn cầu vồng của con người gấp vạn lần đúng không?",
+      "ttsText": "Nghe tới đây, chắc bạn tưởng tôi nhìn thấy cả tỷ màu sắc đẹp hơn cầu vồng của con người gấp vạn lần đúng không?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B25_RAINBOW_MYTH",
+      "kineticHeadline": {
+        "text": "THẾ GIỚI SIÊU RỰC RỠ?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b26",
+      "text": "Bất ngờ chưa: thí nghiệm khoa học năm hai nghìn không trăm mười bốn chứng minh tôi phân biệt sắc độ màu còn kém hơn cả con người!",
+      "ttsText": "Bất ngờ chưa: thí nghiệm khoa học năm hai nghìn không trăm mười bốn chứng minh tôi phân biệt sắc độ màu còn kém hơn cả con người!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "MANTIS_EYE_TWIST",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "PHÂN BIỆT MÀU KÉM!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b27",
+      "text": "Thậm chí mắt tôi còn phân biệt màu sắc thua cả ong và bướm, dù số lượng tế bào nhận màu của tôi nhiều áp đảo chúng.",
+      "ttsText": "Thậm chí mắt tôi còn phân biệt màu sắc thua cả ong và bướm, dù số lượng tế bào nhận màu của tôi nhiều áp đảo chúng.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B27_BEE_BUTTERFLY",
+      "kineticHeadline": {
+        "text": "THUA CẢ ONG VÀ BƯỚM",
+        "tone": "ALERT"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b28",
+      "text": "Lý do rất thực dụng: não tôi quá nhỏ để tính toán pha màu, nên mắt tôi quét thẳng màu sắc như máy quét mã vạch.",
+      "ttsText": "Lý do rất thực dụng: não tôi quá nhỏ để tính toán pha màu, nên mắt tôi quét thẳng màu sắc như máy quét mã vạch.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "MANTIS_EYE_TWIST",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "MÁY QUÉT MÃ VẠCH SỐNG",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b29",
+      "text": "Ở đáy biển, chậm nửa giây là mất bữa tối hoặc mất mạng. Đổi sự tinh tế màu sắc lấy tốc độ phản xạ là món hời lớn.",
+      "ttsText": "Ở đáy biển, chậm nửa giây là mất bữa tối hoặc mất mạng. Đổi sự tinh tế màu sắc lấy tốc độ phản xạ là món hời lớn.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_HUNTER",
+      "reefDetail": "MANTIS_REEF_B29_TARGET_LOCK",
+      "timeBadge": "TRONG TÍCH TẮC",
+      "kineticHeadline": {
+        "text": "ĐỔI MÀU LẤY TỐC ĐỘ",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 720
+      }
+    },
+    {
+      "id": "b30",
+      "text": "Nghe qua thì tôi chẳng khác nào siêu chiến binh hoàn hảo: đấm như đạn, giáp lọc chấn động, mắt quét tốc độ. Nhưng đời không đẹp vậy.",
+      "ttsText": "Nghe qua thì tôi chẳng khác nào siêu chiến binh hoàn hảo: đấm như đạn, giáp lọc chấn động, mắt quét tốc độ. Nhưng đời không đẹp vậy.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B30_CRACKED_TROPHY",
+      "kineticHeadline": {
+        "text": "KHÔNG AI BẤT BẠI ĐÂU",
+        "tone": "ALERT"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b31",
+      "text": "Ngay cả võ sĩ hung hăng nhất đại dương cũng có những ngày phải trốn chui trốn lủi, mềm nhũn và hoàn toàn bất lực.",
+      "ttsText": "Ngay cả võ sĩ hung hăng nhất đại dương cũng có những ngày phải trốn chui trốn lủi, mềm nhũn và hoàn toàn bất lực.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B31_WEAKEST_MOMENT",
+      "kineticHeadline": {
+        "text": "KHOẢNH KHẮC YẾU NHẤT",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "SILENT",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.45,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b32",
+      "text": "Dù lớp giáp xịn tới đâu, sau hàng nghìn cú đấm nát vỏ cua vỏ ốc, đôi càng của tôi vẫn bị trầy xước và nứt mẻ dần.",
+      "ttsText": "Dù lớp giáp xịn tới đâu, sau hàng nghìn cú đấm nát vỏ cua vỏ ốc, đôi càng của tôi vẫn bị trầy xước và nứt mẻ dần.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_MOLT_CYCLE",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "CÀNG CŨNG BỊ MÒN XƯỚC",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b33",
+      "text": "Để thay đôi càng mới và lớn lên, tôi buộc phải lột xác. Trước ngày đó, tôi lặng lẽ gom mảnh san hô bịt kín cửa hang.",
+      "ttsText": "Để thay đôi càng mới và lớn lên, tôi buộc phải lột xác. Trước ngày đó, tôi lặng lẽ gom mảnh san hô bịt kín cửa hang.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "BURROW_MOLT",
+      "reefDetail": "MANTIS_REEF_B33_SEAL_BURROW",
+      "timeBadge": "MÙA LỘT XÁC",
+      "kineticHeadline": {
+        "text": "TỰ NHỐT TRONG HANG",
+        "tone": "INFO"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 720
+      }
+    },
+    {
+      "id": "b34",
+      "text": "Ngay khi chui khỏi lớp vỏ cũ, toàn thân tôi mềm oặt như thạch. Lúc này tôi không thể tung nổi dù chỉ một cú đấm nhẹ.",
+      "ttsText": "Ngay khi chui khỏi lớp vỏ cũ, toàn thân tôi mềm oặt như thạch. Lúc này tôi không thể tung nổi dù chỉ một cú đấm nhẹ.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_MOLT_CYCLE",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "MỀM NHŨN BẤT LỰC",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "heartbeat",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b35",
+      "text": "Nếu kẻ săn mồi hay đồng loại phá được cửa hang lúc này, tay đấm đáng sợ nhất rạn san hô sẽ thành bữa tối ngay.",
+      "ttsText": "Nếu kẻ săn mồi hay đồng loại phá được cửa hang lúc này, tay đấm đáng sợ nhất rạn san hô sẽ thành bữa tối ngay.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "BURROW_MOLT",
+      "reefDetail": "MANTIS_REEF_B35_PREDATOR_PASS",
+      "timeBadge": "MÙA LỘT XÁC",
+      "kineticHeadline": {
+        "text": "MỘT VẾT CẮN LÀ HẾT",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "heartbeat",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.02,
+        "toScale": 1.05,
+        "focusX": 960,
+        "focusY": 690
+      }
+    },
+    {
+      "id": "b36",
+      "text": "Nếu sống sót qua vài ngày đợi lớp giáp mới cứng lại, tôi sẽ bước ra ngoài với đôi càng mới tinh, sắc bén như vừa xuất xưởng.",
+      "ttsText": "Nếu sống sót qua vài ngày đợi lớp giáp mới cứng lại, tôi sẽ bước ra ngoài với đôi càng mới tinh, sắc bén như vừa xuất xưởng.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B36_FRESH_CLUBS",
+      "kineticHeadline": {
+        "text": "MỌC LẠI ĐÔI CÀNG MỚI",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b37",
+      "text": "Còn một cái giá khác cho sức mạnh của tôi: tính chiếm hữu lãnh thổ quá cao khiến gần như chẳng loài nào dám ở gần.",
+      "ttsText": "Còn một cái giá khác cho sức mạnh của tôi: tính chiếm hữu lãnh thổ quá cao khiến gần như chẳng loài nào dám ở gần.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B37_LONELY_TERRITORY",
+      "kineticHeadline": {
+        "text": "CÔ ĐỘC VÌ QUÁ HUNG DỮ",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b38",
+      "text": "Ngay cả khi gặp một con tôm tích khác tới tranh hang, chúng tôi cũng lao vào đấm thẳng vào giáp đuôi của nhau để phân thắng bại.",
+      "ttsText": "Ngay cả khi gặp một con tôm tích khác tới tranh hang, chúng tôi cũng lao vào đấm thẳng vào giáp đuôi của nhau để phân thắng bại.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_SUNLIT",
+      "reefDetail": "MANTIS_REEF_B38_RIVAL_DUEL",
+      "timeBadge": "TRANH GIÀNH HANG",
+      "kineticHeadline": {
+        "text": "ĐẤU TAY ĐÔI CÙNG LOÀI",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 710
+      }
+    },
+    {
+      "id": "b39",
+      "text": "Phần đuôi của chúng tôi cũng dày cứng như bao cát tập võ, để hai kẻ hung hăng thử sức mà ít khi giết nhau.",
+      "ttsText": "Phần đuôi của chúng tôi cũng dày cứng như bao cát tập võ, để hai kẻ hung hăng thử sức mà ít khi giết nhau.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B39_TAIL_SANDBAG",
+      "kineticHeadline": {
+        "text": "GIÁP ĐUÔI NHƯ BAO CÁT",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b40",
+      "text": "Ít ai ngờ phía sau vẻ ngoài hung dữ ấy, tôm tích cái lại ôm chặt khối trứng hàng nghìn quả trước ngực, chăm sóc suốt nhiều tuần.",
+      "ttsText": "Ít ai ngờ phía sau vẻ ngoài hung dữ ấy, tôm tích cái lại ôm chặt khối trứng hàng nghìn quả trước ngực, chăm sóc suốt nhiều tuần.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B40_MOTHER_EGGS",
+      "kineticHeadline": {
+        "text": "ÔM HÀNG NGHÌN TRỨNG",
+        "tone": "GOLD"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b41",
+      "text": "Đổi lại cho nguồn năng lượng bùng nổ ấy, ngoài tự nhiên đa phần chúng tôi chỉ sống vỏn vẹn khoảng ba đến sáu năm.",
+      "ttsText": "Đổi lại cho nguồn năng lượng bùng nổ ấy, ngoài tự nhiên đa phần chúng tôi chỉ sống vỏn vẹn khoảng ba đến sáu năm.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B41_LIFESPAN_3_6Y",
+      "kineticHeadline": {
+        "text": "TUỔI ĐỜI NGẮN NGỦI",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b42",
+      "text": "Không kéo dài hàng thế kỷ, không ngủ đông tránh đời. Mỗi ngày sống của tôi đều rực rỡ, căng tràn và đầy những trận chiến.",
+      "ttsText": "Không kéo dài hàng thế kỷ, không ngủ đông tránh đời. Mỗi ngày sống của tôi đều rực rỡ, căng tràn và đầy những trận chiến.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B42_BRIGHT_BRIEF",
+      "kineticHeadline": {
+        "text": "RỰC RỠ RỒI CHỚP TẮT",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "heartbeat",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b43",
+      "text": "Tự nhiên rất công bằng: trao tôi cú đấm xé nước, nhưng bắt trả giá bằng sự đơn độc và những lần lột xác đầy rủi ro.",
+      "ttsText": "Tự nhiên rất công bằng: trao tôi cú đấm xé nước, nhưng bắt trả giá bằng sự đơn độc và những lần lột xác đầy rủi ro.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "DEEP_TWILIGHT",
+      "reefDetail": "MANTIS_REEF_B43_BURROW_DUSK",
+      "timeBadge": "HOÀNG HÔN BIỂN",
+      "kineticHeadline": {
+        "text": "KHÔNG GÌ MIỄN PHÍ",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "SUNSET",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 820,
+        "focusY": 720
+      }
+    },
+    {
+      "id": "b44",
+      "text": "Nếu gấu nước chọn thu mình lại làm bậc thầy phòng thủ tuyệt đối, thì tôi đi theo con đường ngược lại hoàn toàn.",
+      "ttsText": "Nếu gấu nước chọn thu mình lại làm bậc thầy phòng thủ tuyệt đối, thì tôi đi theo con đường ngược lại hoàn toàn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B44_TARDI_VS_MANTIS",
+      "kineticHeadline": {
+        "text": "GẤU NƯỚC VÀ TÔI",
+        "tone": "GOLD"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b45",
+      "text": "Tôi không chờ đợi cơn mưa, cũng không trốn vào giấc ngủ dài. Cách tôi tồn tại là nén toàn bộ sức lực cho khoảnh khắc quyết định.",
+      "ttsText": "Tôi không chờ đợi cơn mưa, cũng không trốn vào giấc ngủ dài. Cách tôi tồn tại là nén toàn bộ sức lực cho khoảnh khắc quyết định.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B45_ALL_IN_STRIKE",
+      "kineticHeadline": {
+        "text": "MỘT LẦN ĐÁNH HẾT SỨC",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "SILENT",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.45,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b46",
+      "text": "Mỗi sáng nắng chiếu xuống rạn san hô, tôi lại ló đôi mắt cầu vồng ra khỏi hang, sẵn sàng cho một ngày đi săn mới.",
+      "ttsText": "Mỗi sáng nắng chiếu xuống rạn san hô, tôi lại ló đôi mắt cầu vồng ra khỏi hang, sẵn sàng cho một ngày đi săn mới.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_SUNLIT",
+      "reefDetail": "MANTIS_REEF_B46_DAWN_GUARDIAN",
+      "timeBadge": "BÌNH MINH BIỂN",
+      "kineticHeadline": {
+        "text": "NGƯỜI GÁC RẠN SAN HÔ",
+        "tone": "GOLD"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 820,
+        "focusY": 720
+      }
+    },
+    {
+      "id": "b47",
+      "text": "Hóa ra sức mạnh đáng sợ nhất không phải lúc nào cũng đến từ thân hình khổng lồ như cá mập hay cá voi.",
+      "ttsText": "Hóa ra sức mạnh đáng sợ nhất không phải lúc nào cũng đến từ thân hình khổng lồ như cá mập hay cá voi.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_SUNLIT",
+      "reefDetail": "MANTIS_REEF_B47_SHARK_VS_TINY",
+      "timeBadge": "BÌNH MINH BIỂN",
+      "kineticHeadline": {
+        "text": "NHỎ MÀ ĐẦY KỸ THUẬT",
+        "tone": "INFO"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 920,
+        "focusY": 680
+      }
+    },
+    {
+      "id": "b48",
+      "text": "Trong cơ thể bé bằng bàn tay, tiến hóa nhét gọn chiếc lò xo siêu tốc, bộ giáp lọc chấn động và đôi mắt quét nhanh.",
+      "ttsText": "Trong cơ thể bé bằng bàn tay, tiến hóa nhét gọn chiếc lò xo siêu tốc, bộ giáp lọc chấn động và đôi mắt quét nhanh.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B48_THREE_WONDERS",
+      "kineticHeadline": {
+        "text": "BA KỲ QUAN TRONG MỘT",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b49",
+      "text": "Nhờ bộ trang bị hoàn hảo đó, dòng họ tôm tích chúng tôi đã tung hoành khắp các đại dương gần bốn trăm triệu năm qua.",
+      "ttsText": "Nhờ bộ trang bị hoàn hảo đó, dòng họ tôm tích chúng tôi đã tung hoành khắp các đại dương gần bốn trăm triệu năm qua.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B49_400M_YEARS",
+      "kineticHeadline": {
+        "text": "GẦN 400 TRIỆU NĂM",
+        "tone": "GOLD"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b50",
+      "text": "Chúng tôi chẳng cần gây chú ý. Chỉ cần một khe san hô yên tĩnh và vài chú cua đi ngang là đủ một ngày trọn vẹn.",
+      "ttsText": "Chúng tôi chẳng cần gây chú ý. Chỉ cần một khe san hô yên tĩnh và vài chú cua đi ngang là đủ một ngày trọn vẹn.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "REEF_SUNLIT",
+      "reefDetail": "MANTIS_REEF_B50_QUIET_HOME",
+      "timeBadge": "RẠN SAN HÔ",
+      "kineticHeadline": {
+        "text": "MỘT VÕ SĨ THẦM LẶNG",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 920,
+        "focusY": 720
+      }
+    },
+    {
+      "id": "b51",
+      "text": "Lần tới đi lặn biển mà thấy chú tôm sặc sỡ cầu vồng nhìn bạn từ khe đá, nhớ đừng đưa tay chạm vào nhé.",
+      "ttsText": "Lần tới đi lặn biển mà thấy chú tôm sặc sỡ cầu vồng nhìn bạn từ khe đá, nhớ đừng đưa tay chạm vào nhé.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "DEEP_TWILIGHT",
+      "reefDetail": "MANTIS_REEF_B51_KEEP_DISTANCE",
+      "timeBadge": "ĐÁY ĐẠI DƯƠNG",
+      "kineticHeadline": {
+        "text": "NHỚ GIỮ KHOẢNG CÁCH",
+        "tone": "INFO"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "SUNSET",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 880,
+        "focusY": 710
+      }
+    },
+    {
+      "id": "b52",
+      "text": "Vì dưới làn nước xanh thẳm kia, mỗi sinh vật nhỏ bé đều đang cất giữ một tuyệt kỹ sinh tồn mà khoa học vẫn đang giải mã.",
+      "ttsText": "Vì dưới làn nước xanh thẳm kia, mỗi sinh vật nhỏ bé đều đang cất giữ một tuyệt kỹ sinh tồn mà khoa học vẫn đang giải mã.",
+      "stageType": "CORAL_REEF_STAGE",
+      "reefEnv": "DEEP_TWILIGHT",
+      "reefDetail": "MANTIS_REEF_B52_OCEAN_MYSTERY",
+      "timeBadge": "ĐÁY ĐẠI DƯƠNG",
+      "kineticHeadline": {
+        "text": "ĐẠI DƯƠNG ĐẦY BÍ ẨN",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.04,
+        "toScale": 0.98,
+        "focusX": 960,
+        "focusY": 680
+      }
+    },
+    {
+      "id": "b53",
+      "text": "Gấu nước là bậc thầy phòng thủ, còn tôi là bậc thầy tấn công. Nhưng tự nhiên vẫn còn một lối đi thứ ba.",
+      "ttsText": "Gấu nước là bậc thầy phòng thủ, còn tôi là bậc thầy tấn công. Nhưng tự nhiên vẫn còn một lối đi thứ ba.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B53_THIRD_PATH",
+      "kineticHeadline": {
+        "text": "THỦ HAY TẤN CÔNG?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b54",
+      "text": "Có một sinh vật sống ngay trong cùng đại dương với tôi. Nó chẳng có giáp, chẳng có càng đấm, thân hình mềm nhũn và trong suốt.",
+      "ttsText": "Có một sinh vật sống ngay trong cùng đại dương với tôi. Nó chẳng có giáp, chẳng có càng đấm, thân hình mềm nhũn và trong suốt.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B54_TRANSPARENT_GLOW",
+      "kineticHeadline": {
+        "text": "KHÔNG THỦ, KHÔNG CÔNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b55",
+      "text": "Nó yếu ớt đến mức gần như chẳng thể đánh lại ai, nhưng lại sở hữu năng lực mà cả nhân loại mơ ước hàng nghìn năm nay.",
+      "ttsText": "Nó yếu ớt đến mức gần như chẳng thể đánh lại ai, nhưng lại sở hữu năng lực mà cả nhân loại mơ ước hàng nghìn năm nay.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B55_REVERSE_CLOCK",
+      "kineticHeadline": {
+        "text": "KẺ PHÁ LUẬT TỰ NHIÊN",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b56",
+      "text": "Khi tôi dùng nắm đấm để chiến đấu cho từng ngày sống, sinh vật bé bằng hạt gạo kia lại chọn cách từ chối già đi.",
+      "ttsText": "Khi tôi dùng nắm đấm để chiến đấu cho từng ngày sống, sinh vật bé bằng hạt gạo kia lại chọn cách từ chối già đi.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_JELLY_TEASER",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "TUA NGƯỢC THỜI GIAN",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b57",
+      "text": "Mỗi khi bị thương, đói ăn hay sắp chết già, tế bào của nó tự lập trình lại để biến ngược về trạng thái sơ sinh.",
+      "ttsText": "Mỗi khi bị thương, đói ăn hay sắp chết già, tế bào của nó tự lập trình lại để biến ngược về trạng thái sơ sinh.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B57_BECOME_BABY",
+      "kineticHeadline": {
+        "text": "BIẾN LẠI THÀNH EM BÉ!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b58",
+      "text": "Rồi từ em bé ấy, nó lại lớn lên một vòng đời mới, và lặp lại trò tua ngược thời gian đó gần như vô tận.",
+      "ttsText": "Rồi từ em bé ấy, nó lại lớn lên một vòng đời mới, và lặp lại trò tua ngược thời gian đó gần như vô tận.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B58_INFINITE_LOOP",
+      "kineticHeadline": {
+        "text": "CHẾT ĐI RỒI SỐNG LẠI",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b59",
+      "text": "Tại sao sinh vật nhỏ xíu ấy phá vỡ được quy luật lão hóa, và liệu nó có thật sự bất tử hay vẫn có tử huyệt?",
+      "ttsText": "Tại sao sinh vật nhỏ xíu ấy phá vỡ được quy luật lão hóa, và liệu nó có thật sự bất tử hay vẫn có tử huyệt?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B59_JELLY_MYSTERY",
+      "kineticHeadline": {
+        "text": "LÀM SAO NÓ LÀM ĐƯỢC?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "STEP_BY_STEP_SUSPENSE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b60",
+      "text": "Đó chính là nhân vật tập tiếp theo trên kênh GÓC: Sứa bất tử, sinh vật biết bấm nút bắt đầu lại cuộc đời.",
+      "ttsText": "Đó chính là nhân vật tập tiếp theo trên kênh GÓC: Sứa bất tử, sinh vật biết bấm nút bắt đầu lại cuộc đời.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "MANTIS_JELLY_TEASER",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "kineticHeadline": {
+        "text": "TẬP SAU: SỨA BẤT TỬ!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "HOOK_INTRIGUE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b61",
+      "text": "Nếu được chọn một siêu năng lực: cú đấm xé nước của tôi hay giáp vũ trụ của gấu nước, bạn sẽ chọn bên nào?",
+      "ttsText": "Nếu được chọn một siêu năng lực: cú đấm xé nước của tôi hay giáp vũ trụ của gấu nước, bạn sẽ chọn bên nào?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B61_WHICH_SIDE",
+      "kineticHeadline": {
+        "text": "BẠN CHỌN BÊN NÀO?",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b62",
+      "text": "Nhớ đăng ký kênh GÓC để đón xem bí mật của Sứa bất tử ở tập tới, và bình luận loài vật bạn muốn nghe kể tiếp nhé.",
+      "ttsText": "Nhớ đăng ký kênh GÓC để đón xem bí mật của Sứa bất tử ở tập tới, và bình luận loài vật bạn muốn nghe kể tiếp nhé.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "reefDetail": "V24_MANTIS_EXPLAIN_B62_OUTRO_WAVE",
+      "kineticHeadline": {
+        "text": "HẸN GẶP TẬP SAU!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.45,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    }
+  ]
+}

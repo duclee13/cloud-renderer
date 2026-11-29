@@ -24,6 +24,7 @@ export type AnimalAccessoryType =
   | "cap_orange"
   | "crown_gold"
   | "bandana_green"
+  | "headband_red"
   | "hat_black";
 
 export type AnimalAgeVariant = "adult" | "baby" | "elder";
@@ -238,6 +239,15 @@ export const AnimalAccessory: React.FC<AnimalAccessoryProps> = React.memo(
           </g>
         )}
 
+        {type === "headband_red" && (
+          <g>
+            {/* Warrior red forehead headband with twin short trailing tails (Exclusive Ep13 Micro-Prop!) */}
+            <path d="M -22,-2 L -36,-10 L -32,-2 L -38,6 L -20,4 Z" fill="#DC2626" />
+            <rect x={-24} y={-6} width={48} height={11} rx={5} fill="#EF4444" />
+            <line x1={-16} y1={-1} x2={16} y2={-1} stroke="#FCA5A5" strokeWidth={2.2} />
+          </g>
+        )}
+
         {type === "glasses_round" && (
           layout === "side" ? (
             <g>
@@ -268,7 +278,13 @@ const AnimalElderDesatVeil: React.FC<{ rx: number; ry: number; cx?: number; cy?:
 AnimalElderDesatVeil.displayName = "AnimalElderDesatVeil";
 
 function isHeadAccessory(type?: AnimalAccessoryType): boolean {
-  return type === "flower_pink" || type === "cap_orange" || type === "crown_gold" || type === "hat_black";
+  return (
+    type === "flower_pink" ||
+    type === "cap_orange" ||
+    type === "crown_gold" ||
+    type === "hat_black" ||
+    type === "headband_red"
+  );
 }
 function isNeckAccessory(type?: AnimalAccessoryType): boolean {
   return type === "tie_blue" || type === "scarf_red" || type === "scarf_yellow" || type === "bandana_green";
@@ -2497,3 +2513,11 @@ export {
   type CuteTardigradePose,
   type TardigradeTunState,
 } from "./TardigradeSpriteKit";
+
+export {
+  CuteMantisShrimp,
+  CuteReefCrab,
+  ImmortalJellyfishSilhouetteHero,
+  type CuteMantisShrimpProps,
+  type CuteMantisPose,
+} from "./MantisShrimpSpriteKit";
