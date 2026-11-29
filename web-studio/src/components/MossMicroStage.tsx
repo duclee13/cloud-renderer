@@ -24,7 +24,8 @@ export interface MossMicroStageProps {
 const MossMicroBackdropStatic: React.FC<{
   env: MossEnvId;
   gradId: string;
-}> = React.memo(({ env, gradId }) => {
+  firstRainDryGround?: boolean;
+}> = React.memo(({ env, gradId, firstRainDryGround = false }) => {
   if (env === "SPACE_ORBIT") {
     return (
       <g id="moss-micro-static-SPACE_ORBIT">
@@ -107,15 +108,16 @@ const MossMicroBackdropStatic: React.FC<{
   // MOSS_WET, MOSS_DRY, MOSS_RAIN — 3-Layer Magnified Macro Moss World!
   const isDry = env === "MOSS_DRY";
   const isRain = env === "MOSS_RAIN";
+  const isParchedGround = isDry || firstRainDryGround;
   const skyTop = isDry ? "#FEF08A" : isRain ? "#64748B" : "#BAE6FD";
   const skyBottom = isDry ? "#FDE68A" : isRain ? "#94A3B8" : "#E0F2FE";
-  const farMoss = isDry ? "#CA8A04" : isRain ? "#15803D" : "#22C55E";
-  const midLeaf = isDry ? "#D97706" : isRain ? "#16A34A" : "#4ADE80";
-  const floorTop = isDry ? "#B45309" : isRain ? "#166534" : "#15803D";
-  const floorBot = isDry ? "#92400E" : isRain ? "#14532D" : "#166534";
+  const farMoss = isDry ? "#CA8A04" : firstRainDryGround ? "#A16207" : isRain ? "#15803D" : "#22C55E";
+  const midLeaf = isDry ? "#D97706" : firstRainDryGround ? "#B45309" : isRain ? "#16A34A" : "#4ADE80";
+  const floorTop = isDry ? "#B45309" : firstRainDryGround ? "#92400E" : isRain ? "#166534" : "#15803D";
+  const floorBot = isDry ? "#92400E" : firstRainDryGround ? "#78350F" : isRain ? "#14532D" : "#166534";
 
   return (
-    <g id={`moss-micro-static-${env}`}>
+    <g id={`moss-micro-static-${env}`} data-first-rain-dry={firstRainDryGround ? "true" : "false"}>
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={skyTop} />
@@ -156,8 +158,8 @@ const MossMicroBackdropStatic: React.FC<{
       <path d="M 0,762 Q 480,726 960,750 T 1920,746 L 1920,1080 L 0,1080 Z" fill={floorBot} stroke="none" />
       <path d="M 0,742 Q 480,716 960,738 T 1920,734" fill="none" stroke={INK} strokeWidth={4} />
 
-      {/* Glistening Thin Water Film on MOSS_WET / MOSS_RAIN */}
-      {!isDry && (
+      {/* Glistening Thin Water Film on MOSS_WET / MOSS_RAIN (omitted on Beat 47 first drop while ground is still dry!) */}
+      {!isParchedGround && (
         <g id="moss-water-film-static">
           <ellipse cx={960} cy={798} rx={680} ry={46} fill="#38BDF8" opacity={0.34} stroke="#7DD3FC" strokeWidth={3} />
           {/* Crisp glistening macro dewdrops */}
@@ -175,10 +177,14 @@ const MossMicroBackdropStatic: React.FC<{
         </g>
       )}
 
-      {/* Dry Cracked Texture on MOSS_DRY */}
-      {isDry && (
+      {/* Dry Cracked Texture on MOSS_DRY and Beat 47 first-drop parched moss */}
+      {isParchedGround && (
         <g stroke="#78350F" strokeWidth={3} fill="none" opacity={0.55}>
           <path d="M 520,790 L 580,810 L 630,788 M 1180,805 L 1250,785 L 1310,815 M 820,830 L 890,812 L 950,834" />
+          {firstRainDryGround && (
+            /* Subtle barely-damp moss patch right where the very first raindrop hits (no big puddle!) */
+            <ellipse cx={920} cy={798} rx={78} ry={14} fill="#14532D" opacity={0.34} stroke="none" />
+          )}
         </g>
       )}
     </g>
@@ -202,10 +208,11 @@ export const MossMicroStage: React.FC<MossMicroStageProps> = ({
   const gradId = `moss-micro-grad-${env}-${safeUid}`;
   const activeLocal = Math.max(0, localFrame);
   const safeDur = Math.max(1, durationFrames);
+  const isBeat47FirstRain = detail === "TARDI_MOSS_B47_FIRST_RAIN_DROP";
 
   return (
     <g id="stage-moss-micro" data-env={env} data-detail={detail}>
-      <MossMicroBackdropStatic env={env} gradId={gradId} />
+      <MossMicroBackdropStatic env={env} gradId={gradId} firstRainDryGround={isBeat47FirstRain} />
 
       {/* Lean Rain Drops for MOSS_RAIN (only 10 crisp drops -> zero bitrate bloat!) */}
       {env === "MOSS_RAIN" && (
@@ -233,13 +240,13 @@ export const MossMicroStage: React.FC<MossMicroStageProps> = ({
               return <line key={ri} x1={380 + ri * 310 + offset * 0.2} y1={240 + offset * 0.6} x2={440 + ri * 310 + offset * 0.2} y2={350 + offset * 0.6} />;
             })}
           </g>
-          {/* Compact Space Extreme Cold Readout */}
-          <g transform="translate(1520, 345)">
-            <rect x={-115} y={-44} width={230} height={88} rx={24} fill="#0F172A" stroke="#38BDF8" strokeWidth={3.5} />
-            <text x={0} y={-6} textAnchor="middle" fill="#BAE6FD" fontSize={20} fontWeight={900} fontFamily="'Be Vietnam Pro', Arial, sans-serif">
+          {/* Compact Space Extreme Cold Readout (widened with generous >= 36px side padding!) */}
+          <g transform="translate(1510, 345)">
+            <rect x={-172} y={-48} width={344} height={96} rx={24} fill="#0F172A" stroke="#38BDF8" strokeWidth={3.5} />
+            <text x={0} y={-8} textAnchor="middle" fill="#BAE6FD" fontSize={20} fontWeight={900} fontFamily="'Be Vietnam Pro', Arial, sans-serif">
               CHÂN KHÔNG
             </text>
-            <text x={0} y={28} textAnchor="middle" fill="#F87171" fontSize={26} fontWeight={900} fontFamily="'Be Vietnam Pro', Arial, sans-serif">
+            <text x={0} y={28} textAnchor="middle" fill="#F87171" fontSize={24} fontWeight={900} fontFamily="'Be Vietnam Pro', Arial, sans-serif">
               -200°C • BỨC XẠ
             </text>
           </g>
@@ -296,19 +303,68 @@ export const MossMicroStage: React.FC<MossMicroStageProps> = ({
         <CuteTardigrade x={940} y={796} scale={1.16} frame={frame} tunState="tun" accessory="none" />
       )}
 
-      {/* BEAT 27 (ANTARCTIC_ICE): 1983 frozen moss specimen inside translucent Antarctic ice block + magnifier */}
+      {/* BEAT 27 (ANTARCTIC_ICE): Natural faceted Antarctic ice block + moss tuft + direct dashed magnifier link */}
       {detail === "TARDI_MOSS_B27_ANTARCTIC_BLOCK" && (
-        <g transform="translate(960, 520)">
-          {/* Frozen ice specimen block */}
-          <rect x={-260} y={-150} width={520} height={310} rx={36} fill="#BAE6FD" fillOpacity={0.42} stroke="#E0F2FE" strokeWidth={6} />
+        <g id="moss-b27-antarctic-ice-block" transform="translate(920, 520)">
+          {/* Natural beveled 0-blur Antarctic crystal ice block */}
+          <polygon
+            points="-275,-120 -205,-168 185,-162 272,-106 258,136 188,168 -216,164 -282,112"
+            fill="#BAE6FD"
+            fillOpacity={0.38}
+            stroke="#E0F2FE"
+            strokeWidth={6}
+            strokeLinejoin="round"
+          />
+          {/* Crisp top crystal bevel facet */}
+          <polygon
+            points="-275,-120 -205,-168 185,-162 272,-106 168,-88 -195,-92"
+            fill="#E0F2FE"
+            fillOpacity={0.36}
+            stroke="#FFFFFF"
+            strokeWidth={2.5}
+            strokeLinejoin="round"
+          />
+          {/* Diagonal 0-blur glacial specular reflection bands */}
+          <polygon points="-165,-146 -98,-146 -175,148 -232,148" fill="#FFFFFF" opacity={0.18} stroke="none" />
+          <polygon points="48,-148 92,-148 16,152 -24,152" fill="#FFFFFF" opacity={0.15} stroke="none" />
+          {/* Crisp internal frost fracture lines & trapped ice bubbles */}
+          <path
+            d="M -215,-54 L -150,-22 L -175,34 M 155,-74 L 204,-38 L 182,24 M -120,122 L -60,148"
+            fill="none"
+            stroke="#E0F2FE"
+            strokeWidth={3}
+            opacity={0.62}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx={-188} cy={62} r={7} fill="#E0F2FE" opacity={0.55} />
+          <circle cx={196} cy={78} r={5.5} fill="#E0F2FE" opacity={0.55} />
+          <circle cx={120} cy={-118} r={6} fill="#FFFFFF" opacity={0.55} />
+
           {/* Frozen moss tuft inside ice */}
-          <ellipse cx={0} cy={45} rx={145} ry={58} fill="#166534" stroke={INK} strokeWidth={4} />
-          <ellipse cx={-35} cy={22} rx={78} ry={34} fill="#15803D" stroke="none" />
+          <ellipse cx={-12} cy={46} rx={148} ry={56} fill="#166534" stroke={INK} strokeWidth={4} />
+          <ellipse cx={-45} cy={22} rx={78} ry={34} fill="#15803D" stroke="none" />
+          {/* Subtle yellow target pin right at center of moss tuft */}
+          <circle cx={-12} cy={38} r={14} fill="none" stroke="#FEF08A" strokeWidth={3.5} />
+          <circle cx={-12} cy={38} r={4.5} fill="#FEF08A" stroke="none" />
+
+          {/* Direct dashed connector line from center of moss tuft (-12, 38) right to zoomed Tun circle edge! */}
+          <line
+            id="moss-b27-zoom-link"
+            x1={-12}
+            y1={38}
+            x2={292}
+            y2={-22}
+            stroke="#FEF08A"
+            strokeWidth={4.5}
+            strokeDasharray="10 8"
+            strokeLinecap="round"
+          />
+
           {/* Magnifier zoom circle on right showing tiny resting Tun (accessory="none") */}
-          <g transform="translate(360, -25)">
-            <line x1={-155} y1={45} x2={-95} y2={22} stroke="#FEF08A" strokeWidth={4} strokeDasharray="8 6" />
-            <circle cx={0} cy={0} r={108} fill="#0F172A" stroke="#FEF08A" strokeWidth={6} />
-            <CuteTardigrade x={0} y={38} scale={1.08} frame={frame} tunState="tun" accessory="none" />
+          <g transform="translate(402, -25)">
+            <circle cx={0} cy={0} r={112} fill="#0F172A" stroke="#FEF08A" strokeWidth={6} />
+            <CuteTardigrade x={0} y={38} scale={1.1} frame={frame} tunState="tun" accessory="none" />
           </g>
         </g>
       )}

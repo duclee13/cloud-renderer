@@ -1199,6 +1199,20 @@ test("V24 #9: Episode 12 Tardigrade (62 beats ANIMAL_POV, CuteTardigrade, 5-env 
       if (beat.id === "b34") {
         assert.ok(svg.includes('id="animal-cute-garden-snail"'), "Beat 34 renders crisp 2D Garden Snail");
       }
+      if (beat.id === "b27") {
+        assert.ok(svg.includes('id="moss-b27-antarctic-ice-block"') && svg.includes('id="moss-b27-zoom-link"'), "Beat 27 renders faceted ice block & direct moss zoom link");
+      }
+      if (beat.id === "b44") {
+        const badgeMatch = svg.match(/id="layer-v24-time-badge"[\s\S]*?<rect[^>]*\swidth="(\d+)"/);
+        assert.ok(badgeMatch && Number(badgeMatch[1]) > 420, "Beat 44 NHIỀU THÁNG KHÔ HẠN timeBadge auto-expands > 420px without clipping");
+      }
+      if (beat.id === "b47") {
+        assert.ok(svg.includes('data-first-rain-dry="true"'), "Beat 47 keeps parched/barely damp moss ground on first raindrop");
+        assert.ok(!svg.includes('id="moss-water-film-static"'), "Beat 47 must NOT show big blue water puddle yet");
+      }
+      if (beat.id === "b48") {
+        assert.ok(svg.includes('data-first-rain-dry="false"') && svg.includes('id="moss-water-film-static"'), "Beat 48 restores lush wet green moss & water film");
+      }
       if (beat.id === "b50" || beat.id === "b55") {
         const scarfCount = (svg.match(/id="animal-accessory-scarf_yellow"/g) || []).length;
         assert.equal(scarfCount, 1, `${beat.id} must render scarf_yellow ONLY on protagonist (peers accessory="none")`);
@@ -1214,17 +1228,30 @@ test("V24 #9: Episode 12 Tardigrade (62 beats ANIMAL_POV, CuteTardigrade, 5-env 
       if (beat.id === "b03") {
         assert.ok(svg.includes("FOTON-M3"), "Beat 3 SVG displays FOTON-M3 label");
       }
+      if (beat.id === "b06") {
+        assert.ok(svg.includes('id="tardi-b06-sand-group"') && svg.includes('id="tardi-b06-tardi-group"'), "Beat 6 separates sand & tardigrade labels cleanly inside lens");
+      }
+      if (beat.id === "b13") {
+        assert.ok(svg.includes('id="tardi-b13-inward-arrows"') && svg.includes("<polygon"), "Beat 13 renders inward arrows with clear triangular arrowheads");
+      }
       if (beat.id === "b18") {
-        assert.ok(svg.includes("CAHS"), "Beat 18 SVG displays CAHS glass label");
+        assert.ok(svg.includes("THỦY TINH CAHS") && !svg.includes("CAHS GLASS"), "Beat 18 SVG uses Vietnamese THỦY TINH CAHS badge");
       }
       if (beat.id === "b21") {
         assert.ok(svg.includes("-200°C") && svg.includes("+150°C"), "Beat 21 SVG displays -200°C and +150°C");
       }
       if (beat.id === "b25") {
-        assert.ok(svg.includes("Dsup") && svg.includes("ADN"), "Beat 25 SVG displays Dsup & ADN labels");
+        assert.ok(svg.includes("Dsup") && svg.includes("ADN") && svg.includes('id="tardi-b25-deflected-rays"'), "Beat 25 SVG displays Dsup, ADN & non-overlapping deflected rays");
       }
       if (beat.id === "b29") {
         assert.equal((svg.match(/id="animal-accessory-scarf_yellow"/g) || []).length, 0, "Beat 29 Antarctic tardigrade must NOT wear scarf_yellow");
+      }
+      if (beat.id === "b33") {
+        assert.ok(svg.includes('id="tardi-b33-overheat-warning"') && svg.includes("Quá nhiệt • Chết ngay"), "Beat 33 renders thermal shock overheat warning");
+        assert.ok(!svg.includes('id="animal-cute-garden-snail"'), "Beat 33 must NOT spoil snail predator");
+      }
+      if (beat.id === "b41") {
+        assert.ok(svg.includes('id="tardi-b41-title"'), "Beat 41 elevates continuous lifespan title cleanly above tardigrade");
       }
     } else {
       explainerKitCount++;
@@ -1235,13 +1262,42 @@ test("V24 #9: Episode 12 Tardigrade (62 beats ANIMAL_POV, CuteTardigrade, 5-env 
         assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} diagram/space/teaser beat hides y=790 horizon`);
         assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
       }
+      if (beat.id === "b26") {
+        const earlySvg = renderToStaticMarkup(
+          React.createElement(
+            "svg",
+            { viewBox: "0 0 1920 1080" },
+            React.createElement(UniversalAutoStage, { spec: beat, frame: 5, localFrame: 5, durationFrames: 180, u: 0.03, fps: 45 })
+          )
+        );
+        assert.ok(earlySvg.includes("PHÁT HIỆN ĐOẠN ADN ĐỨT GÃY"), "Beat 26 early red pill shows PHÁT HIỆN ĐOẠN ADN ĐỨT GÃY");
+        assert.ok(svg.includes("TỰ VÁ LIỀN MẠCH CHUỖI ADN ✓"), "Beat 26 healed green pill shows TỰ VÁ LIỀN MẠCH CHUỖI ADN ✓");
+      }
+      if (beat.id === "b30") {
+        assert.ok(svg.includes('id="v24-tardi-b30-not-pill"') && svg.includes("KHÔNG HỀ!"), "Beat 30 separates KHÔNG HỀ! into distinct red pill below medal");
+      }
       if (beat.id === "b35") {
         assert.ok(svg.includes('id="animal-cute-garden-snail"'), "Beat 35 renders crisp 2D Garden Snail");
+      }
+      if (beat.id === "b56") {
+        assert.ok(svg.includes('id="v24-tardi-b56-shield"'), "Beat 56 renders broadened cyan shield enclosing TOP 1 HÀNH TINH");
       }
       if (beat.id === "b58" || beat.id === "b59" || beat.id === "b60" || beat.id === "b61") {
         assert.ok(svg.includes('id="v24-mantis-shrimp-silhouette-teaser"'), `${beat.id} renders neon rainbow Mantis Shrimp silhouette`);
       }
+      if (beat.id === "b61") {
+        assert.ok(svg.includes('id="v24-tardi-b61-badge"'), "Beat 61 renders enlarged circular badge enclosing TẬP SAU • KÊNH GÓC");
+      }
     }
+  }
+
+  // Verify subtitle scientific spelling (Beat 22 Mariana; Beats 24, 25, 26, 39 ADN) while keeping ttsText 100% phonetic!
+  assert.ok(ep.beats[21].text.includes("Mariana") && ep.beats[21].ttsText.includes("Ma ri a na"), "Beat 22 displays Mariana in subtitle while keeping Ma ri a na in ttsText");
+  for (const adnIdx of [23, 24, 25, 38]) {
+    assert.ok(
+      ep.beats[adnIdx].text.includes("ADN") && ep.beats[adnIdx].ttsText.includes("A Đê En"),
+      `Beat ${adnIdx + 1} displays ADN in subtitle while keeping A Đê En in ttsText`
+    );
   }
 
   assert.equal(mossStageCount, 16, "Ep12 must have 16 MOSS_MICRO_STAGE beats");

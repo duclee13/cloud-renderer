@@ -82,8 +82,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
         </g>
         {/* Crisp light badge well above y=665 */}
         <g transform="translate(960, 310)">
-          <rect x={-230} y={-34} width={460} height={68} rx={34} fill="#FFFFFF" stroke={INK} strokeWidth={4} />
-          <text x={0} y={10} textAnchor="middle" fill="#0369A1" fontSize={28} fontWeight={900} fontFamily={FONT}>
+          <rect x={-260} y={-34} width={520} height={68} rx={34} fill="#FFFFFF" stroke={INK} strokeWidth={4} />
+          <text x={0} y={10} textAnchor="middle" fill="#0369A1" fontSize={26} fontWeight={900} fontFamily={FONT}>
             TARDIGRADE • GẤU NƯỚC
           </text>
         </g>
@@ -124,18 +124,18 @@ export const TardigradeV24ExplainerKit: React.FC<{
     return (
       <g id="v24-tardi-explain-b12">
         {/* Left: Plump hydrated normal cell */}
-        <g transform="translate(560, 495)">
+        <g transform="translate(530, 495)">
           <circle cx={0} cy={0} r={148} fill="#BAE6FD" stroke={INK} strokeWidth={5} />
           <circle cx={-12} cy={-10} r={54} fill="#0284C7" stroke={INK} strokeWidth={4} />
           <circle cx={68} cy={52} r={24} fill="#38BDF8" stroke={INK} strokeWidth={3} />
-          <rect x={-160} y={178} width={320} height={58} rx={29} fill="#FFFFFF" stroke={INK} strokeWidth={3.5} />
-          <text x={0} y={216} textAnchor="middle" fill={INK} fontSize={25} fontWeight={800} fontFamily={FONT}>
+          <rect x={-180} y={178} width={360} height={60} rx={30} fill="#FFFFFF" stroke={INK} strokeWidth={3.5} />
+          <text x={0} y={216} textAnchor="middle" fill={INK} fontSize={24} fontWeight={800} fontFamily={FONT}>
             Tế bào đủ nước
           </text>
         </g>
 
         {/* Evaporating blue drops + arrow */}
-        <g transform="translate(960, 475)">
+        <g transform="translate(940, 475)">
           {[-42, 0, 42].map((dx, i) => {
             const dy = -145 - ((frame * 2.5 + i * 24) % 70);
             return (
@@ -151,14 +151,14 @@ export const TardigradeV24ExplainerKit: React.FC<{
           })}
           <path d="M -95,0 L 75,0" stroke="#EF4444" strokeWidth={10} strokeLinecap="round" />
           <polygon points="105,0 62,-24 62,24" fill="#EF4444" />
-          <rect x={-120} y={32} width={240} height={50} rx={25} fill="#FEE2E2" stroke="#EF4444" strokeWidth={3.5} />
+          <rect x={-125} y={32} width={250} height={52} rx={26} fill="#FEE2E2" stroke="#EF4444" strokeWidth={3.5} />
           <text x={0} y={66} textAnchor="middle" fill="#B91C1C" fontSize={23} fontWeight={900} fontFamily={FONT}>
             MẤT NƯỚC
           </text>
         </g>
 
-        {/* Right: Cracked shriveled dead cell + bold Red X */}
-        <g transform={`translate(1360, 495) scale(${(1 - dryT * 0.08).toFixed(3)})`}>
+        {/* Right: Cracked shriveled dead cell + bold Red X (widened bottom red pill!) */}
+        <g transform={`translate(1380, 495) scale(${(1 - dryT * 0.08).toFixed(3)})`}>
           <path
             d="M -112,-62 L -56,-116 L 18,-88 L 96,-102 L 128,-24 L 84,54 L 116,104 L 22,86 L -48,118 L -118,62 L -84,-4 Z"
             fill="#FECACA"
@@ -173,8 +173,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
             <circle cx={0} cy={0} r={38} fill="#EF4444" stroke="#FFFFFF" strokeWidth={4} />
             <path d="M -15,-15 L 15,15 M 15,-15 L -15,15" stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" />
           </g>
-          <rect x={-185} y={178} width={370} height={58} rx={29} fill="#FEF2F2" stroke="#DC2626" strokeWidth={3.5} />
-          <text x={0} y={216} textAnchor="middle" fill="#B91C1C" fontSize={25} fontWeight={900} fontFamily={FONT}>
+          <rect x={-260} y={178} width={520} height={60} rx={30} fill="#FEF2F2" stroke="#DC2626" strokeWidth={3.5} />
+          <text x={0} y={216} textAnchor="middle" fill="#B91C1C" fontSize={23} fontWeight={900} fontFamily={FONT}>
             Màng rách nát • Hỏng vĩnh viễn
           </text>
         </g>
@@ -192,19 +192,19 @@ export const TardigradeV24ExplainerKit: React.FC<{
     const melted = localFrame >= 32;
     return (
       <g id="v24-tardi-explain-b19">
-        {/* Left: Glass-locked dry cell */}
-        <g transform="translate(540, 505)">
+        {/* Left: Glass-locked dry cell (widened pill >= 40px padding each side!) */}
+        <g transform="translate(505, 505)">
           <polygon points="0,-138 122,-69 122,69 0,138 -122,69 -122,-69" fill="#CCFBF1" stroke="#0D9488" strokeWidth={5.5} />
           <path d="M -122,-69 L 122,69 M 122,-69 L -122,69 M 0,-138 L 0,138" stroke="#14B8A6" strokeWidth={3} opacity={0.55} />
           <circle cx={0} cy={0} r={48} fill="#0F766E" stroke={INK} strokeWidth={4} />
-          <rect x={-185} y={172} width={370} height={58} rx={29} fill="#FFFFFF" stroke="#0D9488" strokeWidth={3.5} />
-          <text x={0} y={210} textAnchor="middle" fill="#0F766E" fontSize={25} fontWeight={900} fontFamily={FONT}>
+          <rect x={-245} y={172} width={490} height={60} rx={30} fill="#FFFFFF" stroke="#0D9488" strokeWidth={3.5} />
+          <text x={0} y={210} textAnchor="middle" fill="#0F766E" fontSize={22} fontWeight={900} fontFamily={FONT}>
             Lớp thủy tinh CAHS khóa cứng
           </text>
         </g>
 
         {/* Center: Falling Blue Water Drop + Arrow */}
-        <g transform="translate(960, 0)">
+        <g transform="translate(945, 0)">
           <path
             d="M 0,-28 C 18,-6 20,16 0,28 C -20,16 -18,-6 0,-28 Z"
             transform={`translate(0, ${dropY.toFixed(1)})`}
@@ -214,14 +214,14 @@ export const TardigradeV24ExplainerKit: React.FC<{
           />
           <path d="M -86,505 L 72,505" stroke="#0284C7" strokeWidth={10} strokeLinecap="round" />
           <polygon points="104,505 60,481 60,529" fill="#0284C7" />
-          <rect x={-125} y={542} width={250} height={52} rx={26} fill="#E0F2FE" stroke="#0284C7" strokeWidth={3.5} />
-          <text x={0} y={576} textAnchor="middle" fill="#0369A1" fontSize={23} fontWeight={900} fontFamily={FONT}>
+          <rect x={-135} y={542} width={270} height={54} rx={27} fill="#E0F2FE" stroke="#0284C7" strokeWidth={3.5} />
+          <text x={0} y={577} textAnchor="middle" fill="#0369A1" fontSize={23} fontWeight={900} fontFamily={FONT}>
             +1 GIỌT NƯỚC
           </text>
         </g>
 
-        {/* Right: Plump living cell restored + green check */}
-        <g transform="translate(1380, 505)">
+        {/* Right: Plump living cell restored + green check (widened pill >= 40px padding each side!) */}
+        <g transform="translate(1410, 505)">
           <circle cx={0} cy={0} r={146} fill="#A7F3D0" stroke="#059669" strokeWidth={5.5} />
           <circle cx={-10} cy={-8} r={52} fill="#10B981" stroke={INK} strokeWidth={4} />
           <circle cx={62} cy={46} r={22} fill="#34D399" stroke={INK} strokeWidth={3} />
@@ -231,8 +231,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
               <path d="M -16,0 L -4,14 L 18,-14" fill="none" stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
             </g>
           )}
-          <rect x={-195} y={172} width={390} height={58} rx={29} fill="#ECFDF5" stroke="#059669" strokeWidth={3.5} />
-          <text x={0} y={210} textAnchor="middle" fill="#047857" fontSize={25} fontWeight={900} fontFamily={FONT}>
+          <rect x={-275} y={172} width={550} height={60} rx={30} fill="#ECFDF5" stroke="#059669" strokeWidth={3.5} />
+          <text x={0} y={210} textAnchor="middle" fill="#047857" fontSize={22} fontWeight={900} fontFamily={FONT}>
             Tan mềm tức thì • Tế bào sống lại
           </text>
         </g>
@@ -246,7 +246,7 @@ export const TardigradeV24ExplainerKit: React.FC<{
     return (
       <g id="v24-tardi-explain-b20">
         {/* Left: Giant Crisp Ice Snowflake (-200°C) */}
-        <g transform="translate(460, 505)" stroke="#7DD3FC" strokeWidth={8} strokeLinecap="round">
+        <g transform="translate(440, 505)" stroke="#7DD3FC" strokeWidth={8} strokeLinecap="round">
           <circle cx={0} cy={0} r={118} fill="#0EA5E9" opacity={0.14} stroke="none" />
           {[0, 60, 120].map((deg) => (
             <g key={deg} transform={`rotate(${deg})`}>
@@ -259,19 +259,19 @@ export const TardigradeV24ExplainerKit: React.FC<{
           </text>
         </g>
 
-        {/* Center: Glowing Golden-Rimmed Dry Tun */}
+        {/* Center: Glowing Golden-Rimmed Dry Tun (widened yellow pill >= 45px padding each side!) */}
         <g transform={`translate(960, 525) scale(${pulse.toFixed(3)})`}>
           <circle cx={0} cy={-24} r={160} fill="#FACC15" opacity={0.12} stroke="none" />
           <circle cx={0} cy={-24} r={126} fill="none" stroke="#FACC15" strokeWidth={5} strokeDasharray="14 10" />
           <CuteTardigrade x={0} y={36} scale={1.55} frame={frame} tunState="tun" accessory="none" />
-          <rect x={-165} y={118} width={330} height={54} rx={27} fill="#FEF3C7" stroke="#D97706" strokeWidth={3.5} />
-          <text x={0} y={154} textAnchor="middle" fill="#92400E" fontSize={25} fontWeight={900} fontFamily={FONT}>
+          <rect x={-230} y={118} width={460} height={60} rx={30} fill="#FEF3C7" stroke="#D97706" strokeWidth={3.5} />
+          <text x={0} y={156} textAnchor="middle" fill="#92400E" fontSize={23} fontWeight={900} fontFamily={FONT}>
             VIÊN KHÔ TUN • 3% NƯỚC
           </text>
         </g>
 
         {/* Right: Giant Crisp Flame (+150°C) */}
-        <g transform="translate(1460, 505)">
+        <g transform="translate(1480, 505)">
           <circle cx={0} cy={0} r={118} fill="#F97316" opacity={0.14} stroke="none" />
           <path
             d="M 0,-96 C 46,-46 72,4 58,52 C 46,88 18,98 0,98 C -28,98 -58,76 -58,34 C -58,-12 -22,-54 0,-96 Z"
@@ -297,9 +297,9 @@ export const TardigradeV24ExplainerKit: React.FC<{
     const healed = localFrame >= 24;
     return (
       <g id="v24-tardi-explain-b26">
-        <GroundShadow cx={580} cy={792} rx={130} ry={18} />
+        <GroundShadow cx={560} cy={792} rx={130} ry={18} />
         <CuteTardigrade
-          x={580}
+          x={560}
           y={776}
           scale={1.26}
           frame={frame}
@@ -309,14 +309,14 @@ export const TardigradeV24ExplainerKit: React.FC<{
           accessory="scarf_yellow"
         />
 
-        {/* Crisp Horizontal DNA Repair Diagram (y=310..660, >= 130px clear above y=790!) */}
-        <g transform="translate(1180, 475)">
-          <rect x={-350} y={-155} width={700} height={310} rx={36} fill="#FFFFFF" stroke={INK} strokeWidth={4.5} />
+        {/* Crisp Horizontal DNA Repair Diagram (widened card & widened status pills >= 60px padding each side!) */}
+        <g transform="translate(1195, 475)">
+          <rect x={-370} y={-155} width={740} height={315} rx={36} fill="#FFFFFF" stroke={INK} strokeWidth={4.5} />
           {/* Two sinusoidal strands */}
-          <path d="M -290,-48 Q -195,-112 -100,-48 T 90,-48 T 280,-48" fill="none" stroke="#0284C7" strokeWidth={9} strokeLinecap="round" />
-          <path d="M -290,48 Q -195,112 -100,48 T 90,48 T 280,48" fill="none" stroke="#0EA5E9" strokeWidth={9} strokeLinecap="round" />
+          <path d="M -300,-48 Q -200,-112 -100,-48 T 100,-48 T 300,-48" fill="none" stroke="#0284C7" strokeWidth={9} strokeLinecap="round" />
+          <path d="M -300,48 Q -200,112 -100,48 T 100,48 T 300,48" fill="none" stroke="#0EA5E9" strokeWidth={9} strokeLinecap="round" />
           {/* Base-pair rungs */}
-          {[-235, -165, -45, 35, 145, 225].map((rx, i) => {
+          {[-245, -170, -48, 36, 150, 235].map((rx, i) => {
             const isRepairSpot = i === 2 || i === 4;
             return (
               <g key={i}>
@@ -342,16 +342,16 @@ export const TardigradeV24ExplainerKit: React.FC<{
               </g>
             );
           })}
-          <rect x={-215} y={115} width={430} height={54} rx={27} fill={healed ? "#ECFDF5" : "#FEF2F2"} stroke={healed ? "#10B981" : "#EF4444"} strokeWidth={3.5} />
-          <text x={0} y={150} textAnchor="middle" fill={healed ? "#047857" : "#B91C1C"} fontSize={24} fontWeight={900} fontFamily={FONT}>
-            {healed ? "TỰ VÁ LIỀN MẠCH CHUỖI ADN ✓" : "PHÁT HIỆN ĐOẠN ADN SỨT MẺ..."}
+          <rect x={-300} y={114} width={600} height={58} rx={29} fill={healed ? "#ECFDF5" : "#FEF2F2"} stroke={healed ? "#10B981" : "#EF4444"} strokeWidth={3.5} />
+          <text x={0} y={151} textAnchor="middle" fill={healed ? "#047857" : "#B91C1C"} fontSize={23} fontWeight={900} fontFamily={FONT}>
+            {healed ? "TỰ VÁ LIỀN MẠCH CHUỖI ADN ✓" : "PHÁT HIỆN ĐOẠN ADN ĐỨT GÃY"}
           </text>
         </g>
       </g>
     );
   }
 
-  /* BEAT 30 (WARM_CREAM): Hero waving away crossed-out "BẤT TỬ" gold medal */
+  /* BEAT 30 (WARM_CREAM): Hero waving away "BẤT TỬ?" medal with sleek slash + separate "KHÔNG HỀ!" red pill below */
   if (mode === "V24_TARDI_EXPLAIN_B30_NOT_IMMORTAL") {
     return (
       <g id="v24-tardi-explain-b30">
@@ -366,20 +366,36 @@ export const TardigradeV24ExplainerKit: React.FC<{
           emotion="curious"
           accessory="scarf_yellow"
         />
-        {/* Crossed-out "BẤT TỬ" Gold Medal (y=290..615) */}
-        <g transform={`translate(1240, 465) scale(${popIn.toFixed(3)})`}>
-          <polygon points="-48,-175 0,-120 48,-175 68,-90 -68,-90" fill="#2563EB" stroke={INK} strokeWidth={4} />
-          <circle cx={0} cy={0} r={118} fill="#FACC15" stroke={INK} strokeWidth={5} />
-          <circle cx={0} cy={0} r={94} fill="#FEF08A" stroke="#D97706" strokeWidth={3.5} />
-          <text x={0} y={-8} textAnchor="middle" fill="#92400E" fontSize={36} fontWeight={900} fontFamily={FONT}>
+        {/* Clean "BẤT TỬ?" Gold Medal with sleek diagonal red slash (fully legible!) */}
+        <g transform={`translate(1250, 420) scale(${popIn.toFixed(3)})`}>
+          <polygon points="-44,-168 0,-116 44,-168 62,-88 -62,-88" fill="#2563EB" stroke={INK} strokeWidth={4} />
+          <circle cx={0} cy={0} r={112} fill="#FACC15" stroke={INK} strokeWidth={5} />
+          <circle cx={0} cy={0} r={88} fill="#FEF08A" stroke="#D97706" strokeWidth={3.5} />
+          {/* Sleek red prohibition ring + subtle thin slash behind text so "BẤT TỬ?" stays 100% crisp */}
+          <circle cx={0} cy={0} r={104} fill="none" stroke="#EF4444" strokeWidth={7} opacity={0.85} />
+          <line x1={-72} y1={-72} x2={72} y2={72} stroke="#EF4444" strokeWidth={7} strokeLinecap="round" opacity={0.55} />
+          <text
+            x={0}
+            y={12}
+            textAnchor="middle"
+            fill="#92400E"
+            stroke="#FEF08A"
+            strokeWidth={7}
+            paintOrder="stroke"
+            fontSize={36}
+            fontWeight={900}
+            fontFamily={FONT}
+          >
             BẤT TỬ?
           </text>
-          <text x={0} y={36} textAnchor="middle" fill="#B45309" fontSize={24} fontWeight={800} fontFamily={FONT}>
+        </g>
+
+        {/* Separate bold red pill "KHÔNG HỀ!" clearly BELOW the medal (y=576..640, >= 150px clear above y=790!) */}
+        <g id="v24-tardi-b30-not-pill" transform={`translate(1250, 608) scale(${popIn.toFixed(3)})`}>
+          <rect x={-155} y={-32} width={310} height={64} rx={32} fill="#EF4444" stroke="#FFFFFF" strokeWidth={4} />
+          <text x={0} y={10} textAnchor="middle" fill="#FFFFFF" fontSize={28} fontWeight={900} fontFamily={FONT}>
             KHÔNG HỀ!
           </text>
-          {/* Crisp Red Slash Cross */}
-          <line x1={-102} y1={-102} x2={102} y2={102} stroke="#EF4444" strokeWidth={14} strokeLinecap="round" />
-          <line x1={102} y1={-102} x2={-102} y2={102} stroke="#EF4444" strokeWidth={14} strokeLinecap="round" />
         </g>
       </g>
     );
@@ -425,10 +441,10 @@ export const TardigradeV24ExplainerKit: React.FC<{
           accessory="scarf_yellow"
         />
         <CuteGardenSnail x={snailX} y={786} scale={1.72} flipX={true} frame={frame} />
-        {/* Crisp playful VS pill well above floor (y=320) */}
+        {/* Widened playful VS pill well above floor (y=325) */}
         <g transform="translate(960, 325)">
-          <rect x={-245} y={-34} width={490} height={68} rx={34} fill="#FEF2F2" stroke="#EF4444" strokeWidth={4} />
-          <text x={0} y={10} textAnchor="middle" fill="#B91C1C" fontSize={26} fontWeight={900} fontFamily={FONT}>
+          <rect x={-300} y={-34} width={600} height={68} rx={34} fill="#FEF2F2" stroke="#EF4444" strokeWidth={4} />
+          <text x={0} y={10} textAnchor="middle" fill="#B91C1C" fontSize={24} fontWeight={900} fontFamily={FONT}>
             KHÔNG NỌC ĐỘC • BÒ RẤT CHẬM
           </text>
         </g>
@@ -546,12 +562,12 @@ export const TardigradeV24ExplainerKit: React.FC<{
     return (
       <g id="v24-tardi-explain-b38">
         {/* Left Card: Sun-dried Moss */}
-        <g transform="translate(530, 510)">
-          <rect x={-230} y={-185} width={460} height={370} rx={36} fill="#FEF3C7" stroke="#D97706" strokeWidth={5} />
+        <g transform="translate(520, 510)">
+          <rect x={-240} y={-185} width={480} height={370} rx={36} fill="#FEF3C7" stroke="#D97706" strokeWidth={5} />
           <circle cx={-125} cy={-95} r={42} fill="#FACC15" stroke="#D97706" strokeWidth={4} />
           <ellipse cx={0} cy={62} rx={155} ry={40} fill="#B45309" stroke={INK} strokeWidth={4} />
           <CuteTardigrade x={0} y={56} scale={1.08} frame={frame} tunState="tun" accessory="none" />
-          <text x={0} y={136} textAnchor="middle" fill="#92400E" fontSize={27} fontWeight={900} fontFamily={FONT}>
+          <text x={0} y={136} textAnchor="middle" fill="#92400E" fontSize={26} fontWeight={900} fontFamily={FONT}>
             NẮNG GẮT TRÊN RÊU KHÔ
           </text>
         </g>
@@ -560,24 +576,24 @@ export const TardigradeV24ExplainerKit: React.FC<{
         <g transform="translate(960, 510)">
           <path d="M -135,0 L 95,0" stroke="#0284C7" strokeWidth={12} strokeLinecap="round" />
           <polygon points="135,0 82,-30 82,30" fill="#0284C7" />
-          <rect x={-120} y={-78} width={240} height={50} rx={25} fill="#FFFFFF" stroke="#0284C7" strokeWidth={3.5} />
-          <text x={0} y={-45} textAnchor="middle" fill="#0369A1" fontSize={22} fontWeight={900} fontFamily={FONT}>
+          <rect x={-130} y={-78} width={260} height={52} rx={26} fill="#FFFFFF" stroke="#0284C7" strokeWidth={3.5} />
+          <text x={0} y={-44} textAnchor="middle" fill="#0369A1" fontSize={22} fontWeight={900} fontFamily={FONT}>
             TÁC DỤNG PHỤ
           </text>
         </g>
 
         {/* Right Card: Space Survival + Green Check */}
-        <g transform="translate(1390, 510)">
-          <rect x={-230} y={-185} width={460} height={370} rx={36} fill="#0F172A" stroke="#38BDF8" strokeWidth={5} />
+        <g transform="translate(1400, 510)">
+          <rect x={-240} y={-185} width={480} height={370} rx={36} fill="#0F172A" stroke="#38BDF8" strokeWidth={5} />
           <circle cx={-130} cy={-105} r={5} fill="#E0F2FE" />
           <circle cx={140} cy={-85} r={4} fill="#FEF08A" />
           <circle cx={90} cy={-125} r={3.5} fill="#E0F2FE" />
           <CuteTardigrade x={0} y={36} scale={1.18} frame={frame} tunState="tun" accessory="none" />
-          <g transform="translate(158, -118)">
+          <g transform="translate(162, -118)">
             <circle cx={0} cy={0} r={34} fill="#10B981" stroke="#FFFFFF" strokeWidth={4} />
             <path d="M -14,0 L -3,12 L 16,-12" fill="none" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
           </g>
-          <text x={0} y={136} textAnchor="middle" fill="#BAE6FD" fontSize={27} fontWeight={900} fontFamily={FONT}>
+          <text x={0} y={136} textAnchor="middle" fill="#BAE6FD" fontSize={26} fontWeight={900} fontFamily={FONT}>
             SỐNG SÓT NGOÀI VŨ TRỤ
           </text>
         </g>
@@ -591,11 +607,11 @@ export const TardigradeV24ExplainerKit: React.FC<{
       <g id="v24-tardi-explain-b39">
         {/* Top Root Hub */}
         <g transform="translate(960, 325)">
-          <rect x={-320} y={-58} width={640} height={116} rx={36} fill="#0F766E" stroke={INK} strokeWidth={4.5} />
+          <rect x={-340} y={-58} width={680} height={116} rx={36} fill="#0F766E" stroke={INK} strokeWidth={4.5} />
           <text x={0} y={-6} textAnchor="middle" fill="#FEF08A" fontSize={24} fontWeight={900} fontFamily={FONT}>
             KỸ NĂNG CHỐNG KHÔ HẠN
           </text>
-          <text x={0} y={34} textAnchor="middle" fill="#FFFFFF" fontSize={28} fontWeight={900} fontFamily={FONT}>
+          <text x={0} y={34} textAnchor="middle" fill="#FFFFFF" fontSize={27} fontWeight={900} fontFamily={FONT}>
             Khóa tế bào CAHS + Bảo vệ ADN
           </text>
         </g>
@@ -610,10 +626,10 @@ export const TardigradeV24ExplainerKit: React.FC<{
           { x: 1460, title: "CHỐNG CHÂN KHÔNG", sub: "Không cần không khí", bg: "#EDE9FE", border: "#7C3AED", color: "#6D28D9" },
         ].map((card, i) => (
           <g key={i} transform={`translate(${card.x}, 625)`}>
-            <rect x={-215} y={-128} width={430} height={240} rx={32} fill={card.bg} stroke={card.border} strokeWidth={4.5} />
+            <rect x={-220} y={-128} width={440} height={240} rx={32} fill={card.bg} stroke={card.border} strokeWidth={4.5} />
             <path d="M 0,-94 L 46,-74 L 40,-20 C 36,6 16,24 0,34 C -16,24 -36,6 -40,-20 L -46,-74 Z" fill={card.border} stroke={INK} strokeWidth={3.5} />
             <path d="M -14,-36 L -3,-24 L 18,-50" fill="none" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-            <text x={0} y={64} textAnchor="middle" fill={card.color} fontSize={27} fontWeight={900} fontFamily={FONT}>
+            <text x={0} y={64} textAnchor="middle" fill={card.color} fontSize={26} fontWeight={900} fontFamily={FONT}>
               {card.title}
             </text>
             <text x={0} y={96} textAnchor="middle" fill={INK} fontSize={22} fontWeight={700} fontFamily={FONT}>
@@ -662,8 +678,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
           <rect x={-18} y={-105} width={12} height={36} rx={4} fill="#FEF08A" opacity={0.85} />
           <rect x={6} y={-105} width={12} height={36} rx={4} fill="#FEF08A" opacity={0.85} />
           <CuteTardigrade x={0} y={48} scale={1.32} frame={frame} tunState="tun" accessory="none" />
-          <rect x={-230} y={195} width={460} height={54} rx={27} fill="#0F172A" stroke="#64748B" strokeWidth={3} />
-          <text x={0} y={230} textAnchor="middle" fill="#E2E8F0" fontSize={24} fontWeight={800} fontFamily={FONT}>
+          <rect x={-320} y={195} width={640} height={60} rx={30} fill="#0F172A" stroke="#64748B" strokeWidth={3} />
+          <text x={0} y={233} textAnchor="middle" fill="#E2E8F0" fontSize={23} fontWeight={800} fontFamily={FONT}>
             KHÔNG CẢM NHẬN THỜI GIAN TRÔI
           </text>
         </g>
@@ -684,8 +700,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
           <circle cx={0} cy={-24} r={148} fill="#F59E0B" opacity={0.12} stroke="none" />
           <circle cx={0} cy={-24} r={104} fill="#FACC15" opacity={0.16} stroke="none" />
           <CuteTardigrade x={0} y={24} scale={1.35} frame={frame} tunState="tun" accessory="none" />
-          <rect x={-240} y={142} width={480} height={56} rx={28} fill="#0F172A" stroke="#F59E0B" strokeWidth={3} />
-          <text x={0} y={178} textAnchor="middle" fill="#FEF3C7" fontSize={25} fontWeight={900} fontFamily={FONT}>
+          <rect x={-320} y={142} width={640} height={60} rx={30} fill="#0F172A" stroke="#F59E0B" strokeWidth={3} />
+          <text x={0} y={180} textAnchor="middle" fill="#FEF3C7" fontSize={23} fontWeight={900} fontFamily={FONT}>
             30 NĂM CHỈ NHƯ 1 CÁI CHỚP MẮT
           </text>
         </g>
@@ -731,8 +747,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
               </g>
             );
           })}
-          <rect x={-310} y={135} width={620} height={58} rx={29} fill="#0F172A" stroke="#FACC15" strokeWidth={3.5} />
-          <text x={0} y={173} textAnchor="middle" fill="#FEF08A" fontSize={25} fontWeight={900} fontFamily={FONT}>
+          <rect x={-420} y={135} width={840} height={64} rx={32} fill="#0F172A" stroke="#FACC15" strokeWidth={3.5} />
+          <text x={0} y={176} textAnchor="middle" fill="#FEF08A" fontSize={23} fontWeight={900} fontFamily={FONT}>
             CÀNG NGỦ LÂU • TỈ LỆ TỈNH LẠI CÀNG THẤP
           </text>
         </g>
@@ -779,8 +795,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
   if (mode === "V24_TARDI_EXPLAIN_B52_5_EXTINCTIONS") {
     return (
       <g id="v24-tardi-explain-b52">
-        {/* Stylized Earth on left with 5 sweeping extinction shockwaves */}
-        <g transform="translate(650, 520)">
+        {/* Stylized Earth on left with 5 sweeping extinction shockwaves (widened bottom pill!) */}
+        <g transform="translate(615, 520)">
           <circle cx={0} cy={0} r={168} fill="#0369A1" stroke="#38BDF8" strokeWidth={5} />
           <path d="M -92,-64 Q -30,-96 28,-42 Q 74,-8 36,68 Q -42,92 -98,32 Z" fill="#15803D" opacity={0.85} />
           {[1, 2, 3, 4, 5].map((n) => (
@@ -795,19 +811,19 @@ export const TardigradeV24ExplainerKit: React.FC<{
               />
             </g>
           ))}
-          <rect x={-215} y={195} width={430} height={54} rx={27} fill="#450A0A" stroke="#EF4444" strokeWidth={3.5} />
-          <text x={0} y={230} textAnchor="middle" fill="#FECACA" fontSize={24} fontWeight={900} fontFamily={FONT}>
+          <rect x={-290} y={195} width={580} height={60} rx={30} fill="#450A0A" stroke="#EF4444" strokeWidth={3.5} />
+          <text x={0} y={233} textAnchor="middle" fill="#FECACA" fontSize={23} fontWeight={900} fontFamily={FONT}>
             5 ĐẠI TUYỆT CHỦNG QUÉT QUA
           </text>
         </g>
 
-        {/* Resilient Glowing Tardigrade Card on Right */}
-        <g transform="translate(1310, 520)">
+        {/* Resilient Glowing Tardigrade Card on Right (widened bottom pill!) */}
+        <g transform="translate(1335, 520)">
           <circle cx={0} cy={-16} r={170} fill="#38BDF8" opacity={0.14} stroke="none" />
           <circle cx={0} cy={-16} r={138} fill="#0F172A" stroke="#38BDF8" strokeWidth={5} />
           <CuteTardigrade x={0} y={42} scale={1.26} frame={frame} pose="wave" tunState="active" emotion="proud" hideEmotionBadge={true} accessory="scarf_yellow" />
-          <rect x={-195} y={195} width={390} height={54} rx={27} fill="#064E3B" stroke="#10B981" strokeWidth={3.5} />
-          <text x={0} y={230} textAnchor="middle" fill="#A7F3D0" fontSize={25} fontWeight={900} fontFamily={FONT}>
+          <rect x={-250} y={195} width={500} height={60} rx={30} fill="#064E3B" stroke="#10B981" strokeWidth={3.5} />
+          <text x={0} y={233} textAnchor="middle" fill="#A7F3D0" fontSize={23} fontWeight={900} fontFamily={FONT}>
             GẤU NƯỚC VẪN CÒN ĐÂY ✓
           </text>
         </g>
@@ -815,13 +831,13 @@ export const TardigradeV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 56 (SKY_BLUE): Defense Master — Hero standing beside Cyan Shield */
+  /* BEAT 56 (SKY_BLUE): Defense Master — Hero standing beside Expanded Broad Cyan Shield */
   if (mode === "V24_TARDI_EXPLAIN_B56_DEFENSE_ONLY") {
     return (
       <g id="v24-tardi-explain-b56">
-        <GroundShadow cx={680} cy={792} rx={138} ry={20} />
+        <GroundShadow cx={650} cy={792} rx={138} ry={20} />
         <CuteTardigrade
-          x={680}
+          x={650}
           y={774}
           scale={1.36}
           frame={frame}
@@ -830,13 +846,24 @@ export const TardigradeV24ExplainerKit: React.FC<{
           emotion="happy"
           accessory="scarf_yellow"
         />
-        <g transform="translate(1250, 470)">
-          <path d="M 0,-142 L 112,-96 L 100,18 C 90,78 40,122 0,144 C -40,122 -90,78 -100,18 L -112,-96 Z" fill="#0284C7" stroke={INK} strokeWidth={5.5} />
-          <path d="M 0,-112 L 82,-76 L 74,10 C 66,56 28,90 0,108 C -28,90 -66,56 -74,10 L -82,-76 Z" fill="#38BDF8" stroke="none" />
-          <text x={0} y={-4} textAnchor="middle" fill="#FFFFFF" fontSize={32} fontWeight={900} fontFamily={FONT}>
+        {/* Broadened Shield so "TOP 1 HÀNH TINH" sits 100% inside inner cyan body with >32px margin each side! */}
+        <g id="v24-tardi-b56-shield" transform="translate(1265, 470)">
+          <path
+            d="M 0,-152 L 182,-104 L 168,26 C 154,96 76,144 0,168 C -76,144 -154,96 -168,26 L -182,-104 Z"
+            fill="#0284C7"
+            stroke={INK}
+            strokeWidth={5.5}
+            strokeLinejoin="round"
+          />
+          <path
+            d="M 0,-124 L 152,-84 L 140,20 C 128,76 62,116 0,136 C -62,116 -128,76 -140,20 L -152,-84 Z"
+            fill="#38BDF8"
+            stroke="none"
+          />
+          <text x={0} y={-20} textAnchor="middle" fill="#FFFFFF" fontSize={32} fontWeight={900} fontFamily={FONT}>
             PHÒNG THỦ
           </text>
-          <text x={0} y={36} textAnchor="middle" fill="#FEF08A" fontSize={28} fontWeight={900} fontFamily={FONT}>
+          <text x={0} y={26} textAnchor="middle" fill="#FEF08A" fontSize={24} fontWeight={900} fontFamily={FONT}>
             TOP 1 HÀNH TINH
           </text>
         </g>
@@ -849,9 +876,9 @@ export const TardigradeV24ExplainerKit: React.FC<{
     const waveR = 60 + ((frame * 3) % 120);
     return (
       <g id="v24-tardi-explain-b57">
-        <GroundShadow cx={610} cy={792} rx={132} ry={18} />
+        <GroundShadow cx={600} cy={792} rx={132} ry={18} />
         <CuteTardigrade
-          x={610}
+          x={600}
           y={776}
           scale={1.3}
           frame={frame}
@@ -860,16 +887,16 @@ export const TardigradeV24ExplainerKit: React.FC<{
           emotion="curious"
           accessory="scarf_yellow"
         />
-        {/* Fiery Red Shockwaves teasing Mantis Shrimp from right */}
-        <g transform="translate(1320, 495)">
+        {/* Fiery Red Shockwaves teasing Mantis Shrimp from right (widened pill >= 55px padding each side!) */}
+        <g transform="translate(1310, 495)">
           <circle cx={0} cy={0} r={waveR} fill="none" stroke="#EF4444" strokeWidth={7} opacity={0.75} />
           <circle cx={0} cy={0} r={Math.max(24, waveR - 42)} fill="none" stroke="#F97316" strokeWidth={6} opacity={0.85} />
           <circle cx={0} cy={0} r={54} fill="#DC2626" stroke="#FEF08A" strokeWidth={5} />
           <text x={0} y={14} textAnchor="middle" fill="#FFFFFF" fontSize={44} fontWeight={900} fontFamily={FONT}>
             !
           </text>
-          <rect x={-185} y={120} width={370} height={54} rx={27} fill="#FEF2F2" stroke="#EF4444" strokeWidth={3.5} />
-          <text x={0} y={156} textAnchor="middle" fill="#B91C1C" fontSize={24} fontWeight={900} fontFamily={FONT}>
+          <rect x={-270} y={120} width={540} height={58} rx={29} fill="#FEF2F2" stroke="#EF4444" strokeWidth={3.5} />
+          <text x={0} y={157} textAnchor="middle" fill="#B91C1C" fontSize={23} fontWeight={900} fontFamily={FONT}>
             ĐÒN TẤN CÔNG ĐIÊN RỒ NHẤT
           </text>
         </g>
@@ -883,8 +910,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
       <g id="v24-tardi-explain-b58">
         <MantisShrimpSilhouetteHero x={960} y={505} scale={1.55} frame={frame} punchExtend={0.15} />
         <g transform="translate(960, 748)">
-          <rect x={-265} y={-32} width={530} height={64} rx={32} fill="#0F172A" stroke="#EC4899" strokeWidth={4} />
-          <text x={0} y={10} textAnchor="middle" fill="#FDE047" fontSize={28} fontWeight={900} fontFamily={FONT}>
+          <rect x={-350} y={-32} width={700} height={64} rx={32} fill="#0F172A" stroke="#EC4899" strokeWidth={4} />
+          <text x={0} y={9} textAnchor="middle" fill="#FDE047" fontSize={24} fontWeight={900} fontFamily={FONT}>
             BỘ GIÁP CẦU VỒNG • CÀNG SẤM SÉT
           </text>
         </g>
@@ -952,8 +979,8 @@ export const TardigradeV24ExplainerKit: React.FC<{
           <circle cx={0} cy={0} r={44} fill="#FEF08A" stroke="none" />
         </g>
         <g transform="translate(1255, 742)">
-          <rect x={-235} y={-32} width={470} height={64} rx={32} fill="#7C2D12" stroke="#FACC15" strokeWidth={4} />
-          <text x={0} y={10} textAnchor="middle" fill="#FEF08A" fontSize={26} fontWeight={900} fontFamily={FONT}>
+          <rect x={-320} y={-32} width={640} height={64} rx={32} fill="#7C2D12" stroke="#FACC15" strokeWidth={4} />
+          <text x={0} y={9} textAnchor="middle" fill="#FEF08A" fontSize={24} fontWeight={900} fontFamily={FONT}>
             BONG BÓNG KHÍ HÀNG NGHÌN ĐỘ!
           </text>
         </g>
@@ -961,22 +988,23 @@ export const TardigradeV24ExplainerKit: React.FC<{
     );
   }
 
-  /* BEAT 61 (LAVENDER_NIGHT, hideHorizon=true): Glowing Mantis Shrimp + Circular "TẬP SAU • TÔM TÍCH" Badge */
+  /* BEAT 61 (LAVENDER_NIGHT, hideHorizon=true): Glowing Mantis Shrimp + Expanded Circular "TẬP SAU • TÔM TÍCH" Badge */
   if (mode === "V24_TARDI_EXPLAIN_B61_EP13_BADGE") {
     return (
       <g id="v24-tardi-explain-b61">
-        <MantisShrimpSilhouetteHero x={655} y={520} scale={1.34} frame={frame} punchExtend={0.45} />
-        <g transform={`translate(1320, 510) scale(${popIn.toFixed(3)})`}>
-          <circle cx={0} cy={0} r={178} fill="#FACC15" opacity={0.15} stroke="none" />
-          <circle cx={0} cy={0} r={148} fill="#0F172A" stroke="#FACC15" strokeWidth={7} />
-          <circle cx={0} cy={0} r={130} fill="none" stroke="#38BDF8" strokeWidth={3.5} strokeDasharray="12 8" />
-          <text x={0} y={-38} textAnchor="middle" fill="#38BDF8" fontSize={28} fontWeight={900} fontFamily={FONT}>
+        <MantisShrimpSilhouetteHero x={635} y={520} scale={1.32} frame={frame} punchExtend={0.45} />
+        {/* Enlarged badge ring (r=184, inner dashed ring r=166 -> chord at y=-48 is 318px!) so "TẬP SAU • KÊNH GÓC" fits 100% inside */}
+        <g id="v24-tardi-b61-badge" transform={`translate(1325, 510) scale(${popIn.toFixed(3)})`}>
+          <circle cx={0} cy={0} r={214} fill="#FACC15" opacity={0.14} stroke="none" />
+          <circle cx={0} cy={0} r={184} fill="#0F172A" stroke="#FACC15" strokeWidth={7} />
+          <circle cx={0} cy={0} r={166} fill="none" stroke="#38BDF8" strokeWidth={3.5} strokeDasharray="12 8" />
+          <text x={0} y={-48} textAnchor="middle" fill="#38BDF8" fontSize={21} fontWeight={900} fontFamily={FONT}>
             TẬP SAU • KÊNH GÓC
           </text>
-          <text x={0} y={24} textAnchor="middle" fill="#FACC15" fontSize={54} fontWeight={900} fontFamily={FONT}>
+          <text x={0} y={18} textAnchor="middle" fill="#FACC15" fontSize={52} fontWeight={900} fontFamily={FONT}>
             TÔM TÍCH
           </text>
-          <text x={0} y={70} textAnchor="middle" fill="#E2E8F0" fontSize={24} fontWeight={800} fontFamily={FONT}>
+          <text x={0} y={68} textAnchor="middle" fill="#E2E8F0" fontSize={23} fontWeight={800} fontFamily={FONT}>
             MANTIS SHRIMP
           </text>
         </g>
@@ -999,10 +1027,10 @@ export const TardigradeV24ExplainerKit: React.FC<{
         accessory="scarf_yellow"
       />
       <g transform={`translate(1290, 480) scale(${popIn.toFixed(3)})`}>
-        <circle cx={0} cy={0} r={168} fill="#0F172A" stroke="#FACC15" strokeWidth={6} />
+        <circle cx={0} cy={0} r={172} fill="#0F172A" stroke="#FACC15" strokeWidth={6} />
         <MantisShrimpSilhouetteHero x={0} y={-14} scale={0.62} frame={frame} punchExtend={0.3} />
-        <rect x={-145} y={82} width={290} height={48} rx={24} fill="#FACC15" stroke={INK} strokeWidth={3.5} />
-        <text x={0} y={114} textAnchor="middle" fill={INK} fontSize={24} fontWeight={900} fontFamily={FONT}>
+        <rect x={-175} y={82} width={350} height={52} rx={26} fill="#FACC15" stroke={INK} strokeWidth={3.5} />
+        <text x={0} y={116} textAnchor="middle" fill={INK} fontSize={23} fontWeight={900} fontFamily={FONT}>
           TẬP SAU: TÔM TÍCH
         </text>
       </g>

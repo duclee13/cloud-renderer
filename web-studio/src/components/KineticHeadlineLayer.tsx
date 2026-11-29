@@ -60,7 +60,14 @@ export const KineticHeadlineLayer: React.FC<KineticHeadlineLayerProps> = ({
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const badgeWidth = Math.min(420, Math.max(132, cleanBadge.length * 22 + 52));
+  const badgeFontSize = cleanBadge.length > 15 ? 28 : 32;
+  const estimatedBadgeTextW = Array.from(cleanBadge).reduce((acc, ch) => {
+    if ("I1l .,:;-•#!".includes(ch)) return acc + badgeFontSize * 0.42;
+    if ("MWÔƠƯĂÂĐGHNQO".includes(ch.toUpperCase())) return acc + badgeFontSize * 0.82;
+    return acc + badgeFontSize * 0.72;
+  }, 0);
+  // Guarantee >= 32px horizontal padding on BOTH sides so long Vietnamese badges (e.g. "NHIỀU THÁNG KHÔ HẠN") never clip
+  const badgeWidth = Math.max(152, Math.ceil(estimatedBadgeTextW) + 72);
 
   // Clamped spring pop-in for KineticHeadline
   let headlineNode: React.ReactNode = null;
@@ -169,7 +176,7 @@ export const KineticHeadlineLayer: React.FC<KineticHeadlineLayerProps> = ({
             fill="#FFFFFF"
             stroke="none"
             fontFamily={FONT}
-            fontSize={34}
+            fontSize={badgeFontSize}
             fontWeight={900}
           >
             {cleanBadge}

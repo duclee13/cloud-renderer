@@ -49,6 +49,16 @@ import {
 } from "../../lib/v7/universalAnimationStandard";
 import { SCRIPT_BEATS as DEFAULT_BEATS } from "./TestV7AutoScriptShowcase";
 
+/**
+ * Chuẩn hóa chính tả khoa học trên lớp hiển thị phụ đề (Subtitle Display Layer),
+ * tuyệt đối không chạm tới `ttsText` để giữ nguyên 100% âm thanh & SHA-256 cache VieNeu-TTS.
+ */
+export function normalizeSubtitleDisplayText(raw: string): string {
+  return raw
+    .replace(/\bA\s+Đê\s+En\b/gi, "ADN")
+    .replace(/\bMa\s+ri\s+a\s+na\b/gi, "Mariana");
+}
+
 export interface HybridRenderConfig {
   chromiumOptions: { gl: "angle" | "swangle"; enableMultiProcessOnLinux?: boolean };
   hardwareAcceleration: "if-possible";
@@ -1108,10 +1118,12 @@ export const V7MovieComposition: React.FC<V7MovieCompositionProps> = (props) => 
           5. PHỤ ĐỀ KHÔNG HỘP CHUẨN KASS BLOX V13.0 (CHỮ TRẮNG VIỀN ĐEN TRỰC TIẾP)
              - Bỏ hoàn toàn thanh hộp nền đen che mặt đất & chân nhân vật
              - bottom: 34px, maxWidth: 1420px, 37px, weight 800, stroke 7px #0F172A, paint-order: stroke fill
+             - Chuẩn hóa hiển thị thuật ngữ khoa học tiếng Việt trên lớp phụ đề (giữ nguyên ttsText cho audio!)
          ========================================================================= */}
       {(() => {
-        const activeSubtitleText = evaluated.narrationText || currentBeat.autoStageSpec?.text;
-        if (!activeSubtitleText) return null;
+        const rawSubtitleText = evaluated.narrationText || currentBeat.autoStageSpec?.text;
+        if (!rawSubtitleText) return null;
+        const activeSubtitleText = normalizeSubtitleDisplayText(rawSubtitleText);
         return (
         <div
           style={{

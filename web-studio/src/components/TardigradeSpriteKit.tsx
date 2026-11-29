@@ -163,10 +163,47 @@ export const CuteTardigrade: React.FC<CuteTardigradeProps> = ({
             </g>
           </g>
 
-          {/* Exclusive Neck Accessory (strictly "scarf_yellow" for protagonist!) */}
-          {accessory && accessory !== "none" && (
+          {/* Exclusive Vertical Neck Scarf hugging first neck segment right behind head (strictly "scarf_yellow" for protagonist!) */}
+          {accessory === "scarf_yellow" ? (
+            (() => {
+              const tailWave = Math.sin(frame * 0.14) * 3.5;
+              return (
+                <g
+                  id="animal-accessory-scarf_yellow"
+                  stroke={INK}
+                  strokeWidth={3.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {/* Two soft trailing yellow scarf tails fluttering back toward dorsal spine */}
+                  <path
+                    d={`M 30,-62 C 12,-66 -2,-60 -16,${(-52 + tailWave).toFixed(1)} L -11,${(-41 + tailWave).toFixed(1)} C 4,-49 16,-52 32,-50 Z`}
+                    fill="#EAB308"
+                  />
+                  <path
+                    d={`M 32,-68 C 12,-78 -6,-76 -22,${(-68 - tailWave * 0.7).toFixed(1)} L -16,${(-57 - tailWave * 0.7).toFixed(1)} C 0,-64 14,-64 33,-57 Z`}
+                    fill="#FACC15"
+                  />
+                  {/* Vertical cozy wrapped scarf collar hugging the first neck crease (x ≈ 28..45, cleanly behind face!) */}
+                  <path
+                    d="M 28,-73 C 36,-76 44,-72 45,-66 C 50,-49 49,-29 43,-16 C 40,-11 32,-11 26,-15 C 32,-29 33,-51 28,-73 Z"
+                    fill="#FACC15"
+                  />
+                  {/* Soft warm knit stripe ridges across vertical scarf */}
+                  <path
+                    d="M 32,-58 L 45,-56 M 33,-43 L 47,-41 M 31,-28 L 44,-26"
+                    fill="none"
+                    stroke="#FEF08A"
+                    strokeWidth={2.6}
+                  />
+                  {/* Little neat knot fold at upper back of neck */}
+                  <ellipse cx={33} cy={-62} rx={7} ry={6} fill="#FDE047" />
+                </g>
+              );
+            })()
+          ) : accessory && accessory !== "none" ? (
             <AnimalAccessory type={accessory} anchorX={38} anchorY={-38} scale={0.84} />
-          )}
+          ) : null}
 
           {/* Cute Round Tubular Snout (extends slightly when pose="sip") */}
           <g transform={`translate(${isSipping ? 86 : 79}, -44)`}>
