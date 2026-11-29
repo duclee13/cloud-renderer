@@ -38,9 +38,15 @@ import { EPISODE_VISUAL_REGISTRY, type EpisodeVisualProps } from "./episodeVisua
 import { GroundShadow } from "../SceneBackdropKit";
 import { CleanExplainerStage } from "../CleanExplainerStage";
 import { ForestWinterStage } from "../ForestWinterStage";
+import { MossMicroStage } from "../MossMicroStage";
 import { KineticHeadlineLayer } from "../KineticHeadlineLayer";
 import { OctopusV24ExplainerKit, isOctopusV24ExplainerMode } from "./OctopusV24ExplainerKit";
 import { FrogV24ExplainerKit, isFrogV24ExplainerMode } from "./FrogV24ExplainerKit";
+import {
+  TardigradeV24ExplainerKit,
+  isTardigradeV24ExplainerMode,
+  shouldHideHorizonForTardiExplainer,
+} from "./TardigradeV24ExplainerKit";
 import {
   FOREST_PARK_BACKDROP,
   OCEAN_UNDERWATER_BACKDROP,
@@ -2719,6 +2725,7 @@ export const UniversalAutoStage: React.FC<{
     effectiveStageType === "CITY_STREET_PARK" ||
     effectiveStageType === "FOREST_PARK" ||
     effectiveStageType === "FOREST_WINTER_STAGE" ||
+    effectiveStageType === "MOSS_MICRO_STAGE" ||
     effectiveStageType === "BACKYARD_BALCONY_PET" ||
     effectiveStageType === "WATER_POND_OCEAN";
 
@@ -2736,7 +2743,10 @@ export const UniversalAutoStage: React.FC<{
   if (isFullScreenCustomVisual && CustomVisualComponent) {
     const mountCleanExplainerUnderlay =
       spec.stageType === "CLEAN_EXPLAINER" && Boolean(spec.explainerPalette);
-    const hideHorizon = Boolean(spec.customVisual && spec.customVisual.startsWith("FROG_"));
+    const hideHorizon = Boolean(
+      spec.customVisual &&
+        (spec.customVisual.startsWith("FROG_") || spec.customVisual.startsWith("TARDI_"))
+    );
     return (
       <g id={`universal-auto-stage-${spec.id}`} data-fullscreen-visual="true">
         {mountCleanExplainerUnderlay && (
@@ -3519,6 +3529,17 @@ export const UniversalAutoStage: React.FC<{
             uid={spec.id}
           />
         )}
+        {effectiveStageType === "MOSS_MICRO_STAGE" && (
+          <MossMicroStage
+            env={spec.mossEnv}
+            detail={spec.mossDetail}
+            timeOfDay={spec.timeOfDay}
+            frame={stageRenderFrame}
+            localFrame={localFrame}
+            durationFrames={durationFrames}
+            uid={spec.id}
+          />
+        )}
         {effectiveStageType === "OCEAN_UNDERWATER" && (
           <OCEAN_UNDERWATER_BACKDROP timeOfDay={spec.timeOfDay} frame={stageRenderFrame} uid={spec.id} />
         )}
@@ -3548,7 +3569,12 @@ export const UniversalAutoStage: React.FC<{
         )}
         {effectiveStageType === "CLEAN_EXPLAINER" && (
           <>
-            <CleanExplainerStage palette={spec.explainerPalette} frame={stageRenderFrame} uid={spec.id} />
+            <CleanExplainerStage
+              palette={spec.explainerPalette}
+              frame={stageRenderFrame}
+              uid={spec.id}
+              hideHorizon={shouldHideHorizonForTardiExplainer(spec.mossDetail)}
+            />
             {(isOctopusV24ExplainerMode(spec.oceanDetail) ||
               (spec.storyMode === "ANIMAL_POV" &&
                 spec.labBoard === "OCTOPUS_INVISIBLE_CAMO" &&
@@ -3563,6 +3589,14 @@ export const UniversalAutoStage: React.FC<{
             {isFrogV24ExplainerMode(spec.forestDetail) && (
               <FrogV24ExplainerKit
                 mode={spec.forestDetail!}
+                frame={stageRenderFrame}
+                localFrame={localFrame}
+                durationFrames={durationFrames}
+              />
+            )}
+            {isTardigradeV24ExplainerMode(spec.mossDetail) && (
+              <TardigradeV24ExplainerKit
+                mode={spec.mossDetail!}
                 frame={stageRenderFrame}
                 localFrame={localFrame}
                 durationFrames={durationFrames}

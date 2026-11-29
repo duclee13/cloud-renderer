@@ -15,6 +15,7 @@ export type AutoStageType =
   | "HOME_KITCHEN"
   | "FOREST_PARK"
   | "FOREST_WINTER_STAGE"
+  | "MOSS_MICRO_STAGE"
   | "OCEAN_UNDERWATER"
   | "BACKYARD_BALCONY_PET"
   | "SCIENCE_LAB_ROOM"
@@ -361,6 +362,63 @@ export type ForestDetailId =
   | "V24_FROG_EXPLAIN_B61_TARDIGRADE_SPACE"
   | "V24_FROG_EXPLAIN_B62_OUTRO_WAVE";
 
+/** V24.0 Tập 12: 5 môi trường vi mô cho bối cảnh rêu / vũ trụ MOSS_MICRO_STAGE */
+export type MossEnvId =
+  | "SPACE_ORBIT"
+  | "MOSS_WET"
+  | "MOSS_DRY"
+  | "ANTARCTIC_ICE"
+  | "MOSS_RAIN";
+
+/** V24.0 Tập 12: Chi tiết sân khấu MOSS_MICRO_STAGE (16 cảnh) & CLEAN_EXPLAINER TardigradeV24ExplainerKit (27 cảnh) */
+export type MossDetailId =
+  | "NONE"
+  // MOSS_MICRO_STAGE continuous story scenes (16 beats)
+  | "TARDI_MOSS_B01_SPACE_TUN"
+  | "TARDI_MOSS_B02_SPACE_HAZARDS"
+  | "TARDI_MOSS_B09_WET_STROLL"
+  | "TARDI_MOSS_B10_EAT_ALGAE"
+  | "TARDI_MOSS_B11_SUN_DRIES_MOSS"
+  | "TARDI_MOSS_B16_SILENT_TUN"
+  | "TARDI_MOSS_B27_ANTARCTIC_BLOCK"
+  | "TARDI_MOSS_B34_SNAIL_SHADOW"
+  | "TARDI_MOSS_B44_WIND_DRIFT"
+  | "TARDI_MOSS_B47_FIRST_RAIN_DROP"
+  | "TARDI_MOSS_B48_GLASS_MELTS"
+  | "TARDI_MOSS_B49_EIGHT_LEGS_MOVE"
+  | "TARDI_MOSS_B50_EAT_WITH_PEERS"
+  | "TARDI_MOSS_B53_STRONG_OWN_WAY"
+  | "TARDI_MOSS_B54_BESIDE_YOU"
+  | "TARDI_MOSS_B55_HIDDEN_WORLD"
+  // CLEAN_EXPLAINER TardigradeV24ExplainerKit scenes (27 beats)
+  | "V24_TARDI_EXPLAIN_B05_HELLO"
+  | "V24_TARDI_EXPLAIN_B08_MYSTERY"
+  | "V24_TARDI_EXPLAIN_B12_DEHYDRATE_DEATH"
+  | "V24_TARDI_EXPLAIN_B19_WATER_REVIVES"
+  | "V24_TARDI_EXPLAIN_B20_NO_WATER_ARMOR"
+  | "V24_TARDI_EXPLAIN_B26_DNA_REPAIR"
+  | "V24_TARDI_EXPLAIN_B30_NOT_IMMORTAL"
+  | "V24_TARDI_EXPLAIN_B31_IRONIC_TRUTH"
+  | "V24_TARDI_EXPLAIN_B35_LOST_TO_SNAIL"
+  | "V24_TARDI_EXPLAIN_B36_EASY_PREY"
+  | "V24_TARDI_EXPLAIN_B37_SHIELD_NOT_SWORD"
+  | "V24_TARDI_EXPLAIN_B38_SPACE_ACCIDENT"
+  | "V24_TARDI_EXPLAIN_B39_DRY_SAVES_ALL"
+  | "V24_TARDI_EXPLAIN_B40_THE_COST"
+  | "V24_TARDI_EXPLAIN_B42_PAUSE_TIME"
+  | "V24_TARDI_EXPLAIN_B43_LONG_SLEEP"
+  | "V24_TARDI_EXPLAIN_B45_SLEEP_FOREVER"
+  | "V24_TARDI_EXPLAIN_B46_LUCKY_WAKE"
+  | "V24_TARDI_EXPLAIN_B51_500M_YEARS"
+  | "V24_TARDI_EXPLAIN_B52_5_EXTINCTIONS"
+  | "V24_TARDI_EXPLAIN_B56_DEFENSE_ONLY"
+  | "V24_TARDI_EXPLAIN_B57_OPPOSITE_FOE"
+  | "V24_TARDI_EXPLAIN_B58_MANTIS_SILHOUETTE"
+  | "V24_TARDI_EXPLAIN_B59_BULLET_PUNCH"
+  | "V24_TARDI_EXPLAIN_B60_BOILING_BUBBLE"
+  | "V24_TARDI_EXPLAIN_B61_EP13_BADGE"
+  | "V24_TARDI_EXPLAIN_B62_OUTRO_WAVE";
+
 /** V23.0: Chủ đề giao diện bảng nghiên cứu cho HOST_EXPLAIN_OVERLAY (mặc định LAB_WHITEBOARD) */
 export type HostBoardTheme = "LAB_WHITEBOARD" | "NATURE_FIELD_BOARD";
 
@@ -476,6 +534,10 @@ export interface AutoEpisodeBeat {
   forestSeason?: ForestSeasonId;
   /** V24.0 Tập 11: Chi tiết sân khấu FOREST_WINTER_STAGE & CLEAN_EXPLAINER (FrogV24ExplainerKit) */
   forestDetail?: ForestDetailId;
+  /** V24.0 Tập 12: Sắc thái môi trường vi mô cho MOSS_MICRO_STAGE ("SPACE_ORBIT" | "MOSS_WET" | "MOSS_DRY" | "ANTARCTIC_ICE" | "MOSS_RAIN") */
+  mossEnv?: MossEnvId;
+  /** V24.0 Tập 12: Chi tiết sân khấu MOSS_MICRO_STAGE & CLEAN_EXPLAINER (TardigradeV24ExplainerKit) */
+  mossDetail?: MossDetailId;
   /** V22.5: Chế độ Freeze-Frame Host giải thích (phủ màn trắng sữa 0.84 phẳng lên nền freezeStage) */
   overlayMode?: "HOST_EXPLAIN";
   /** V22.5: Bối cảnh đời thường đứng yên làm nền cho HOST_EXPLAIN_OVERLAY (vd: SCHOOL_CLASSROOM, CITY_LIVING_ROOM) */
@@ -550,6 +612,7 @@ export const VALID_STAGE_TYPES: readonly AutoStageType[] = [
   "HOME_KITCHEN",
   "FOREST_PARK",
   "FOREST_WINTER_STAGE",
+  "MOSS_MICRO_STAGE",
   "OCEAN_UNDERWATER",
   "BACKYARD_BALCONY_PET",
   "SCIENCE_LAB_ROOM",
@@ -1656,6 +1719,76 @@ function sanitizeForestDetailId(raw: unknown): ForestDetailId | undefined {
     : undefined;
 }
 
+const VALID_MOSS_ENVS: readonly MossEnvId[] = [
+  "SPACE_ORBIT",
+  "MOSS_WET",
+  "MOSS_DRY",
+  "ANTARCTIC_ICE",
+  "MOSS_RAIN",
+];
+const VALID_MOSS_DETAILS: readonly MossDetailId[] = [
+  "NONE",
+  "TARDI_MOSS_B01_SPACE_TUN",
+  "TARDI_MOSS_B02_SPACE_HAZARDS",
+  "TARDI_MOSS_B09_WET_STROLL",
+  "TARDI_MOSS_B10_EAT_ALGAE",
+  "TARDI_MOSS_B11_SUN_DRIES_MOSS",
+  "TARDI_MOSS_B16_SILENT_TUN",
+  "TARDI_MOSS_B27_ANTARCTIC_BLOCK",
+  "TARDI_MOSS_B34_SNAIL_SHADOW",
+  "TARDI_MOSS_B44_WIND_DRIFT",
+  "TARDI_MOSS_B47_FIRST_RAIN_DROP",
+  "TARDI_MOSS_B48_GLASS_MELTS",
+  "TARDI_MOSS_B49_EIGHT_LEGS_MOVE",
+  "TARDI_MOSS_B50_EAT_WITH_PEERS",
+  "TARDI_MOSS_B53_STRONG_OWN_WAY",
+  "TARDI_MOSS_B54_BESIDE_YOU",
+  "TARDI_MOSS_B55_HIDDEN_WORLD",
+  "V24_TARDI_EXPLAIN_B05_HELLO",
+  "V24_TARDI_EXPLAIN_B08_MYSTERY",
+  "V24_TARDI_EXPLAIN_B12_DEHYDRATE_DEATH",
+  "V24_TARDI_EXPLAIN_B19_WATER_REVIVES",
+  "V24_TARDI_EXPLAIN_B20_NO_WATER_ARMOR",
+  "V24_TARDI_EXPLAIN_B26_DNA_REPAIR",
+  "V24_TARDI_EXPLAIN_B30_NOT_IMMORTAL",
+  "V24_TARDI_EXPLAIN_B31_IRONIC_TRUTH",
+  "V24_TARDI_EXPLAIN_B35_LOST_TO_SNAIL",
+  "V24_TARDI_EXPLAIN_B36_EASY_PREY",
+  "V24_TARDI_EXPLAIN_B37_SHIELD_NOT_SWORD",
+  "V24_TARDI_EXPLAIN_B38_SPACE_ACCIDENT",
+  "V24_TARDI_EXPLAIN_B39_DRY_SAVES_ALL",
+  "V24_TARDI_EXPLAIN_B40_THE_COST",
+  "V24_TARDI_EXPLAIN_B42_PAUSE_TIME",
+  "V24_TARDI_EXPLAIN_B43_LONG_SLEEP",
+  "V24_TARDI_EXPLAIN_B45_SLEEP_FOREVER",
+  "V24_TARDI_EXPLAIN_B46_LUCKY_WAKE",
+  "V24_TARDI_EXPLAIN_B51_500M_YEARS",
+  "V24_TARDI_EXPLAIN_B52_5_EXTINCTIONS",
+  "V24_TARDI_EXPLAIN_B56_DEFENSE_ONLY",
+  "V24_TARDI_EXPLAIN_B57_OPPOSITE_FOE",
+  "V24_TARDI_EXPLAIN_B58_MANTIS_SILHOUETTE",
+  "V24_TARDI_EXPLAIN_B59_BULLET_PUNCH",
+  "V24_TARDI_EXPLAIN_B60_BOILING_BUBBLE",
+  "V24_TARDI_EXPLAIN_B61_EP13_BADGE",
+  "V24_TARDI_EXPLAIN_B62_OUTRO_WAVE",
+];
+
+function sanitizeMossEnvId(raw: unknown): MossEnvId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_MOSS_ENVS as readonly string[]).includes(norm)
+    ? (norm as MossEnvId)
+    : undefined;
+}
+
+function sanitizeMossDetailId(raw: unknown): MossDetailId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_MOSS_DETAILS as readonly string[]).includes(norm)
+    ? (norm as MossDetailId)
+    : undefined;
+}
+
 function sanitizeHostBoardHighlightId(raw: unknown): HostBoardHighlightId | undefined {
   if (typeof raw !== "string") return undefined;
   const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
@@ -1807,6 +1940,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
     const oceanDetail = sanitizeOceanDetailId(rb?.oceanDetail);
     const forestSeason = sanitizeForestSeasonId(rb?.forestSeason ?? rb?.season);
     const forestDetail = sanitizeForestDetailId(rb?.forestDetail ?? rb?.frogDetail);
+    const mossEnv = sanitizeMossEnvId(rb?.mossEnv ?? rb?.env);
+    const mossDetail = sanitizeMossDetailId(rb?.mossDetail ?? rb?.tardiDetail);
     const oceanBubble =
       typeof rb?.oceanBubble === "string" && rb.oceanBubble.trim()
         ? rb.oceanBubble.trim().slice(0, 96)
@@ -1929,6 +2064,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
       ...(oceanDetail && oceanDetail !== "NONE" ? { oceanDetail } : {}),
       ...(forestSeason ? { forestSeason } : {}),
       ...(forestDetail && forestDetail !== "NONE" ? { forestDetail } : {}),
+      ...(mossEnv ? { mossEnv } : {}),
+      ...(mossDetail && mossDetail !== "NONE" ? { mossDetail } : {}),
       ...(oceanBubble ? { oceanBubble } : {}),
       ...(oceanSpeaker ? { oceanSpeaker } : {}),
       ...(overlayMode ? { overlayMode } : {}),

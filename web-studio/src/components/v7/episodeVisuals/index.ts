@@ -10,6 +10,16 @@ import {
   FrogVernalPoolRaceVisual,
 } from './woodFrogVisualsV24';
 import {
+  TardiSizeScaleVisual,
+  TardiTunTransformVisual,
+  TardiGlassCellVisual,
+  TardiExtremeLimitsVisual,
+  TardiDsupShieldVisual,
+  TardiSpaceFotonVisual,
+  Tardi30YearsIceVisual,
+  TardiFragileTruthVisual,
+} from './tardigradeVisualsV24';
+import {
   GumIngredientsSplitVisual,
   EsophagusSlideVisual,
   StomachAcidDissolveVisual,
@@ -472,4 +482,14 @@ export const EPISODE_VISUAL_REGISTRY: Record<string, React.FC<EpisodeVisualProps
   FROG_ALASKA_EXTREME: FrogAlaskaExtremeVisual,
   FROG_INSIDE_OUT_THAW: FrogInsideOutThawVisual,
   FROG_VERNAL_POOL_RACE: FrogVernalPoolRaceVisual,
+
+  // Episode 12 V24.0 Story-First Animal POV (8 Full-Bleed Science Visuals: Tardigrade Extreme Survival)
+  TARDI_SIZE_SCALE: TardiSizeScaleVisual,
+  TARDI_TUN_TRANSFORM: TardiTunTransformVisual,
+  TARDI_GLASS_CELL: TardiGlassCellVisual,
+  TARDI_EXTREME_LIMITS: TardiExtremeLimitsVisual,
+  TARDI_DSUP_SHIELD: TardiDsupShieldVisual,
+  TARDI_SPACE_FOTON: TardiSpaceFotonVisual,
+  TARDI_30_YEARS_ICE: Tardi30YearsIceVisual,
+  TARDI_FRAGILE_TRUTH: TardiFragileTruthVisual,
 };

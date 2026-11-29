@@ -18,6 +18,7 @@ export type AnimalAccessoryType =
   | "none"
   | "tie_blue"
   | "scarf_red"
+  | "scarf_yellow"
   | "flower_pink"
   | "glasses_round"
   | "cap_orange"
@@ -179,6 +180,16 @@ export const AnimalAccessory: React.FC<AnimalAccessoryProps> = React.memo(
           </g>
         )}
 
+        {type === "scarf_yellow" && (
+          <g>
+            {/* Cozy wrapped warm-yellow scarf + trailing end (Exclusive Ep12 Protagonist Micro-Prop!) */}
+            <rect x={-26} y={-7} width={52} height={14} rx={7} fill="#FACC15" />
+            <path d="M 8,5 L 18,28 L 28,24 L 20,4 Z" fill="#EAB308" />
+            <line x1={-14} y1={-4} x2={-14} y2={4} stroke="#FEF08A" strokeWidth={2.4} />
+            <line x1={2} y1={-4} x2={2} y2={4} stroke="#FEF08A" strokeWidth={2.4} />
+          </g>
+        )}
+
         {type === "bandana_green" && (
           <g>
             {/* Triangle explorer green bandana tied around neck */}
@@ -260,7 +271,7 @@ function isHeadAccessory(type?: AnimalAccessoryType): boolean {
   return type === "flower_pink" || type === "cap_orange" || type === "crown_gold" || type === "hat_black";
 }
 function isNeckAccessory(type?: AnimalAccessoryType): boolean {
-  return type === "tie_blue" || type === "scarf_red" || type === "bandana_green";
+  return type === "tie_blue" || type === "scarf_red" || type === "scarf_yellow" || type === "bandana_green";
 }
 
 /* ============================================================================
@@ -2477,3 +2488,12 @@ export const CuteWoodFrog: React.FC<CuteWoodFrogProps> = ({
     </g>
   );
 };
+
+export {
+  CuteTardigrade,
+  CuteGardenSnail,
+  MantisShrimpSilhouetteHero,
+  type CuteTardigradeProps,
+  type CuteTardigradePose,
+  type TardigradeTunState,
+} from "./TardigradeSpriteKit";

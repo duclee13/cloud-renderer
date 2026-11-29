@@ -34,9 +34,11 @@ import {
   CuteShark,
   CuteDolphin,
   CuteWoodFrog,
+  CuteTardigrade,
   type AnimalAccessoryType,
   type AnimalAgeVariant,
   type WoodFrogFreezeState,
+  type TardigradeTunState,
 } from "../src/components/AnimalSpriteKit";
 import {
   UniversalAutoStage,
@@ -1081,4 +1083,204 @@ test("V24 #8: Episode 11 Wood Frog (62 beats ANIMAL_POV, CuteWoodFrog, 5-season 
   const registered = validatorMod.loadRegisteredCustomVisuals();
   const report = validatorMod.validateEpisodeData(rawJson, registered);
   assert.equal(report.errors.length, 0, `Ep11 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
+});
+
+test("V24 #9: Episode 12 Tardigrade (62 beats ANIMAL_POV, CuteTardigrade, 5-env MossMicroStage, 8 Full-Bleed Science Visuals, Ep13 Mantis Shrimp Teaser, 0-pop emotional)", async () => {
+  // 1. Static zero-blur/forbidden SVG audit on all new Episode 12 source files
+  for (const rel of [
+    "../src/components/TardigradeSpriteKit.tsx",
+    "../src/components/MossMicroStage.tsx",
+    "../src/components/v7/TardigradeV24ExplainerKit.tsx",
+    "../src/components/v7/episodeVisuals/tardigradeVisualsV24.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(__dirname, rel), "utf8");
+    assertZeroForbiddenSvg(src, rel);
+  }
+
+  // 2. CuteTardigrade sprite renders all 3 tunState modes + exclusive scarf_yellow with 0 blur
+  for (const tunState of ["active", "shrinking", "tun"] as readonly TardigradeTunState[]) {
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CuteTardigrade, {
+          x: 960,
+          y: 780,
+          frame: 24,
+          tunState,
+          accessory: tunState === "tun" ? "none" : "scarf_yellow",
+        })
+      )
+    );
+    assert.ok(svg.includes(`data-tun-state="${tunState}"`), `CuteTardigrade renders tunState=${tunState}`);
+    assert.ok(svg.includes('stroke="#1E293B"'), "CuteTardigrade preserves #1E293B stroke");
+    assert.ok(svg.includes('stroke-width="4"'), "CuteTardigrade preserves strokeWidth=4");
+    if (tunState === "active") {
+      assert.ok(svg.includes("#67E8F9") && svg.includes("#E0F2FE"), "Active tardigrade uses cyan #67E8F9 + #E0F2FE belly");
+      assert.ok(svg.includes('id="animal-accessory-scarf_yellow"'), "Active protagonist renders scarf_yellow");
+    }
+    if (tunState === "tun") {
+      assert.ok(svg.includes("#D97706") && svg.includes("#F59E0B"), "Tun barrel uses dry golden-sand #D97706/#F59E0B");
+      assert.ok(!svg.includes('id="animal-accessory-scarf_yellow"'), "Dry tun barrel renders without scarf");
+    }
+    assertZeroForbiddenSvg(svg, `CuteTardigrade(${tunState})`);
+  }
+
+  // 3. Load & verify Episode 12 JSON (synced studio + root copies)
+  const epStudioPath = path.resolve(__dirname, "../episodes/tai_sao_gau_nuoc_bat_tu_ngoai_vu_tru_v24.json");
+  const epRootPath = path.resolve(__dirname, "../../tai_sao_gau_nuoc_bat_tu_ngoai_vu_tru_v24.json");
+  assert.ok(fs.existsSync(epStudioPath), "Missing web-studio/episodes/tai_sao_gau_nuoc_bat_tu_ngoai_vu_tru_v24.json");
+  assert.ok(fs.existsSync(epRootPath), "Missing synced root tai_sao_gau_nuoc_bat_tu_ngoai_vu_tru_v24.json");
+
+  const rawText = fs.readFileSync(epStudioPath, "utf8");
+  const rootText = fs.readFileSync(epRootPath, "utf8");
+  assert.equal(rawText, rootText, "Root copy and web-studio copy of Ep12 V24 JSON must stay synced");
+
+  const rawJson = JSON.parse(rawText);
+  const ep = sanitizeAndValidateEpisode(rawJson);
+
+  assert.equal(ep.storyMode, "ANIMAL_POV");
+  assert.equal(ep.bgmEnabled, true);
+  assert.equal(ep.sfxEnabled, true);
+  assert.equal(ep.beats.length, 62, "Ep12 must have exactly 62 beats");
+  assert.ok(!/\b\d{2}:\d{2}\b/.test(rawText), "Ep12 JSON must contain 0 digital clock timestamps (HH:MM)");
+
+  const expectedTardiVisuals = new Set([
+    "TARDI_SIZE_SCALE",
+    "TARDI_TUN_TRANSFORM",
+    "TARDI_GLASS_CELL",
+    "TARDI_EXTREME_LIMITS",
+    "TARDI_DSUP_SHIELD",
+    "TARDI_SPACE_FOTON",
+    "TARDI_30_YEARS_ICE",
+    "TARDI_FRAGILE_TRUTH",
+  ]);
+  const expectedHiddenHorizonExplainerBeats = new Set([
+    "b12", "b19", "b20", "b38", "b39",
+    "b42", "b43", "b45", "b46", "b51", "b52",
+    "b58", "b59", "b60", "b61",
+  ]);
+  const seenVisuals = new Set<string>();
+  const seenEnvs = new Set<string>();
+  let mossStageCount = 0;
+  let explainerKitCount = 0;
+  let fullBleedVisualCount = 0;
+
+  for (const beat of ep.beats) {
+    assert.notEqual(beat.stageType, "HOST_EXPLAIN_OVERLAY", `${beat.id} must not use HOST_EXPLAIN_OVERLAY`);
+    assert.equal(beat.chapterBanner, undefined, `${beat.id} must hide HỒI X banner`);
+    assert.ok(beat.kineticHeadline && beat.kineticHeadline.text.length <= 21, `${beat.id} headline "${beat.kineticHeadline?.text}" must be <= 21 chars`);
+    assert.ok(!/[0-9zZ—]/.test(beat.ttsText), `${beat.id} ttsText must be pure Vietnamese without digits, z/Z, or em-dash: ${beat.ttsText}`);
+    assert.equal(beat.transitionIn, "CUT", `${beat.id} uses 0-frame CUT`);
+    assert.equal(beat.transitionFrames, 0, `${beat.id} transitionFrames === 0`);
+
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(UniversalAutoStage, {
+          spec: beat,
+          frame: 30,
+          localFrame: 30,
+          durationFrames: 180,
+          u: 0.25,
+          fps: 45,
+        })
+      )
+    );
+    assert.ok(svg.includes('id="layer-kinetic-headline"'), `${beat.id} renders KineticHeadlineLayer`);
+    assertZeroForbiddenSvg(svg, `Ep12 ${beat.id}`);
+
+    if (beat.stageType === "MOSS_MICRO_STAGE") {
+      mossStageCount++;
+      assert.ok(beat.mossEnv, `${beat.id} specifies mossEnv`);
+      seenEnvs.add(beat.mossEnv!);
+      assert.ok(svg.includes('id="stage-moss-micro"'), `${beat.id} renders MossMicroStage`);
+      if (beat.id === "b34") {
+        assert.ok(svg.includes('id="animal-cute-garden-snail"'), "Beat 34 renders crisp 2D Garden Snail");
+      }
+      if (beat.id === "b50" || beat.id === "b55") {
+        const scarfCount = (svg.match(/id="animal-accessory-scarf_yellow"/g) || []).length;
+        assert.equal(scarfCount, 1, `${beat.id} must render scarf_yellow ONLY on protagonist (peers accessory="none")`);
+      }
+    } else if (beat.customVisual) {
+      fullBleedVisualCount++;
+      assert.ok(expectedTardiVisuals.has(beat.customVisual), `${beat.id} uses expected TARDI_* visual`);
+      assert.ok(beat.customVisual in EPISODE_VISUAL_REGISTRY, `${beat.id} visual registered in EPISODE_VISUAL_REGISTRY`);
+      seenVisuals.add(beat.customVisual);
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on TARDI_* visual`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      if (beat.id === "b03") {
+        assert.ok(svg.includes("FOTON-M3"), "Beat 3 SVG displays FOTON-M3 label");
+      }
+      if (beat.id === "b18") {
+        assert.ok(svg.includes("CAHS"), "Beat 18 SVG displays CAHS glass label");
+      }
+      if (beat.id === "b21") {
+        assert.ok(svg.includes("-200°C") && svg.includes("+150°C"), "Beat 21 SVG displays -200°C and +150°C");
+      }
+      if (beat.id === "b25") {
+        assert.ok(svg.includes("Dsup") && svg.includes("ADN"), "Beat 25 SVG displays Dsup & ADN labels");
+      }
+      if (beat.id === "b29") {
+        assert.equal((svg.match(/id="animal-accessory-scarf_yellow"/g) || []).length, 0, "Beat 29 Antarctic tardigrade must NOT wear scarf_yellow");
+      }
+    } else {
+      explainerKitCount++;
+      assert.equal(beat.stageType, "CLEAN_EXPLAINER");
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} renders CleanExplainerStage`);
+      assert.ok(svg.includes("v24-tardi-explain-"), `${beat.id} renders TardigradeV24ExplainerKit (never empty!)`);
+      if (expectedHiddenHorizonExplainerBeats.has(beat.id)) {
+        assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} diagram/space/teaser beat hides y=790 horizon`);
+        assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      }
+      if (beat.id === "b35") {
+        assert.ok(svg.includes('id="animal-cute-garden-snail"'), "Beat 35 renders crisp 2D Garden Snail");
+      }
+      if (beat.id === "b58" || beat.id === "b59" || beat.id === "b60" || beat.id === "b61") {
+        assert.ok(svg.includes('id="v24-mantis-shrimp-silhouette-teaser"'), `${beat.id} renders neon rainbow Mantis Shrimp silhouette`);
+      }
+    }
+  }
+
+  assert.equal(mossStageCount, 16, "Ep12 must have 16 MOSS_MICRO_STAGE beats");
+  assert.equal(explainerKitCount, 27, "Ep12 must have 27 TardigradeV24ExplainerKit CLEAN_EXPLAINER beats");
+  assert.equal(fullBleedVisualCount, 19, "Ep12 must have 19 full-bleed science visual beats");
+  assert.equal(seenVisuals.size, 8, "All 8 TARDI_* full-bleed science visuals are used");
+  assert.equal(seenEnvs.size, 5, "All 5 MossMicroStage environments are covered");
+
+  // 4. Verify Beat 16, 31, 45 mute SFX ("none") + 0 pop/headline_pop on ALL EMOTIONAL/SILENT beats + SILENT BGM pauses
+  for (const silentIdx of [15, 30, 44]) {
+    assert.equal(ep.beats[silentIdx].sfxCue, "none", `Beat ${silentIdx + 1} suspended/silent scene must set sfxCue="none"`);
+  }
+  const timeline = ep.beats.map((b, idx) => ({
+    id: b.id,
+    startFrame: idx * 180,
+    durationFrames: 180,
+    stageType: b.stageType,
+    autoStageSpec: b,
+  }));
+  const sfxPlan = resolveAutoSfxPlan(timeline, 45, true, ep.storyMode);
+  for (const ev of sfxPlan) {
+    const beat = ep.beats[ev.beatIndex];
+    if (beat.bgmMood === "EMOTIONAL" || beat.bgmMood === "SILENT") {
+      assert.notEqual(ev.cueId, "pop", `${beat.id} (${beat.bgmMood}) must NEVER play pop`);
+      assert.notEqual(ev.cueId, "headline_pop", `${beat.id} (${beat.bgmMood}) must NEVER play headline_pop`);
+    }
+  }
+  const bgmSegs = resolveV24BgmSegments(timeline, 45, true);
+  for (const silentIdx of [15, 30, 44]) {
+    const f = silentIdx * 180;
+    assert.ok(
+      bgmSegs.every((seg) => f < seg.startFrame || f >= seg.startFrame + seg.durationFrames),
+      `Beat ${silentIdx + 1} (SILENT) has zero active BGM`
+    );
+  }
+
+  // 5. Run validate_episode.mjs programmatic validation -> must achieve 0 critical errors!
+  const validatorMod = await import("../scripts/validate_episode.mjs");
+  const registered = validatorMod.loadRegisteredCustomVisuals();
+  const report = validatorMod.validateEpisodeData(rawJson, registered);
+  assert.equal(report.errors.length, 0, `Ep12 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
 });
