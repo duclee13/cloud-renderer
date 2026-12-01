@@ -17,6 +17,7 @@ export type AutoStageType =
   | "FOREST_WINTER_STAGE"
   | "MOSS_MICRO_STAGE"
   | "CORAL_REEF_STAGE"
+  | "DEEP_PELAGIC_STAGE"
   | "OCEAN_UNDERWATER"
   | "BACKYARD_BALCONY_PET"
   | "SCIENCE_LAB_ROOM"
@@ -476,6 +477,75 @@ export type ReefDetailId =
   | "V24_MANTIS_EXPLAIN_B61_WHICH_SIDE"
   | "V24_MANTIS_EXPLAIN_B62_OUTRO_WAVE";
 
+/** V24.0 Tập 14: 6 môi trường đại dương đa chiều sâu cho bối cảnh DEEP_PELAGIC_STAGE */
+export type PelagicEnvId =
+  | "OPEN_PELAGIC"
+  | "MICRO_ZOOM"
+  | "SEABED_ROCK"
+  | "SHIP_BALLAST"
+  | "PREDATOR_DANGER"
+  | "BIOLUM_NIGHT";
+
+/** V24.0 Tập 14: Chuẩn đa dạng hóa góc máy Anti-Monotony cho mỗi beat */
+export type CameraFramingId =
+  | "EXTREME_CLOSEUP"
+  | "WIDE_OCEAN"
+  | "TOP_DOWN"
+  | "OVER_SHOULDER_POV"
+  | "SPLIT_SCREEN"
+  | "SILHOUETTE_DRAMATIC"
+  | "FULL_BLEED_SCIENCE";
+
+/** V24.0 Tập 14: Chi tiết sân khấu DEEP_PELAGIC_STAGE (25 cảnh) & CLEAN_EXPLAINER JellyV24ExplainerKit (19 cảnh) */
+export type PelagicDetailId =
+  | "NONE"
+  // DEEP_PELAGIC_STAGE continuous cinematic story scenes (25 beats)
+  | "JELLY_PELAGIC_B01_CLOSEUP_BELL"
+  | "JELLY_PELAGIC_B02_WIDE_TINY"
+  | "JELLY_PELAGIC_B05_TOP_DOWN_MICRO"
+  | "JELLY_PELAGIC_B08_SHRINK_CLOCK"
+  | "JELLY_PELAGIC_B09_SINK_CYST"
+  | "JELLY_PELAGIC_B12_POLYP_SPROUT"
+  | "JELLY_PELAGIC_B16_SHIP_BALLAST"
+  | "JELLY_PELAGIC_B18_WINK_DOUBT"
+  | "JELLY_PELAGIC_B19_PREDATOR_SHADOWS"
+  | "JELLY_PELAGIC_B21_FISH_LUNGE"
+  | "JELLY_PELAGIC_B23_SNAIL_APPROACH"
+  | "JELLY_PELAGIC_B26_NERVE_NET"
+  | "JELLY_PELAGIC_B28_MIRROR_CLONES"
+  | "JELLY_PELAGIC_B31_SOLITUDE_SILENT"
+  | "JELLY_PELAGIC_B32_PLANKTON_HUNT"
+  | "JELLY_PELAGIC_B33_OCEAN_CURRENT"
+  | "JELLY_PELAGIC_B35_STORM_DESCENT"
+  | "JELLY_PELAGIC_B39_BIOLUM_GLOW"
+  | "JELLY_PELAGIC_B40_ROCK_RIPPLE"
+  | "JELLY_PELAGIC_B41_BABY_ASCENT"
+  | "JELLY_PELAGIC_B42_SUNBEAM_RISE"
+  | "JELLY_PELAGIC_B44_GALAXY_SWARM"
+  | "JELLY_PELAGIC_B45_WARM_MEMORY"
+  | "JELLY_PELAGIC_B46_DAWN_DRIFT"
+  | "JELLY_PELAGIC_B47_SHIFT_TO_LAKE"
+  // CLEAN_EXPLAINER JellyV24ExplainerKit scenes (19 beats)
+  | "V24_JELLY_EXPLAIN_B24_LAB_VS_OCEAN"
+  | "V24_JELLY_EXPLAIN_B34_WARM_VS_COOL"
+  | "V24_JELLY_EXPLAIN_B36_NOT_HIBERNATION"
+  | "V24_JELLY_EXPLAIN_B37_FOUR_SURVIVORS"
+  | "V24_JELLY_EXPLAIN_B38_DEFENSE_ATTACK_RESET"
+  | "V24_JELLY_EXPLAIN_B43_BALANCE_SCALE"
+  | "V24_JELLY_EXPLAIN_B48_ERASE_VS_MYSTERY"
+  | "V24_JELLY_EXPLAIN_B49_REGROW_ORGANS"
+  | "V24_JELLY_EXPLAIN_B50_MEXICO_LAKE"
+  | "V24_JELLY_EXPLAIN_B51_AXOLOTL_REVEAL"
+  | "V24_JELLY_EXPLAIN_B52_REGROW_LIMB"
+  | "V24_JELLY_EXPLAIN_B53_REGROW_HEART_BRAIN"
+  | "V24_JELLY_EXPLAIN_B54_NO_SCAR_SCAN"
+  | "V24_JELLY_EXPLAIN_B55_ENDANGERED"
+  | "V24_JELLY_EXPLAIN_B57_MEDICINE_KEY"
+  | "V24_JELLY_EXPLAIN_B59_WHICH_CHOICE"
+  | "V24_JELLY_EXPLAIN_B60_COMMENT_BADGES"
+  | "V24_JELLY_EXPLAIN_B61_SUGGEST_NEXT"
+  | "V24_JELLY_EXPLAIN_B62_OUTRO_WAVE";
+
 /** V23.0: Chủ đề giao diện bảng nghiên cứu cho HOST_EXPLAIN_OVERLAY (mặc định LAB_WHITEBOARD) */
 export type HostBoardTheme = "LAB_WHITEBOARD" | "NATURE_FIELD_BOARD";
 
@@ -599,6 +669,12 @@ export interface AutoEpisodeBeat {
   reefEnv?: ReefEnvId;
   /** V24.0 Tập 13: Chi tiết sân khấu CORAL_REEF_STAGE & CLEAN_EXPLAINER (MantisV24ExplainerKit) */
   reefDetail?: ReefDetailId;
+  /** V24.0 Tập 14: 6 môi trường đại dương sâu cho DEEP_PELAGIC_STAGE */
+  pelagicEnv?: PelagicEnvId;
+  /** V24.0 Tập 14: Chi tiết sân khấu DEEP_PELAGIC_STAGE & CLEAN_EXPLAINER (JellyV24ExplainerKit) */
+  pelagicDetail?: PelagicDetailId;
+  /** V24.0 Tập 14: Góc máy điện ảnh Anti-Monotony cho mỗi beat */
+  cameraFraming?: CameraFramingId;
   /** V22.5: Chế độ Freeze-Frame Host giải thích (phủ màn trắng sữa 0.84 phẳng lên nền freezeStage) */
   overlayMode?: "HOST_EXPLAIN";
   /** V22.5: Bối cảnh đời thường đứng yên làm nền cho HOST_EXPLAIN_OVERLAY (vd: SCHOOL_CLASSROOM, CITY_LIVING_ROOM) */
@@ -675,6 +751,7 @@ export const VALID_STAGE_TYPES: readonly AutoStageType[] = [
   "FOREST_WINTER_STAGE",
   "MOSS_MICRO_STAGE",
   "CORAL_REEF_STAGE",
+  "DEEP_PELAGIC_STAGE",
   "OCEAN_UNDERWATER",
   "BACKYARD_BALCONY_PET",
   "SCIENCE_LAB_ROOM",
@@ -1920,6 +1997,97 @@ function sanitizeReefDetailId(raw: unknown): ReefDetailId | undefined {
     : undefined;
 }
 
+export const VALID_PELAGIC_ENVS: readonly PelagicEnvId[] = [
+  "OPEN_PELAGIC",
+  "MICRO_ZOOM",
+  "SEABED_ROCK",
+  "SHIP_BALLAST",
+  "PREDATOR_DANGER",
+  "BIOLUM_NIGHT",
+];
+
+export const VALID_CAMERA_FRAMINGS: readonly CameraFramingId[] = [
+  "EXTREME_CLOSEUP",
+  "WIDE_OCEAN",
+  "TOP_DOWN",
+  "OVER_SHOULDER_POV",
+  "SPLIT_SCREEN",
+  "SILHOUETTE_DRAMATIC",
+  "FULL_BLEED_SCIENCE",
+];
+
+const VALID_PELAGIC_DETAILS: readonly PelagicDetailId[] = [
+  "NONE",
+  "JELLY_PELAGIC_B01_CLOSEUP_BELL",
+  "JELLY_PELAGIC_B02_WIDE_TINY",
+  "JELLY_PELAGIC_B05_TOP_DOWN_MICRO",
+  "JELLY_PELAGIC_B08_SHRINK_CLOCK",
+  "JELLY_PELAGIC_B09_SINK_CYST",
+  "JELLY_PELAGIC_B12_POLYP_SPROUT",
+  "JELLY_PELAGIC_B16_SHIP_BALLAST",
+  "JELLY_PELAGIC_B18_WINK_DOUBT",
+  "JELLY_PELAGIC_B19_PREDATOR_SHADOWS",
+  "JELLY_PELAGIC_B21_FISH_LUNGE",
+  "JELLY_PELAGIC_B23_SNAIL_APPROACH",
+  "JELLY_PELAGIC_B26_NERVE_NET",
+  "JELLY_PELAGIC_B28_MIRROR_CLONES",
+  "JELLY_PELAGIC_B31_SOLITUDE_SILENT",
+  "JELLY_PELAGIC_B32_PLANKTON_HUNT",
+  "JELLY_PELAGIC_B33_OCEAN_CURRENT",
+  "JELLY_PELAGIC_B35_STORM_DESCENT",
+  "JELLY_PELAGIC_B39_BIOLUM_GLOW",
+  "JELLY_PELAGIC_B40_ROCK_RIPPLE",
+  "JELLY_PELAGIC_B41_BABY_ASCENT",
+  "JELLY_PELAGIC_B42_SUNBEAM_RISE",
+  "JELLY_PELAGIC_B44_GALAXY_SWARM",
+  "JELLY_PELAGIC_B45_WARM_MEMORY",
+  "JELLY_PELAGIC_B46_DAWN_DRIFT",
+  "JELLY_PELAGIC_B47_SHIFT_TO_LAKE",
+  "V24_JELLY_EXPLAIN_B24_LAB_VS_OCEAN",
+  "V24_JELLY_EXPLAIN_B34_WARM_VS_COOL",
+  "V24_JELLY_EXPLAIN_B36_NOT_HIBERNATION",
+  "V24_JELLY_EXPLAIN_B37_FOUR_SURVIVORS",
+  "V24_JELLY_EXPLAIN_B38_DEFENSE_ATTACK_RESET",
+  "V24_JELLY_EXPLAIN_B43_BALANCE_SCALE",
+  "V24_JELLY_EXPLAIN_B48_ERASE_VS_MYSTERY",
+  "V24_JELLY_EXPLAIN_B49_REGROW_ORGANS",
+  "V24_JELLY_EXPLAIN_B50_MEXICO_LAKE",
+  "V24_JELLY_EXPLAIN_B51_AXOLOTL_REVEAL",
+  "V24_JELLY_EXPLAIN_B52_REGROW_LIMB",
+  "V24_JELLY_EXPLAIN_B53_REGROW_HEART_BRAIN",
+  "V24_JELLY_EXPLAIN_B54_NO_SCAR_SCAN",
+  "V24_JELLY_EXPLAIN_B55_ENDANGERED",
+  "V24_JELLY_EXPLAIN_B57_MEDICINE_KEY",
+  "V24_JELLY_EXPLAIN_B59_WHICH_CHOICE",
+  "V24_JELLY_EXPLAIN_B60_COMMENT_BADGES",
+  "V24_JELLY_EXPLAIN_B61_SUGGEST_NEXT",
+  "V24_JELLY_EXPLAIN_B62_OUTRO_WAVE",
+];
+
+function sanitizePelagicEnvId(raw: unknown): PelagicEnvId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_PELAGIC_ENVS as readonly string[]).includes(norm)
+    ? (norm as PelagicEnvId)
+    : undefined;
+}
+
+function sanitizePelagicDetailId(raw: unknown): PelagicDetailId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_PELAGIC_DETAILS as readonly string[]).includes(norm)
+    ? (norm as PelagicDetailId)
+    : undefined;
+}
+
+function sanitizeCameraFramingId(raw: unknown): CameraFramingId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_CAMERA_FRAMINGS as readonly string[]).includes(norm)
+    ? (norm as CameraFramingId)
+    : undefined;
+}
+
 function sanitizeHostBoardHighlightId(raw: unknown): HostBoardHighlightId | undefined {
   if (typeof raw !== "string") return undefined;
   const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
@@ -2075,6 +2243,9 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
     const mossDetail = sanitizeMossDetailId(rb?.mossDetail ?? rb?.tardiDetail);
     const reefEnv = sanitizeReefEnvId(rb?.reefEnv ?? rb?.env);
     const reefDetail = sanitizeReefDetailId(rb?.reefDetail ?? rb?.mantisDetail);
+    const pelagicEnv = sanitizePelagicEnvId(rb?.pelagicEnv ?? rb?.env);
+    const pelagicDetail = sanitizePelagicDetailId(rb?.pelagicDetail ?? rb?.jellyDetail);
+    const cameraFraming = sanitizeCameraFramingId(rb?.cameraFraming);
     const oceanBubble =
       typeof rb?.oceanBubble === "string" && rb.oceanBubble.trim()
         ? rb.oceanBubble.trim().slice(0, 96)
@@ -2201,6 +2372,9 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
       ...(mossDetail && mossDetail !== "NONE" ? { mossDetail } : {}),
       ...(reefEnv ? { reefEnv } : {}),
       ...(reefDetail && reefDetail !== "NONE" ? { reefDetail } : {}),
+      ...(pelagicEnv ? { pelagicEnv } : {}),
+      ...(pelagicDetail && pelagicDetail !== "NONE" ? { pelagicDetail } : {}),
+      ...(cameraFraming ? { cameraFraming } : {}),
       ...(oceanBubble ? { oceanBubble } : {}),
       ...(oceanSpeaker ? { oceanSpeaker } : {}),
       ...(overlayMode ? { overlayMode } : {}),

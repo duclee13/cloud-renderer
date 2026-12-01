@@ -36,16 +36,19 @@ import {
   CuteWoodFrog,
   CuteTardigrade,
   CuteMantisShrimp,
+  CuteImmortalJelly,
   type AnimalAccessoryType,
   type AnimalAgeVariant,
   type WoodFrogFreezeState,
   type TardigradeTunState,
   type CuteMantisPose,
+  type CuteJellyPose,
 } from "../src/components/AnimalSpriteKit";
 import {
   UniversalAutoStage,
   shouldHideTopChapterBanner,
 } from "../src/components/v7/UniversalAutoStage";
+import { normalizeSubtitleDisplayText } from "../src/remotion/compositions/V7MovieComposition";
 import { EPISODE_VISUAL_REGISTRY } from "../src/components/v7/episodeVisuals";
 
 const FORBIDDEN_SVG_PATTERNS = [
@@ -1552,4 +1555,245 @@ test("V24 #10: Episode 13 Mantis Shrimp (62 beats ANIMAL_POV, CuteMantisShrimp, 
   const registered = validatorMod.loadRegisteredCustomVisuals();
   const report = validatorMod.validateEpisodeData(rawJson, registered);
   assert.equal(report.errors.length, 0, `Ep13 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
+});
+
+test("V24 #11: Episode 14 Immortal Jellyfish (62 beats ANIMAL_POV, 7-pose CuteImmortalJelly, 6-env DeepPelagicStage + cameraFraming, 8 Full-Bleed Science Visuals, Ep15 Axolotl Teaser, subtitle Mexico mapping & 0-pop emotional)", async () => {
+  // 1. Static zero-blur/forbidden SVG audit on all new Episode 14 source files
+  for (const rel of [
+    "../src/components/ImmortalJellySpriteKit.tsx",
+    "../src/components/DeepPelagicStage.tsx",
+    "../src/components/v7/JellyV24ExplainerKit.tsx",
+    "../src/components/v7/episodeVisuals/jellyVisualsV24.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(__dirname, rel), "utf8");
+    assertZeroForbiddenSvg(src, rel);
+  }
+
+  // 2. CuteImmortalJelly renders ALL 7 distinct poses + exclusive star_halo + #1E293B strokeWidth=3.5 with 0 blur
+  const allPoses: readonly CuteJellyPose[] = [
+    "front_float",
+    "closeup_bell",
+    "top_down",
+    "panic_shrink",
+    "cyst_glow",
+    "polyp_sprout",
+    "baby_medusa",
+  ];
+  for (const pose of allPoses) {
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CuteImmortalJelly, {
+          x: 960,
+          y: 540,
+          frame: 24,
+          pose,
+          accessory: "star_halo",
+        })
+      )
+    );
+    assert.ok(svg.includes(`data-pose="${pose}"`), `CuteImmortalJelly renders pose=${pose}`);
+    assert.ok(svg.includes('id="animal-accessory-star_halo"'), `CuteImmortalJelly renders exclusive star_halo on pose=${pose}`);
+    assert.ok(svg.includes('stroke="#1E293B"'), "CuteImmortalJelly preserves #1E293B stroke");
+    assert.ok(svg.includes('stroke-width="3.5"'), "CuteImmortalJelly preserves strokeWidth=3.5");
+    if (pose === "baby_medusa") {
+      assert.ok(svg.includes('data-tentacle-count="8"'), "baby_medusa explicitly renders 8 newborn tentacles");
+    }
+    assertZeroForbiddenSvg(svg, `CuteImmortalJelly(${pose})`);
+  }
+
+  // 3. Subtitle display normalizer automatically maps "Mê Hi Cô" -> "Mexico" without touching ttsText
+  assert.equal(
+    normalizeSubtitleDisplayText("Ở hệ thống hồ cổ tại Mê Hi Cô, có một sinh vật nhỏ màu hồng."),
+    "Ở hệ thống hồ cổ tại Mexico, có một sinh vật nhỏ màu hồng."
+  );
+
+  // 4. Load & verify Episode 14 JSON (synced studio + root copies)
+  const epStudioPath = path.resolve(__dirname, "../episodes/tai_sao_sua_bat_tu_tua_nguoc_thoi_gian_v24.json");
+  const epRootPath = path.resolve(__dirname, "../../tai_sao_sua_bat_tu_tua_nguoc_thoi_gian_v24.json");
+  assert.ok(fs.existsSync(epStudioPath), "Missing web-studio/episodes/tai_sao_sua_bat_tu_tua_nguoc_thoi_gian_v24.json");
+  assert.ok(fs.existsSync(epRootPath), "Missing synced root tai_sao_sua_bat_tu_tua_nguoc_thoi_gian_v24.json");
+
+  const rawText = fs.readFileSync(epStudioPath, "utf8");
+  const rootText = fs.readFileSync(epRootPath, "utf8");
+  assert.equal(rawText, rootText, "Root copy and web-studio copy of Ep14 V24 JSON must stay synced");
+
+  const rawJson = JSON.parse(rawText);
+  const ep = sanitizeAndValidateEpisode(rawJson);
+
+  assert.equal(ep.storyMode, "ANIMAL_POV");
+  assert.equal(ep.bgmEnabled, true);
+  assert.equal(ep.sfxEnabled, true);
+  assert.equal(ep.beats.length, 62, "Ep14 must have exactly 62 beats");
+  assert.ok(!/\b\d{2}:\d{2}\b/.test(rawText), "Ep14 JSON must contain 0 digital clock timestamps (HH:MM)");
+
+  const expectedJellyVisuals = new Set([
+    "JELLY_TINY_SCALE",
+    "JELLY_LIFE_CYCLE",
+    "JELLY_TRANSDIFF",
+    "JELLY_LAB_KUBOTA",
+    "JELLY_PREDATOR_WEB",
+    "JELLY_NO_BRAIN_PARADOX",
+    "JELLY_HUMAN_LIMIT",
+    "JELLY_AXOLOTL_TEASER",
+  ]);
+  const seenVisuals = new Set<string>();
+  const seenEnvs = new Set<string>();
+  const seenFramings = new Set<string>();
+  let pelagicStageCount = 0;
+  let explainerKitCount = 0;
+  let fullBleedVisualCount = 0;
+
+  for (const beat of ep.beats) {
+    assert.notEqual(beat.stageType, "HOST_EXPLAIN_OVERLAY", `${beat.id} must not use HOST_EXPLAIN_OVERLAY`);
+    assert.equal(beat.chapterBanner, undefined, `${beat.id} must hide HỒI X banner`);
+    assert.ok(beat.kineticHeadline && beat.kineticHeadline.text.length <= 21, `${beat.id} headline "${beat.kineticHeadline?.text}" must be <= 21 chars`);
+    if (beat.timeBadge) {
+      assert.ok(beat.timeBadge.length <= 16, `${beat.id} timeBadge "${beat.timeBadge}" must be <= 16 chars`);
+    }
+    assert.ok(beat.cameraFraming, `${beat.id} specifies cameraFraming`);
+    seenFramings.add(beat.cameraFraming!);
+    assert.ok(!/[0-9zZ—]/.test(beat.ttsText), `${beat.id} ttsText must be pure Vietnamese without digits, z/Z, or em-dash: ${beat.ttsText}`);
+    assert.equal(beat.transitionIn, "CUT", `${beat.id} uses 0-frame CUT`);
+    assert.equal(beat.transitionFrames, 0, `${beat.id} transitionFrames === 0`);
+
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(UniversalAutoStage, {
+          spec: beat,
+          frame: 30,
+          localFrame: 30,
+          durationFrames: 180,
+          u: 0.25,
+          fps: 45,
+        })
+      )
+    );
+    assert.ok(svg.includes('id="layer-kinetic-headline"'), `${beat.id} renders KineticHeadlineLayer`);
+    assertZeroForbiddenSvg(svg, `Ep14 ${beat.id}`);
+
+    if (beat.stageType === "DEEP_PELAGIC_STAGE") {
+      pelagicStageCount++;
+      assert.ok(beat.pelagicEnv, `${beat.id} specifies pelagicEnv`);
+      seenEnvs.add(beat.pelagicEnv!);
+      assert.ok(svg.includes('id="stage-deep-pelagic"'), `${beat.id} renders DeepPelagicStage`);
+      assert.ok(svg.includes(`data-camera-framing="${beat.cameraFraming}"`), `${beat.id} wires cameraFraming into DeepPelagicStage`);
+      // Exclusive star_halo rule: NEVER > 1 star_halo across clones/swarm beats (b16, b28, b41, b44)!
+      if (beat.id === "b16" || beat.id === "b28" || beat.id === "b41" || beat.id === "b44") {
+        const haloCount = (svg.match(/id="animal-accessory-star_halo"/g) || []).length;
+        assert.equal(haloCount, 1, `${beat.id} must render star_halo ONLY on single protagonist (clones accessory="none")`);
+      }
+    } else if (beat.customVisual) {
+      fullBleedVisualCount++;
+      assert.ok(expectedJellyVisuals.has(beat.customVisual), `${beat.id} uses expected JELLY_* visual`);
+      assert.ok(beat.customVisual in EPISODE_VISUAL_REGISTRY, `${beat.id} visual registered in EPISODE_VISUAL_REGISTRY`);
+      seenVisuals.add(beat.customVisual);
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on JELLY_* visual`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      if (beat.id === "b27") {
+        const haloCount = (svg.match(/id="animal-accessory-star_halo"/g) || []).length;
+        assert.equal(haloCount, 1, "Beat 27 clone diagram must render star_halo ONLY on single original jellyfish");
+      }
+      if (beat.id === "b58") {
+        assert.ok(svg.includes('id="v24-axolotl-silhouette-teaser"') && svg.includes('id="v24-jelly-b58-ep15-badge"'), "Beat 58 renders Axolotl silhouette + Ep15 circular badge");
+      }
+    } else {
+      explainerKitCount++;
+      assert.equal(beat.stageType, "CLEAN_EXPLAINER");
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} renders CleanExplainerStage`);
+      assert.ok(svg.includes("v24-jelly-explain-"), `${beat.id} renders JellyV24ExplainerKit (never empty!)`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon on JellyV24ExplainerKit`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      if (beat.id === "b38") {
+        assert.ok(svg.includes('id="animal-cute-tardigrade-active"') && svg.includes('id="animal-cute-mantis-shrimp-punch"'), "Beat 38 crosses over Ep12 CuteTardigrade & Ep13 CuteMantisShrimp");
+      }
+      if (beat.id === "b59") {
+        assert.ok(svg.includes('id="v24-jelly-b59-hoac-badge"') && svg.includes("HOẶC") && !svg.includes(">OR<"), "Beat 59 displays Vietnamese HOẶC instead of OR");
+      }
+      if (beat.id === "b51" || beat.id === "b54" || beat.id === "b55" || beat.id === "b57" || beat.id === "b59" || beat.id === "b60" || beat.id === "b62") {
+        assert.ok(svg.includes('id="v24-axolotl-silhouette-teaser"'), `${beat.id} renders glowing Axolotl silhouette teaser`);
+      }
+    }
+  }
+
+  // Verify Beat 50 Mexico subtitle spelling while keeping phonetic "Mê Hi Cô" in ttsText
+  assert.ok(
+    ep.beats[49].text.includes("Mexico") && ep.beats[49].ttsText.includes("Mê Hi Cô"),
+    "Beat 50 displays Mexico in subtitle while keeping Mê Hi Cô in ttsText"
+  );
+
+  assert.equal(pelagicStageCount, 25, "Ep14 must have 25 DEEP_PELAGIC_STAGE beats");
+  assert.equal(explainerKitCount, 19, "Ep14 must have 19 JellyV24ExplainerKit CLEAN_EXPLAINER beats");
+  assert.equal(fullBleedVisualCount, 18, "Ep14 must have 18 full-bleed JELLY_* science visual beats");
+  assert.equal(seenVisuals.size, 8, "All 8 JELLY_* full-bleed science visuals are used");
+  assert.equal(seenEnvs.size, 6, "All 6 DeepPelagicStage environments are covered");
+  assert.equal(seenFramings.size, 7, "All 7 anti-monotony cameraFraming values are covered");
+
+  // 5. Verify Beat 31 & 45 SILENT + sfxCue="none", plus 0 pop/headline_pop on ALL EMOTIONAL/SILENT beats (even if explicit!)
+  for (const silentIdx of [30, 44]) {
+    assert.equal(ep.beats[silentIdx].bgmMood, "SILENT", `Beat ${silentIdx + 1} must use SILENT mood`);
+    assert.equal(ep.beats[silentIdx].sfxCue, "none", `Beat ${silentIdx + 1} must set sfxCue="none"`);
+  }
+  const timeline = ep.beats.map((b, idx) => ({
+    id: b.id,
+    startFrame: idx * 180,
+    durationFrames: 180,
+    stageType: b.stageType,
+    autoStageSpec: b,
+  }));
+  const sfxPlan = resolveAutoSfxPlan(timeline, 45, true, ep.storyMode);
+  for (const ev of sfxPlan) {
+    const beat = ep.beats[ev.beatIndex];
+    if (beat.bgmMood === "EMOTIONAL" || beat.bgmMood === "SILENT") {
+      assert.notEqual(ev.cueId, "pop", `${beat.id} (${beat.bgmMood}) must NEVER play pop`);
+      assert.notEqual(ev.cueId, "headline_pop", `${beat.id} (${beat.bgmMood}) must NEVER play headline_pop`);
+    }
+  }
+  // Explicitly verify autoSfxPlanner suppresses auto pop/headline_pop on EMOTIONAL/SILENT beats without explicit sfxCue
+  const { sfxCue: _drop1, timeBadge: _dropB1, ...emoSpec } = ep.beats[42];
+  const { sfxCue: _drop2, timeBadge: _dropB2, ...silentSpec } = ep.beats[30];
+  const guardedPlan = resolveAutoSfxPlan(
+    [
+      {
+        id: "test_emo_auto",
+        startFrame: 0,
+        durationFrames: 180,
+        bgmMood: "EMOTIONAL",
+        autoStageSpec: { ...emoSpec, bgmMood: "EMOTIONAL" },
+      },
+      {
+        id: "test_silent_auto",
+        startFrame: 180,
+        durationFrames: 180,
+        bgmMood: "SILENT",
+        autoStageSpec: { ...silentSpec, bgmMood: "SILENT" },
+      },
+    ],
+    45,
+    true,
+    "ANIMAL_POV"
+  );
+  assert.ok(
+    guardedPlan.every((ev) => ev.cueId !== "pop" && ev.cueId !== "headline_pop"),
+    "autoSfxPlanner must strictly suppress auto pop/headline_pop on EMOTIONAL/SILENT beats"
+  );
+
+  const bgmSegs = resolveV24BgmSegments(timeline, 45, true);
+  for (const silentIdx of [30, 44]) {
+    const f = silentIdx * 180;
+    assert.ok(
+      bgmSegs.every((seg) => f < seg.startFrame || f >= seg.startFrame + seg.durationFrames),
+      `Beat ${silentIdx + 1} (SILENT) has zero active BGM`
+    );
+  }
+
+  // 6. Run validate_episode.mjs programmatic validation -> must achieve 0 critical errors!
+  const validatorMod = await import("../scripts/validate_episode.mjs");
+  const registered = validatorMod.loadRegisteredCustomVisuals();
+  const report = validatorMod.validateEpisodeData(rawJson, registered);
+  assert.equal(report.errors.length, 0, `Ep14 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
 });

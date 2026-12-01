@@ -56,7 +56,8 @@ import { SCRIPT_BEATS as DEFAULT_BEATS } from "./TestV7AutoScriptShowcase";
 export function normalizeSubtitleDisplayText(raw: string): string {
   return raw
     .replace(/\bA\s+Đê\s+En\b/gi, "ADN")
-    .replace(/\bMa\s+ri\s+a\s+na\b/gi, "Mariana");
+    .replace(/\bMa\s+ri\s+a\s+na\b/gi, "Mariana")
+    .replace(/\bMê\s+Hi\s+Cô(?![\p{L}\p{N}_])/giu, "Mexico");
 }
 
 export interface HybridRenderConfig {

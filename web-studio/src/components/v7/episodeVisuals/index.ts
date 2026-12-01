@@ -30,6 +30,16 @@ import {
   MantisJellyTeaserVisual,
 } from './mantisVisualsV24';
 import {
+  JellyTinyScaleVisual,
+  JellyLifeCycleVisual,
+  JellyTransdiffVisual,
+  JellyLabKubotaVisual,
+  JellyPredatorWebVisual,
+  JellyNoBrainParadoxVisual,
+  JellyHumanLimitVisual,
+  JellyAxolotlTeaserVisual,
+} from './jellyVisualsV24';
+import {
   GumIngredientsSplitVisual,
   EsophagusSlideVisual,
   StomachAcidDissolveVisual,
@@ -512,4 +522,14 @@ export const EPISODE_VISUAL_REGISTRY: Record<string, React.FC<EpisodeVisualProps
   MANTIS_GLASS_BREAK: MantisGlassBreakVisual,
   MANTIS_MOLT_CYCLE: MantisMoltCycleVisual,
   MANTIS_JELLY_TEASER: MantisJellyTeaserVisual,
+
+  // Episode 14 V24.0 Cinematic Animal POV (8 Full-Bleed Science Visuals: Immortal Jellyfish)
+  JELLY_TINY_SCALE: JellyTinyScaleVisual,
+  JELLY_LIFE_CYCLE: JellyLifeCycleVisual,
+  JELLY_TRANSDIFF: JellyTransdiffVisual,
+  JELLY_LAB_KUBOTA: JellyLabKubotaVisual,
+  JELLY_PREDATOR_WEB: JellyPredatorWebVisual,
+  JELLY_NO_BRAIN_PARADOX: JellyNoBrainParadoxVisual,
+  JELLY_HUMAN_LIMIT: JellyHumanLimitVisual,
+  JELLY_AXOLOTL_TEASER: JellyAxolotlTeaserVisual,
 };

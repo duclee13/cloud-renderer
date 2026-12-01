@@ -1,0 +1,1807 @@
+{
+  "title": "Tôi Biết Bấm Nút Tua Ngược Thời Gian... Biến Lại Thành Em Bé!",
+  "slug": "tai_sao_sua_bat_tu_tua_nguoc_thoi_gian_v24",
+  "topic": "Tại sao sứa bất tử Turritopsis dohrnii biết bấm nút tua ngược thời gian biến lại thành em bé",
+  "storyMode": "ANIMAL_POV",
+  "bgmEnabled": true,
+  "sfxEnabled": true,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "Mọi sinh vật đều sinh ra, già đi rồi chết. Trừ tôi. Mỗi khi sắp hết đời, tôi bấm nút biến lại thành em bé.",
+      "ttsText": "Mọi sinh vật đều sinh ra, già đi rồi chết. Trừ tôi. Mỗi khi sắp hết đời, tôi bấm nút biến lại thành em bé.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "BIOLUM_NIGHT",
+      "pelagicDetail": "JELLY_PELAGIC_B01_CLOSEUP_BELL",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "timeBadge": "ĐẠI DƯƠNG ĐÊM",
+      "kineticHeadline": {
+        "text": "TÔI TỪ CHỐI GIÀ ĐI",
+        "tone": "GOLD"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "HOOK_INTRIGUE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b02",
+      "text": "Đừng tưởng kẻ phá vỡ quy luật tự nhiên phải to như cá voi. Cả cơ thể tôi còn nhỏ hơn móng tay út của bạn.",
+      "ttsText": "Đừng tưởng kẻ phá vỡ quy luật tự nhiên phải to như cá voi. Cả cơ thể tôi còn nhỏ hơn móng tay út của bạn.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "OPEN_PELAGIC",
+      "pelagicDetail": "JELLY_PELAGIC_B02_WIDE_TINY",
+      "cameraFraming": "WIDE_OCEAN",
+      "timeBadge": "ĐẠI DƯƠNG XANH",
+      "kineticHeadline": {
+        "text": "BÉ HƠN MÓNG TAY ÚT",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b03",
+      "text": "Khi trưởng thành hết cỡ, đường kính của tôi chỉ khoảng bốn phẩy năm mi li mét, trong suốt như một giọt thạch lỏng trôi giữa biển.",
+      "ttsText": "Khi trưởng thành hết cỡ, đường kính của tôi chỉ khoảng bốn phẩy năm mi li mét, trong suốt như một giọt thạch lỏng trôi giữa biển.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "JELLY_TINY_SCALE",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CHỈ 4,5 MM!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b04",
+      "text": "Lúc mới nở tôi chỉ có tám sợi xúc tu bé xíu, rồi lớn dần lên thành cả một vòng tám chín chục sợi mỏng như tơ.",
+      "ttsText": "Lúc mới nở tôi chỉ có tám sợi xúc tu bé xíu, rồi lớn dần lên thành cả một vòng tám chín chục sợi mỏng như tơ.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "JELLY_TINY_SCALE",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "TỪ 8 LÊN 90 XÚC TU",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b05",
+      "text": "Con người đặt cho tôi cái tên cực kêu: Sứa bất tử. Chiếc lõi đỏ giữa người tôi chính là dạ dày đang phát sáng.",
+      "ttsText": "Con người đặt cho tôi cái tên cực kêu: Sứa bất tử. Chiếc lõi đỏ giữa người tôi chính là dạ dày đang phát sáng.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "MICRO_ZOOM",
+      "pelagicDetail": "JELLY_PELAGIC_B05_TOP_DOWN_MICRO",
+      "cameraFraming": "TOP_DOWN",
+      "timeBadge": "KÍNH HIỂN VI",
+      "kineticHeadline": {
+        "text": "TÔI LÀ SỨA BẤT TỬ",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b06",
+      "text": "Với hầu hết động vật, thời gian là đường một chiều. Con bướm không thể hóa lại thành sâu, và con gà không thể chui lại vào trứng.",
+      "ttsText": "Với hầu hết động vật, thời gian là đường một chiều. Con bướm không thể hóa lại thành sâu, và con gà không thể chui lại vào trứng.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "JELLY_LIFE_CYCLE",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CON ĐƯỜNG MỘT CHIỀU",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b07",
+      "text": "Còn tôi thì khác. Khi bị thương, bỏ đói, sốc nhiệt hay già yếu, tôi lập tức kích hoạt chế độ quay ngược thời gian.",
+      "ttsText": "Còn tôi thì khác. Khi bị thương, bỏ đói, sốc nhiệt hay già yếu, tôi lập tức kích hoạt chế độ quay ngược thời gian.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "JELLY_LIFE_CYCLE",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CÚ BẺ LÁI NGƯỢC ĐỜI",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b08",
+      "text": "Đầu tiên, tôi tự nuốt gọn toàn bộ hàng chục sợi xúc tu vào trong, thu nhỏ tán chuông lại như một giọt nước đang co đặc.",
+      "ttsText": "Đầu tiên, tôi tự nuốt gọn toàn bộ hàng chục sợi xúc tu vào trong, thu nhỏ tán chuông lại như một giọt nước đang co đặc.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "BIOLUM_NIGHT",
+      "pelagicDetail": "JELLY_PELAGIC_B08_SHRINK_CLOCK",
+      "cameraFraming": "SILHOUETTE_DRAMATIC",
+      "timeBadge": "TUA NGƯỢC",
+      "kineticHeadline": {
+        "text": "RÚT SẠCH MỌI XÚC TU",
+        "tone": "GOLD"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b09",
+      "text": "Tôi hóa thành một khối kén tế bào bé xíu, thả mình chìm dần xuống tận đáy biển tối và bám chặt lên một tảng đá yên tĩnh.",
+      "ttsText": "Tôi hóa thành một khối kén tế bào bé xíu, thả mình chìm dần xuống tận đáy biển tối và bám chặt lên một tảng đá yên tĩnh.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "SEABED_ROCK",
+      "pelagicDetail": "JELLY_PELAGIC_B09_SINK_CYST",
+      "cameraFraming": "WIDE_OCEAN",
+      "timeBadge": "XUỐNG ĐÁY BIỂN",
+      "kineticHeadline": {
+        "text": "BIẾN THÀNH KHỐI KÉN",
+        "tone": "INFO"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b10",
+      "text": "Ở cơ thể bạn, tế bào cơ mãi là tế bào cơ, tế bào da mãi là tế bào da, gần như không thể tự đổi nghề.",
+      "ttsText": "Ở cơ thể bạn, tế bào cơ mãi là tế bào cơ, tế bào da mãi là tế bào da, gần như không thể tự đổi nghề.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "JELLY_TRANSDIFF",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "TẾ BÀO THƯỜNG BỊ KHÓA",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b11",
+      "text": "Nhưng bên trong khối kén của tôi, tế bào cơ, tế bào thần kinh bỗng tự xóa nhãn cũ rồi biến thành loại tế bào hoàn toàn mới.",
+      "ttsText": "Nhưng bên trong khối kén của tôi, tế bào cơ, tế bào thần kinh bỗng tự xóa nhãn cũ rồi biến thành loại tế bào hoàn toàn mới.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "JELLY_TRANSDIFF",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "TỰ ĐỔI NGHỀ TẾ BÀO!",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b12",
+      "text": "Chỉ vài ngày nằm im trên đá, khối kén tròn đó mọc ra cụm chồi non bám rễ như nhánh cây bé xíu dưới đáy biển.",
+      "ttsText": "Chỉ vài ngày nằm im trên đá, khối kén tròn đó mọc ra cụm chồi non bám rễ như nhánh cây bé xíu dưới đáy biển.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "SEABED_ROCK",
+      "pelagicDetail": "JELLY_PELAGIC_B12_POLYP_SPROUT",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "timeBadge": "SAU VÀI NGÀY",
+      "kineticHeadline": {
+        "text": "MỌC THÀNH CHỒI NON",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b13",
+      "text": "Rồi những nụ nhỏ trên cụm chồi ấy tách ra bơi đi, thành các chú sứa em bé bắt đầu vòng đời mới.",
+      "ttsText": "Rồi những nụ nhỏ trên cụm chồi ấy tách ra bơi đi, thành các chú sứa em bé bắt đầu vòng đời mới.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "JELLY_LIFE_CYCLE",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "TÁCH RA SỨA EM BÉ!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b14",
+      "text": "Nghiên cứu năm hai nghìn không trăm hai mươi hai phát hiện tôi có nhiều bản sao gen sửa lỗi và bảo vệ tế bào cực mạnh.",
+      "ttsText": "Nghiên cứu năm hai nghìn không trăm hai mươi hai phát hiện tôi có nhiều bản sao gen sửa lỗi và bảo vệ tế bào cực mạnh.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "JELLY_TRANSDIFF",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "BỘ GEN SỬA LỖI ĐỈNH",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b15",
+      "text": "Một nhà khoa học Nhật Bản đã nuôi tôi trong phòng thí nghiệm và ghi nhận tôi trẻ hóa tới mười lần chỉ trong hai năm.",
+      "ttsText": "Một nhà khoa học Nhật Bản đã nuôi tôi trong phòng thí nghiệm và ghi nhận tôi trẻ hóa tới mười lần chỉ trong hai năm.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "JELLY_LAB_KUBOTA",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "10 LẦN TRẺ / 2 NĂM",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b16",
+      "text": "Nhờ chiêu hóa kén khi gặp khắc nghiệt, tôi còn chui vào nước dằn của các con tàu chở hàng đi du lịch khắp thế giới.",
+      "ttsText": "Nhờ chiêu hóa kén khi gặp khắc nghiệt, tôi còn chui vào nước dằn của các con tàu chở hàng đi du lịch khắp thế giới.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "SHIP_BALLAST",
+      "pelagicDetail": "JELLY_PELAGIC_B16_SHIP_BALLAST",
+      "cameraFraming": "OVER_SHOULDER_POV",
+      "timeBadge": "ĐI NHỜ TÀU HÀNG",
+      "kineticHeadline": {
+        "text": "KẺ XÂM LƯỢC THẦM LẶNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b17",
+      "text": "Được phát hiện ở Địa Trung Hải năm một nghìn tám trăm tám mươi ba, nay họ hàng tôi đã lan ra khắp đại dương.",
+      "ttsText": "Được phát hiện ở Địa Trung Hải năm một nghìn tám trăm tám mươi ba, nay họ hàng tôi đã lan ra khắp đại dương.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "JELLY_LAB_KUBOTA",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "LAN KHẮP ĐẠI DƯƠNG",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b18",
+      "text": "Nghe tới đây chắc bạn nghĩ tôi là sinh vật bá đạo nhất hành tinh, ngồi rung đùi sống hàng triệu năm không bao giờ chết đúng không?",
+      "ttsText": "Nghe tới đây chắc bạn nghĩ tôi là sinh vật bá đạo nhất hành tinh, ngồi rung đùi sống hàng triệu năm không bao giờ chết đúng không?",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "OPEN_PELAGIC",
+      "pelagicDetail": "JELLY_PELAGIC_B18_WINK_DOUBT",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "timeBadge": "KHOAN VỘI MỪNG",
+      "kineticHeadline": {
+        "text": "VẬY TÔI SỐNG MÃI SAO?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b19",
+      "text": "Nhưng sự thật ngoài biển lại phũ phàng hơn nhiều. Nếu tôi thật sự không bao giờ chết, đại dương giờ đã chật cứng sứa rồi.",
+      "ttsText": "Nhưng sự thật ngoài biển lại phũ phàng hơn nhiều. Nếu tôi thật sự không bao giờ chết, đại dương giờ đã chật cứng sứa rồi.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "PREDATOR_DANGER",
+      "pelagicDetail": "JELLY_PELAGIC_B19_PREDATOR_SHADOWS",
+      "cameraFraming": "SILHOUETTE_DRAMATIC",
+      "timeBadge": "SỰ THẬT THỰC TẾ",
+      "kineticHeadline": {
+        "text": "BẤT TỬ NHƯNG RẤT YẾU",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "heartbeat",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b20",
+      "text": "Tôi bé bằng hạt gạo, không giáp như tôm tích, không nọc độc mạnh và bơi chậm theo dòng nước. Ai cũng ăn thịt được tôi.",
+      "ttsText": "Tôi bé bằng hạt gạo, không giáp như tôm tích, không nọc độc mạnh và bơi chậm theo dòng nước. Ai cũng ăn thịt được tôi.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "customVisual": "JELLY_PREDATOR_WEB",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "ĐÁY CỦA CHUỖI THỨC ĂN",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b21",
+      "text": "Bất tử sinh học chỉ giúp tôi không chết vì tuổi già. Gặp chú cá đi ngang đớp một phát là tôi hết phim ngay.",
+      "ttsText": "Bất tử sinh học chỉ giúp tôi không chết vì tuổi già. Gặp chú cá đi ngang đớp một phát là tôi hết phim ngay.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "PREDATOR_DANGER",
+      "pelagicDetail": "JELLY_PELAGIC_B21_FISH_LUNGE",
+      "cameraFraming": "OVER_SHOULDER_POV",
+      "timeBadge": "NGUY HIỂM CẬN KỀ",
+      "kineticHeadline": {
+        "text": "MỘT NGỤM LÀ XONG ĐỜI!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b22",
+      "text": "Việc hóa kén rồi mọc chồi cần nhiều ngày yên ổn dưới đáy biển. Đã vào bụng cá, nút tua ngược bị xóa sổ hoàn toàn.",
+      "ttsText": "Việc hóa kén rồi mọc chồi cần nhiều ngày yên ổn dưới đáy biển. Đã vào bụng cá, nút tua ngược bị xóa sổ hoàn toàn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "customVisual": "JELLY_PREDATOR_WEB",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "KHÔNG KỊP BẤM NÚT!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b23",
+      "text": "Ngay cả khi tôi hóa thành cụm chồi non dưới đáy biển, ốc sên biển hay cua nhỏ bò ngang vẫn gặm sạch tôi trong chớp mắt.",
+      "ttsText": "Ngay cả khi tôi hóa thành cụm chồi non dưới đáy biển, ốc sên biển hay cua nhỏ bò ngang vẫn gặm sạch tôi trong chớp mắt.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "SEABED_ROCK",
+      "pelagicDetail": "JELLY_PELAGIC_B23_SNAIL_APPROACH",
+      "cameraFraming": "WIDE_OCEAN",
+      "timeBadge": "Ở ĐÁY BIỂN",
+      "kineticHeadline": {
+        "text": "CHỒI NON CŨNG DỄ CHẾT",
+        "tone": "INFO"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b24",
+      "text": "Ngoài tự nhiên khắc nghiệt tới mức phần lớn đồng loại tôi bị ăn thịt hoặc chết bệnh rất lâu trước khi kịp trẻ hóa.",
+      "ttsText": "Ngoài tự nhiên khắc nghiệt tới mức phần lớn đồng loại tôi bị ăn thịt hoặc chết bệnh rất lâu trước khi kịp trẻ hóa.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B24_LAB_VS_OCEAN",
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "CHƯA AI THẤY SỐNG MÃI",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b25",
+      "text": "Nhưng cú sốc lớn nhất nằm ngay trong cơ thể tôi: tôi không có não, không có tim và cũng chẳng có xương.",
+      "ttsText": "Nhưng cú sốc lớn nhất nằm ngay trong cơ thể tôi: tôi không có não, không có tim và cũng chẳng có xương.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "JELLY_NO_BRAIN_PARADOX",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "KHÔNG NÃO, KHÔNG TIM!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b26",
+      "text": "Tôi chỉ có mạng lưới thần kinh đơn giản để cảm nhận ánh sáng và dòng nước. Tôi không suy nghĩ, chẳng lưu giữ ký ức nào.",
+      "ttsText": "Tôi chỉ có mạng lưới thần kinh đơn giản để cảm nhận ánh sáng và dòng nước. Tôi không suy nghĩ, chẳng lưu giữ ký ức nào.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "MICRO_ZOOM",
+      "pelagicDetail": "JELLY_PELAGIC_B26_NERVE_NET",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "timeBadge": "MẠNG THẦN KINH",
+      "kineticHeadline": {
+        "text": "KHÔNG CÓ KÝ ỨC NÀO",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b27",
+      "text": "Đáng suy ngẫm hơn: khi một mình tôi biến thành cụm chồi non, từ đó lại tách ra hàng chục chú sứa con giống hệt nhau.",
+      "ttsText": "Đáng suy ngẫm hơn: khi một mình tôi biến thành cụm chồi non, từ đó lại tách ra hàng chục chú sứa con giống hệt nhau.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "JELLY_NO_BRAIN_PARADOX",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "MỘT HÓA NHIỀU BẢN SAO",
+        "tone": "GOLD"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b28",
+      "text": "Hãy thử nghĩ xem: nếu bạn trẻ lại thành em bé, mất sạch ký ức và nhân bản thành nhiều người khác, đó có còn là bạn không?",
+      "ttsText": "Hãy thử nghĩ xem: nếu bạn trẻ lại thành em bé, mất sạch ký ức và nhân bản thành nhiều người khác, đó có còn là bạn không?",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "BIOLUM_NIGHT",
+      "pelagicDetail": "JELLY_PELAGIC_B28_MIRROR_CLONES",
+      "cameraFraming": "TOP_DOWN",
+      "timeBadge": "CÂU HỎI LỚN NHẤT",
+      "kineticHeadline": {
+        "text": "ĐÓ CÓ CÒN LÀ TÔI?",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "heartbeat",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b29",
+      "text": "Nhiều người hỏi sao con người không chép khả năng của tôi để trẻ mãi. Câu trả lời nằm ở độ phức tạp của cơ thể bạn.",
+      "ttsText": "Nhiều người hỏi sao con người không chép khả năng của tôi để trẻ mãi. Câu trả lời nằm ở độ phức tạp của cơ thể bạn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "customVisual": "JELLY_HUMAN_LIMIT",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "SAO NGƯỜI KHÔNG CHÉP?",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b30",
+      "text": "Nếu tế bào người tự đổi và nhân bản mất kiểm soát, khối u sẽ hình thành. Khoa học chỉ học cách sửa tế bào an toàn.",
+      "ttsText": "Nếu tế bào người tự đổi và nhân bản mất kiểm soát, khối u sẽ hình thành. Khoa học chỉ học cách sửa tế bào an toàn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "customVisual": "JELLY_HUMAN_LIMIT",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "RỦI RO MẤT KIỂM SOÁT",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "ding",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b31",
+      "text": "Đổi lại cho tấm vé quay ngược thời gian, tôi phải sống một cuộc đời mong manh, không ký ức và chỉ bé như một hạt bụi nước.",
+      "ttsText": "Đổi lại cho tấm vé quay ngược thời gian, tôi phải sống một cuộc đời mong manh, không ký ức và chỉ bé như một hạt bụi nước.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "BIOLUM_NIGHT",
+      "pelagicDetail": "JELLY_PELAGIC_B31_SOLITUDE_SILENT",
+      "cameraFraming": "SILHOUETTE_DRAMATIC",
+      "timeBadge": "ĐẠI DƯƠNG LẶNG",
+      "kineticHeadline": {
+        "text": "CÁI GIÁ CỦA BẤT TỬ",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "SILENT",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.55,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b32",
+      "text": "Dù nhỏ bé vậy, tôi vẫn là kẻ săn mồi thật thụ. Xúc tu tôi mang các tế bào châm cực nhỏ để bắt sinh vật phù du.",
+      "ttsText": "Dù nhỏ bé vậy, tôi vẫn là kẻ săn mồi thật thụ. Xúc tu tôi mang các tế bào châm cực nhỏ để bắt sinh vật phù du.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "OPEN_PELAGIC",
+      "pelagicDetail": "JELLY_PELAGIC_B32_PLANKTON_HUNT",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "timeBadge": "BỮA ĂN HÀNG NGÀY",
+      "kineticHeadline": {
+        "text": "SĂN MỒI BẰNG XÚC TU",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b33",
+      "text": "Tôi chẳng cần hang đá như tôm tích. Tán chuông co bóp nhẹ đẩy tôi trôi theo dòng hải lưu từ vùng biển này sang vùng biển khác.",
+      "ttsText": "Tôi chẳng cần hang đá như tôm tích. Tán chuông co bóp nhẹ đẩy tôi trôi theo dòng hải lưu từ vùng biển này sang vùng biển khác.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "OPEN_PELAGIC",
+      "pelagicDetail": "JELLY_PELAGIC_B33_OCEAN_CURRENT",
+      "cameraFraming": "WIDE_OCEAN",
+      "timeBadge": "DÒNG HẢI LƯU",
+      "kineticHeadline": {
+        "text": "MỘT ĐỜI TRÔI DẠT",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b34",
+      "text": "Ngoại hình tôi còn đổi theo vùng biển. Ở biển nhiệt đới ấm tôi chỉ có khoảng tám xúc tu, còn biển mát thì dày đặc hơn.",
+      "ttsText": "Ngoại hình tôi còn đổi theo vùng biển. Ở biển nhiệt đới ấm tôi chỉ có khoảng tám xúc tu, còn biển mát thì dày đặc hơn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B34_WARM_VS_COOL",
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "BIỂN ẤM HAY BIỂN LẠNH",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b35",
+      "text": "Chỉ cần nước nóng đột ngột, độ mặn đổi hay thiếu ăn, cơ thể tôi lập tức bật công tắc chìm xuống đáy tự bảo vệ.",
+      "ttsText": "Chỉ cần nước nóng đột ngột, độ mặn đổi hay thiếu ăn, cơ thể tôi lập tức bật công tắc chìm xuống đáy tự bảo vệ.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "SEABED_ROCK",
+      "pelagicDetail": "JELLY_PELAGIC_B35_STORM_DESCENT",
+      "cameraFraming": "OVER_SHOULDER_POV",
+      "timeBadge": "KHI BÃO BIỂN ĐẾN",
+      "kineticHeadline": {
+        "text": "SỐC LÀ TỰ TUA NGƯỢC",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b36",
+      "text": "Đừng nhầm tôi với ếch gỗ đóng băng hay gấu nước ngủ khô. Họ chỉ bấm tạm dừng thời gian, còn tôi bấm quay lại từ đầu.",
+      "ttsText": "Đừng nhầm tôi với ếch gỗ đóng băng hay gấu nước ngủ khô. Họ chỉ bấm tạm dừng thời gian, còn tôi bấm quay lại từ đầu.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B36_NOT_HIBERNATION",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "KHÔNG GIỐNG NGỦ ĐÔNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b37",
+      "text": "Nếu nhìn lại cả hành trình tự nhiên, mỗi loài nhỏ bé lại chọn một tuyệt kỹ hoàn toàn khác nhau để thắng trò chơi sinh tồn.",
+      "ttsText": "Nếu nhìn lại cả hành trình tự nhiên, mỗi loài nhỏ bé lại chọn một tuyệt kỹ hoàn toàn khác nhau để thắng trò chơi sinh tồn.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B37_FOUR_SURVIVORS",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "BỐN LỐI ĐI SINH TỒN",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b38",
+      "text": "Gấu nước chọn áo giáp, tôm tích chọn cú đấm hủy diệt, còn tôi sẵn sàng buông bỏ cơ thể cũ để làm lại.",
+      "ttsText": "Gấu nước chọn áo giáp, tôm tích chọn cú đấm hủy diệt, còn tôi sẵn sàng buông bỏ cơ thể cũ để làm lại.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B38_DEFENSE_ATTACK_RESET",
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "THỦ, CÔNG HAY LÀM LẠI",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b39",
+      "text": "Nghe có vẻ yếu đuối, nhưng suốt hàng trăm triệu năm biển cả biến động, cách sống biết bắt đầu lại ấy vẫn giữ tôi tồn tại.",
+      "ttsText": "Nghe có vẻ yếu đuối, nhưng suốt hàng trăm triệu năm biển cả biến động, cách sống biết bắt đầu lại ấy vẫn giữ tôi tồn tại.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "BIOLUM_NIGHT",
+      "pelagicDetail": "JELLY_PELAGIC_B39_BIOLUM_GLOW",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "timeBadge": "ÁNH SÁNG XANH",
+      "kineticHeadline": {
+        "text": "BUÔNG BỎ ĐỂ TIẾP TỤC",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b40",
+      "text": "Với nhiều loài, tuổi già là dấu chấm hết. Còn với tôi, nó chỉ là tín hiệu để trở về tảng đá quen thuộc.",
+      "ttsText": "Với nhiều loài, tuổi già là dấu chấm hết. Còn với tôi, nó chỉ là tín hiệu để trở về tảng đá quen thuộc.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "SEABED_ROCK",
+      "pelagicDetail": "JELLY_PELAGIC_B40_ROCK_RIPPLE",
+      "cameraFraming": "TOP_DOWN",
+      "timeBadge": "VÒNG SỰ SỐNG",
+      "kineticHeadline": {
+        "text": "CHẾT CHỈ LÀ TẠM NGHỈ",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b41",
+      "text": "Khi dòng nước dịu lại, những nụ sứa bé xíu tách khỏi đá, mang tám sợi xúc tu mảnh bơi lên tìm ánh nắng.",
+      "ttsText": "Khi dòng nước dịu lại, những nụ sứa bé xíu tách khỏi đá, mang tám sợi xúc tu mảnh bơi lên tìm ánh nắng.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "SEABED_ROCK",
+      "pelagicDetail": "JELLY_PELAGIC_B41_BABY_ASCENT",
+      "cameraFraming": "WIDE_OCEAN",
+      "timeBadge": "MỘT KHỞI ĐẦU MỚI",
+      "kineticHeadline": {
+        "text": "NỤ SỨA MỚI LẠI NỞ",
+        "tone": "GOLD"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b42",
+      "text": "Không não để lo âu, không ký ức để tiếc nuối. Tôi chỉ cần làn nước mát, ít phù du và thêm cơ hội trôi theo biển.",
+      "ttsText": "Không não để lo âu, không ký ức để tiếc nuối. Tôi chỉ cần làn nước mát, ít phù du và thêm cơ hội trôi theo biển.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "OPEN_PELAGIC",
+      "pelagicDetail": "JELLY_PELAGIC_B42_SUNBEAM_RISE",
+      "cameraFraming": "SILHOUETTE_DRAMATIC",
+      "timeBadge": "VỀ MẶT NƯỚC",
+      "kineticHeadline": {
+        "text": "NHỎ BÉ NHƯNG KỲ DIỆU",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "heartbeat",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b43",
+      "text": "Tự nhiên chẳng trao miễn phí quyền năng cho ai. Bất tử của tôi đánh đổi bằng một cơ thể mỏng manh như sương khói.",
+      "ttsText": "Tự nhiên chẳng trao miễn phí quyền năng cho ai. Bất tử của tôi đánh đổi bằng một cơ thể mỏng manh như sương khói.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B43_BALANCE_SCALE",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "KHÔNG CÓ SỰ HOÀN HẢO",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b44",
+      "text": "Chính sinh vật nhỏ hơn móng tay như tôi lại nắm giữ chìa khóa giúp con người hiểu rõ hơn vì sao tế bào lão hóa.",
+      "ttsText": "Chính sinh vật nhỏ hơn móng tay như tôi lại nắm giữ chìa khóa giúp con người hiểu rõ hơn vì sao tế bào lão hóa.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "BIOLUM_NIGHT",
+      "pelagicDetail": "JELLY_PELAGIC_B44_GALAXY_SWARM",
+      "cameraFraming": "WIDE_OCEAN",
+      "timeBadge": "BIỂN ĐÊM",
+      "kineticHeadline": {
+        "text": "HÀNG TỶ BÍ MẬT CÒN ĐÓ",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b45",
+      "text": "Có lẽ điều quý giá nhất của cuộc đời không phải sống mãi không chết, mà là nhớ được những người và những ngày từng đi qua.",
+      "ttsText": "Có lẽ điều quý giá nhất của cuộc đời không phải sống mãi không chết, mà là nhớ được những người và những ngày từng đi qua.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "BIOLUM_NIGHT",
+      "pelagicDetail": "JELLY_PELAGIC_B45_WARM_MEMORY",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "timeBadge": "LẶNG IM",
+      "kineticHeadline": {
+        "text": "GIÁ TRỊ CỦA KÝ ỨC",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "SILENT",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.55,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b46",
+      "text": "Còn tôi lại tiếp tục co chiếc chuông bé xíu của mình, trôi theo con sóng ấm ra giữa đại dương bao la.",
+      "ttsText": "Còn tôi lại tiếp tục co chiếc chuông bé xíu của mình, trôi theo con sóng ấm ra giữa đại dương bao la.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "OPEN_PELAGIC",
+      "pelagicDetail": "JELLY_PELAGIC_B46_DAWN_DRIFT",
+      "cameraFraming": "WIDE_OCEAN",
+      "timeBadge": "BIỂN BAN MAI",
+      "kineticHeadline": {
+        "text": "TRÔI VỀ VỚI BIỂN XANH",
+        "tone": "EMOTION"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "sparkle",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b47",
+      "text": "Lần tới đứng trước biển, biết đâu ngay trong làn sóng có tôi. Nhưng thế giới tự nhiên còn bí mật khác ở hồ nước ngọt.",
+      "ttsText": "Lần tới đứng trước biển, biết đâu ngay trong làn sóng có tôi. Nhưng thế giới tự nhiên còn bí mật khác ở hồ nước ngọt.",
+      "stageType": "DEEP_PELAGIC_STAGE",
+      "pelagicEnv": "OPEN_PELAGIC",
+      "pelagicDetail": "JELLY_PELAGIC_B47_SHIFT_TO_LAKE",
+      "cameraFraming": "OVER_SHOULDER_POV",
+      "timeBadge": "HỒ NƯỚC NGỌT",
+      "kineticHeadline": {
+        "text": "CÒN Ở HỒ NƯỚC NGỌT",
+        "tone": "INFO"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b48",
+      "text": "Bạn thấy đấy, tôi muốn tự chữa lành thì phải chấp nhận xóa sạch cả cơ thể cũ để quay về làm cụm chồi non bé xíu.",
+      "ttsText": "Bạn thấy đấy, tôi muốn tự chữa lành thì phải chấp nhận xóa sạch cả cơ thể cũ để quay về làm cụm chồi non bé xíu.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B48_ERASE_VS_MYSTERY",
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "KHÔNG CẦN XÓA CƠ THỂ?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b49",
+      "text": "Sẽ ra sao nếu có loài không cần xóa cơ thể, vẫn giữ nguyên ký ức, mà đứt bộ phận nào mọc lại bộ phận đó?",
+      "ttsText": "Sẽ ra sao nếu có loài không cần xóa cơ thể, vẫn giữ nguyên ký ức, mà đứt bộ phận nào mọc lại bộ phận đó?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B49_REGROW_ORGANS",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CÓ CÁCH NÀO ĐỈNH HƠN?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b50",
+      "text": "Ở hệ thống hồ cổ tại Mexico, có một sinh vật nhỏ màu hồng lúc nào trông cũng như đang mỉm cười hiền lành.",
+      "ttsText": "Ở hệ thống hồ cổ tại Mê Hi Cô, có một sinh vật nhỏ màu hồng lúc nào trông cũng như đang mỉm cười hiền lành.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B50_MEXICO_LAKE",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "HỒ CỔ TẠI MEXICO",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b51",
+      "text": "Khác họ hàng kỳ giông trên cạn, nó giữ nguyên hình hài em bé suốt đời với sáu nhánh mang hồng xòe như vương miện.",
+      "ttsText": "Khác họ hàng kỳ giông trên cạn, nó giữ nguyên hình hài em bé suốt đời với sáu nhánh mang hồng xòe như vương miện.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B51_AXOLOTL_REVEAL",
+      "cameraFraming": "SILHOUETTE_DRAMATIC",
+      "kineticHeadline": {
+        "text": "KẺ KHÔNG CHỊU LỚN",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b52",
+      "text": "Nếu bị cá lớn cắn đứt cả chiếc chân, nó không tạo sẹo như con người mà tự mọc lại nguyên vẹn từng ngón chân mới.",
+      "ttsText": "Nếu bị cá lớn cắn đứt cả chiếc chân, nó không tạo sẹo như con người mà tự mọc lại nguyên vẹn từng ngón chân mới.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B52_REGROW_LIMB",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "ĐỨT CHÂN LÀ MỌC LẠI!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b53",
+      "text": "Kinh khủng hơn, nó tự tái tạo được tủy sống, một phần trái tim và thậm chí từng mảng não bộ vẫn hoạt động bình thường.",
+      "ttsText": "Kinh khủng hơn, nó tự tái tạo được tủy sống, một phần trái tim và thậm chí từng mảng não bộ vẫn hoạt động bình thường.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B53_REGROW_HEART_BRAIN",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "MỌC LẠI TIM LẪN NÃO!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b54",
+      "text": "Trong khi vết xước nhỏ trên tay bạn cũng để lại sẹo, bí mật nào giúp sinh vật ấy tự in lại cơ thể hoàn hảo?",
+      "ttsText": "Trong khi vết xước nhỏ trên tay bạn cũng để lại sẹo, bí mật nào giúp sinh vật ấy tự in lại cơ thể hoàn hảo?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B54_NO_SCAR_SCAN",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "SAO NÓ KHÔNG ĐỂ SẸO?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b55",
+      "text": "Trớ trêu là bậc thầy tái tạo ấy ngoài tự nhiên hiện chỉ còn chưa tới một nghìn cá thể trưởng thành, đứng ngay bên bờ tuyệt chủng.",
+      "ttsText": "Trớ trêu là bậc thầy tái tạo ấy ngoài tự nhiên hiện chỉ còn chưa tới một nghìn cá thể trưởng thành, đứng ngay bên bờ tuyệt chủng.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B55_ENDANGERED",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CẬN KỀ TUYỆT CHỦNG",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "heartbeat",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b56",
+      "text": "Tôi chọn xóa sạch cơ thể để bắt đầu lại từ chồi non, còn nó chọn giữ nguyên tuổi thơ vĩnh viễn để sửa chữa mọi vết thương.",
+      "ttsText": "Tôi chọn xóa sạch cơ thể để bắt đầu lại từ chồi non, còn nó chọn giữ nguyên tuổi thơ vĩnh viễn để sửa chữa mọi vết thương.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "JELLY_AXOLOTL_TEASER",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "HAI KIỂU BẤT TỬ",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b57",
+      "text": "Cả hai chúng tôi đều được các phòng thí nghiệm nghiên cứu, với giấc mơ giúp con người chữa lành những căn bệnh nan y.",
+      "ttsText": "Cả hai chúng tôi đều được các phòng thí nghiệm nghiên cứu, với giấc mơ giúp con người chữa lành những căn bệnh nan y.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B57_MEDICINE_KEY",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CHÌA KHÓA Y HỌC MỚI",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b58",
+      "text": "Làm sao sinh vật không chịu lớn ấy mọc lại được cả tim lẫn não mà không hề có sẹo? Đó chính là nhân vật tập tiếp theo.",
+      "ttsText": "Làm sao sinh vật không chịu lớn ấy mọc lại được cả tim lẫn não mà không hề có sẹo? Đó chính là nhân vật tập tiếp theo.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "JELLY_AXOLOTL_TEASER",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "TẬP SAU: AXOLOTL!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b59",
+      "text": "Nếu được chọn: bấm nút trẻ lại thành em bé nhưng quên sạch ký ức như tôi, hay tự mọc lại mọi vết thương như kỳ giông?",
+      "ttsText": "Nếu được chọn: bấm nút trẻ lại thành em bé nhưng quên sạch ký ức như tôi, hay tự mọc lại mọi vết thương như kỳ giông?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B59_WHICH_CHOICE",
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "BẠN CHỌN CÁCH NÀO?",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b60",
+      "text": "Hãy bình luận bên dưới xem bạn chọn phép màu của tôi hay của kỳ giông, và lý do bạn chọn cách đó nhé.",
+      "ttsText": "Hãy bình luận bên dưới xem bạn chọn phép màu của tôi hay của kỳ giông, và lý do bạn chọn cách đó nhé.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B60_COMMENT_BADGES",
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CHỌN SỨA HAY AXOLOTL?",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b61",
+      "text": "Ngoài kỳ giông ra, bạn còn muốn nghe câu chuyện kỳ lạ của loài vật nào tiếp theo trên kênh GÓC thì cứ nhắn ở dưới nhé.",
+      "ttsText": "Ngoài kỳ giông ra, bạn còn muốn nghe câu chuyện kỳ lạ của loài vật nào tiếp theo trên kênh GÓC thì cứ nhắn ở dưới nhé.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B61_SUGGEST_NEXT",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "GỢI Ý LOÀI TIẾP THEO",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b62",
+      "text": "Nhớ đăng ký kênh GÓC đón xem bí mật mọc lại tim não của Kỳ giông tập tới. Hẹn gặp lại bạn ở video sau nhé!",
+      "ttsText": "Nhớ đăng ký kênh GÓC đón xem bí mật mọc lại tim não của Kỳ giông tập tới. Hẹn gặp lại bạn ở video sau nhé!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "pelagicDetail": "V24_JELLY_EXPLAIN_B62_OUTRO_WAVE",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "HẸN GẶP TẬP SAU!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    }
+  ]
+}

@@ -25,6 +25,7 @@ export type AnimalAccessoryType =
   | "crown_gold"
   | "bandana_green"
   | "headband_red"
+  | "star_halo"
   | "hat_black";
 
 export type AnimalAgeVariant = "adult" | "baby" | "elder";
@@ -245,6 +246,15 @@ export const AnimalAccessory: React.FC<AnimalAccessoryProps> = React.memo(
             <path d="M -22,-2 L -36,-10 L -32,-2 L -38,6 L -20,4 Z" fill="#DC2626" />
             <rect x={-24} y={-6} width={48} height={11} rx={5} fill="#EF4444" />
             <line x1={-16} y1={-1} x2={16} y2={-1} stroke="#FCA5A5" strokeWidth={2.2} />
+          </g>
+        )}
+
+        {type === "star_halo" && (
+          <g>
+            {/* 3 golden star-dots floating halo (Exclusive Ep14 Immortal Jellyfish Micro-Prop!) */}
+            <path d="M -26,4 L -24,-1 L -19,1 L -24,3 L -26,8 L -28,3 L -33,1 L -28,-1 Z" fill="#FACC15" />
+            <path d="M 0,-12 L 2.5,-4.5 L 10,-2 L 2.5,0.5 L 0,8 L -2.5,0.5 L -10,-2 L -2.5,-4.5 Z" fill="#FDE047" />
+            <path d="M 26,4 L 28,-1 L 33,1 L 28,3 L 26,8 L 24,3 L 19,1 L 24,-1 Z" fill="#FACC15" />
           </g>
         )}
 
@@ -2521,3 +2531,14 @@ export {
   type CuteMantisShrimpProps,
   type CuteMantisPose,
 } from "./MantisShrimpSpriteKit";
+
+export {
+  CuteImmortalJelly,
+  AxolotlSilhouetteHero,
+  CutePredatorFish,
+  CuteSeaTurtle,
+  CuteMarineSnail,
+  type CuteImmortalJellyProps,
+  type CuteJellyPose,
+  type JellyAccessoryType,
+} from "./ImmortalJellySpriteKit";
