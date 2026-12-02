@@ -1694,9 +1694,37 @@ test("V24 #11: Episode 14 Immortal Jellyfish (62 beats ANIMAL_POV, 7-pose CuteIm
       assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
       assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on JELLY_* visual`);
       assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      if (beat.id === "b03") {
+        assert.ok(svg.includes('id="jelly-b03-top-ruler"') && svg.includes('id="clip-jelly-tiny-s0-lens"'), "Beat 3 places ~4,5 MM ruler in dark pill above bell & clips jellyfish inside lens");
+      }
+      if (beat.id === "b04") {
+        assert.ok(svg.includes('id="clip-jelly-tiny-s1-left"') && svg.includes('id="clip-jelly-tiny-s1-right"'), "Beat 4 clips both newborn & adult jellyfish inside their dark frames");
+      }
+      if (beat.id === "b07") {
+        assert.ok(svg.includes('id="clip-jelly-lifecycle-s1-adult"'), "Beat 7 scales & clips adult jellyfish cleanly away from SỨA TRƯỞNG THÀNH label");
+      }
+      if (beat.id === "b13") {
+        assert.ok(svg.includes('id="clip-jelly-lifecycle-s2-top"') && svg.includes('id="jelly-b13-bottom-pill"'), "Beat 13 clips top jellyfish inside circle & lowers bottom pill away from dashed ellipse");
+      }
+      if (beat.id === "b15") {
+        assert.ok(svg.includes('id="clip-jelly-lab-s0-petri"'), "Beat 15 lifts & clips jellyfish inside petri dish circle");
+      }
+      if (beat.id === "b20") {
+        assert.ok(svg.includes('id="clip-jelly-predator-s0-bigjelly"') && svg.includes('id="clip-jelly-predator-s0-prey"') && svg.includes('id="jelly-b20-prey-card"'), "Beat 20 lifts big jellyfish & widens bottom prey card with zero overlap");
+      }
+      if (beat.id === "b25") {
+        assert.ok(svg.includes('id="clip-jelly-nobrain-s0-xray"'), "Beat 25 lifts & clips X-ray jellyfish inside dark card");
+      }
       if (beat.id === "b27") {
         const haloCount = (svg.match(/id="animal-accessory-star_halo"/g) || []).length;
         assert.equal(haloCount, 1, "Beat 27 clone diagram must render star_halo ONLY on single original jellyfish");
+        assert.ok(svg.includes('id="clip-jelly-nobrain-s1-old"') && svg.includes('id="clip-jelly-nobrain-s1-clones"'), "Beat 27 lifts & clips both original & 5 clones clear of labels");
+      }
+      if (beat.id === "b29") {
+        assert.ok(svg.includes('id="clip-jelly-human-s0-left"'), "Beat 29 lifts & clips jellyfish inside dark box clear of SỨA BẤT TỬ");
+      }
+      if (beat.id === "b56") {
+        assert.ok(svg.includes('id="clip-jelly-teaser-s0-left"') && svg.includes('id="clip-jelly-teaser-s0-right"'), "Beat 56 lifts & clips both jellyfish & axolotl strictly above card labels");
       }
       if (beat.id === "b58") {
         assert.ok(svg.includes('id="v24-axolotl-silhouette-teaser"') && svg.includes('id="v24-jelly-b58-ep15-badge"'), "Beat 58 renders Axolotl silhouette + Ep15 circular badge");
@@ -1708,11 +1736,44 @@ test("V24 #11: Episode 14 Immortal Jellyfish (62 beats ANIMAL_POV, 7-pose CuteIm
       assert.ok(svg.includes("v24-jelly-explain-"), `${beat.id} renders JellyV24ExplainerKit (never empty!)`);
       assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon on JellyV24ExplainerKit`);
       assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      assert.ok(!/[⏪💬⏸]/.test(svg), `${beat.id} must render 0 color/unicode media emojis (use pure flat SVG vector icons)`);
+      if (beat.id === "b24") {
+        assert.ok(svg.includes('id="clip-jelly-b24-lab-circle"') && svg.includes('id="clip-jelly-b24-ocean-box"'), "Beat 24 lifts & clips lab jellyfish inside circle clear of pill");
+      }
+      if (beat.id === "b34") {
+        assert.ok(svg.includes('id="clip-jelly-b34-left"') && svg.includes('id="clip-jelly-b34-right"'), "Beat 34 clips both warm & cool jellyfish strictly inside water boxes");
+      }
+      if (beat.id === "b36") {
+        assert.ok(svg.includes('id="clip-jelly-b36-jelly"') && svg.includes('data-leading-icon="pause"') && svg.includes('data-leading-icon="rewind"'), "Beat 36 uses pure flat vector pause/rewind icons & clips jellyfish inside dark box");
+      }
+      if (beat.id === "b37") {
+        assert.ok(svg.includes('id="clip-jelly-b37-mantis"') && svg.includes('id="clip-jelly-b37-jelly"'), "Beat 37 scales & clips both Mantis Shrimp & Immortal Jellyfish cleanly inside circles");
+      }
       if (beat.id === "b38") {
         assert.ok(svg.includes('id="animal-cute-tardigrade-active"') && svg.includes('id="animal-cute-mantis-shrimp-punch"'), "Beat 38 crosses over Ep12 CuteTardigrade & Ep13 CuteMantisShrimp");
+        assert.ok(svg.includes('id="clip-jelly-b38-jelly"') && svg.includes('id="clip-jelly-b38-mantis"'), "Beat 38 clips Jellyfish & Mantis Shrimp inside their column frames");
+      }
+      if (beat.id === "b43") {
+        assert.ok(svg.includes('id="clip-jelly-b43-right-pan"'), "Beat 43 lifts & clips jellyfish strictly above right balance pan rim");
+      }
+      if (beat.id === "b54") {
+        assert.ok(svg.includes('id="clip-jelly-b54-scan"') && svg.includes('id="axolotl-bio-scan-grid"'), "Beat 54 fits entire Axolotl tail inside blue bio-scan frame with clipPath");
+      }
+      if (beat.id === "b57") {
+        assert.ok(svg.includes('id="clip-jelly-b57-left"') && svg.includes('id="clip-jelly-b57-right"'), "Beat 57 clips Jellyfish & Axolotl inside their circular medallions");
       }
       if (beat.id === "b59") {
         assert.ok(svg.includes('id="v24-jelly-b59-hoac-badge"') && svg.includes("HOẶC") && !svg.includes(">OR<"), "Beat 59 displays Vietnamese HOẶC instead of OR");
+        assert.ok(svg.includes('id="clip-jelly-b59-left"') && svg.includes('id="clip-jelly-b59-right"'), "Beat 59 clips both Jellyfish & Axolotl strictly above choice pills");
+      }
+      if (beat.id === "b60") {
+        assert.ok(svg.includes('id="clip-jelly-b60-left"') && svg.includes('id="clip-jelly-b60-right"') && svg.includes('data-leading-icon="comment"'), "Beat 60 clips medallions & replaces 💬 with flat vector comment icon");
+      }
+      if (beat.id === "b61") {
+        assert.ok(svg.includes('data-leading-icon="comment"'), "Beat 61 replaces 💬 with flat vector comment icon");
+      }
+      if (beat.id === "b62") {
+        assert.ok(svg.includes('id="clip-jelly-b62-left"') && svg.includes('id="clip-jelly-b62-right"'), "Beat 62 lifts & clips close-up Jellyfish & Axolotl cleanly inside circles");
       }
       if (beat.id === "b51" || beat.id === "b54" || beat.id === "b55" || beat.id === "b57" || beat.id === "b59" || beat.id === "b60" || beat.id === "b62") {
         assert.ok(svg.includes('id="v24-axolotl-silhouette-teaser"'), `${beat.id} renders glowing Axolotl silhouette teaser`);

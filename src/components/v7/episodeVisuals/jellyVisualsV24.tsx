@@ -126,17 +126,25 @@ export const JellyTinyScaleVisual: React.FC<JellyVisualProps> = (props) => {
 
         {/* Right: Optical Magnifying Lens showing ~4.5 mm Immortal Jellyfish */}
         <g transform={`translate(1285, 495) scale(${pop.toFixed(3)})`}>
+          <defs>
+            <clipPath id="clip-jelly-tiny-s0-lens">
+              <circle cx={0} cy={0} r={181} />
+            </clipPath>
+          </defs>
           <circle cx={0} cy={0} r={202} fill="#0F172A" stroke="#0284C7" strokeWidth={8} />
           <circle cx={0} cy={0} r={184} fill="#082F49" stroke="#38BDF8" strokeWidth={3} />
-          <CuteImmortalJelly x={0} y={-8} scale={1.18} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
-          {/* Precision 4.5 mm Ruler below Bell */}
-          <g transform="translate(0, 146)">
-            <line x1={-82} y1={0} x2={82} y2={0} stroke="#FACC15" strokeWidth={4.5} />
-            <line x1={-82} y1={-12} x2={-82} y2={12} stroke="#FACC15" strokeWidth={4.5} />
-            <line x1={82} y1={-12} x2={82} y2={12} stroke="#FACC15" strokeWidth={4.5} />
-            <text x={0} y={-14} textAnchor="middle" fill="#FEF08A" fontSize={26} fontWeight={900} fontFamily={FONT}>
+          <g clipPath="url(#clip-jelly-tiny-s0-lens)">
+            <CuteImmortalJelly x={0} y={26} scale={0.78} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
+          </g>
+          {/* Precision 4.5 mm Ruler ABOVE Bell Crown inside Dark Pill (0% tentacle overlap!) */}
+          <g id="jelly-b03-top-ruler" transform="translate(0, -116)">
+            <rect x={-72} y={-44} width={144} height={36} rx={18} fill="#0F172A" stroke="#FACC15" strokeWidth={3} />
+            <text x={0} y={-18} textAnchor="middle" fill="#FEF08A" fontSize={23} fontWeight={900} fontFamily={FONT}>
               ~4,5 MM
             </text>
+            <line x1={-60} y1={4} x2={60} y2={4} stroke="#FACC15" strokeWidth={4} />
+            <line x1={-60} y1={-4} x2={-60} y2={12} stroke="#FACC15" strokeWidth={4} />
+            <line x1={60} y1={-4} x2={60} y2={12} stroke="#FACC15" strokeWidth={4} />
           </g>
         </g>
 
@@ -159,9 +167,16 @@ export const JellyTinyScaleVisual: React.FC<JellyVisualProps> = (props) => {
     <g id="jelly-visual-tiny-scale-step1">
       {/* Left Card: Newborn Baby Medusa */}
       <g transform={`translate(565, 478) scale(${pop.toFixed(3)})`}>
+        <defs>
+          <clipPath id="clip-jelly-tiny-s1-left">
+            <rect x={-243} y={-186} width={486} height={241} rx={22} />
+          </clipPath>
+        </defs>
         <rect x={-285} y={-225} width={570} height={440} rx={36} fill="#FFFFFF" stroke={INK} strokeWidth={4.5} />
         <rect x={-245} y={-188} width={490} height={245} rx={24} fill="#0F172A" stroke="#38BDF8" strokeWidth={3.5} />
-        <CuteImmortalJelly x={0} y={-72} scale={1.36} frame={frame} pose="baby_medusa" emotion="happy" accessory="none" />
+        <g clipPath="url(#clip-jelly-tiny-s1-left)">
+          <CuteImmortalJelly x={0} y={-72} scale={1.32} frame={frame} pose="baby_medusa" emotion="happy" accessory="none" />
+        </g>
         <text x={0} y={108} textAnchor="middle" fill="#0369A1" fontSize={30} fontWeight={900} fontFamily={FONT}>
           Sứa non mới nở
         </text>
@@ -176,9 +191,16 @@ export const JellyTinyScaleVisual: React.FC<JellyVisualProps> = (props) => {
 
       {/* Right Card: Adult Turritopsis dohrnii */}
       <g transform={`translate(1355, 478) scale(${pop.toFixed(3)})`}>
+        <defs>
+          <clipPath id="clip-jelly-tiny-s1-right">
+            <rect x={-243} y={-186} width={486} height={241} rx={22} />
+          </clipPath>
+        </defs>
         <rect x={-285} y={-225} width={570} height={440} rx={36} fill="#FFFFFF" stroke={INK} strokeWidth={4.5} />
         <rect x={-245} y={-188} width={490} height={245} rx={24} fill="#0F172A" stroke="#818CF8" strokeWidth={3.5} />
-        <CuteImmortalJelly x={0} y={-68} scale={1.08} frame={frame} pose="front_float" emotion="proud" accessory="star_halo" />
+        <g clipPath="url(#clip-jelly-tiny-s1-right)">
+          <CuteImmortalJelly x={0} y={-80} scale={0.70} frame={frame} pose="front_float" emotion="proud" accessory="star_halo" />
+        </g>
         <text x={0} y={108} textAnchor="middle" fill="#4338CA" fontSize={30} fontWeight={900} fontFamily={FONT}>
           Sứa trưởng thành
         </text>
@@ -279,12 +301,19 @@ export const JellyLifeCycleVisual: React.FC<JellyVisualProps> = (props) => {
       <g id="jelly-visual-life-cycle-step1">
         {/* Top Row: Mature Jellyfish encountering Stress Trigger */}
         <g transform="translate(550, 345)">
-          <rect x={-215} y={-92} width={430} height={184} rx={30} fill="#0F172A" stroke="#38BDF8" strokeWidth={4.5} />
-          <CuteImmortalJelly x={-125} y={18} scale={0.68} frame={frame} pose="front_float" accessory="star_halo" />
-          <text x={55} y={-8} textAnchor="middle" fill="#BAE6FD" fontSize={26} fontWeight={900} fontFamily={FONT}>
+          <defs>
+            <clipPath id="clip-jelly-lifecycle-s1-adult">
+              <rect x={-223} y={-90} width={446} height={180} rx={28} />
+            </clipPath>
+          </defs>
+          <rect x={-225} y={-92} width={450} height={184} rx={30} fill="#0F172A" stroke="#38BDF8" strokeWidth={4.5} />
+          <g clipPath="url(#clip-jelly-lifecycle-s1-adult)">
+            <CuteImmortalJelly x={-148} y={-8} scale={0.50} frame={frame} pose="front_float" accessory="star_halo" />
+          </g>
+          <text x={72} y={-8} textAnchor="middle" fill="#BAE6FD" fontSize={25} fontWeight={900} fontFamily={FONT}>
             SỨA TRƯỞNG THÀNH
           </text>
-          <text x={55} y={32} textAnchor="middle" fill="#94A3B8" fontSize={21} fontWeight={700} fontFamily={FONT}>
+          <text x={72} y={32} textAnchor="middle" fill="#94A3B8" fontSize={21} fontWeight={700} fontFamily={FONT}>
             Gặp nguy hiểm / Già
           </text>
         </g>
@@ -315,8 +344,15 @@ export const JellyLifeCycleVisual: React.FC<JellyVisualProps> = (props) => {
 
         {/* Bottom Return Stages: Cyst -> Polyp */}
         <g transform="translate(970, 610)">
+          <defs>
+            <clipPath id="clip-jelly-lifecycle-s1-cyst">
+              <rect x={-203} y={-86} width={406} height={172} rx={28} />
+            </clipPath>
+          </defs>
           <rect x={-205} y={-88} width={410} height={176} rx={30} fill="#1E1B4B" stroke="#818CF8" strokeWidth={4.5} />
-          <CuteImmortalJelly x={-118} y={4} scale={0.78} frame={frame} pose="cyst_glow" accessory="none" />
+          <g clipPath="url(#clip-jelly-lifecycle-s1-cyst)">
+            <CuteImmortalJelly x={-118} y={4} scale={0.76} frame={frame} pose="cyst_glow" accessory="none" />
+          </g>
           <text x={52} y={-8} textAnchor="middle" fill="#C4B5FD" fontSize={26} fontWeight={900} fontFamily={FONT}>
             CO THÀNH KÉN
           </text>
@@ -329,8 +365,15 @@ export const JellyLifeCycleVisual: React.FC<JellyVisualProps> = (props) => {
         <polygon points="625,610 660,590 660,630" fill="#38BDF8" stroke="none" />
 
         <g transform="translate(415, 610)">
+          <defs>
+            <clipPath id="clip-jelly-lifecycle-s1-polyp">
+              <rect x={-198} y={-86} width={396} height={172} rx={28} />
+            </clipPath>
+          </defs>
           <rect x={-200} y={-88} width={400} height={176} rx={30} fill="#082F49" stroke="#38BDF8" strokeWidth={4.5} />
-          <CuteImmortalJelly x={-110} y={56} scale={0.62} frame={frame} pose="polyp_sprout" accessory="none" />
+          <g clipPath="url(#clip-jelly-lifecycle-s1-polyp)">
+            <CuteImmortalJelly x={-112} y={54} scale={0.58} frame={frame} pose="polyp_sprout" accessory="none" />
+          </g>
           <text x={52} y={-8} textAnchor="middle" fill="#BAE6FD" fontSize={26} fontWeight={900} fontFamily={FONT}>
             MỌC CHỒI NON
           </text>
@@ -360,9 +403,9 @@ export const JellyLifeCycleVisual: React.FC<JellyVisualProps> = (props) => {
       {/* Luminous Cyan-Violet Closed Loop Orbit */}
       <ellipse
         cx={960}
-        cy={488}
+        cy={466}
         rx={460}
-        ry={208}
+        ry={186}
         fill="none"
         stroke="#38BDF8"
         strokeWidth={10}
@@ -371,39 +414,67 @@ export const JellyLifeCycleVisual: React.FC<JellyVisualProps> = (props) => {
       />
       {/* 4 Directional Arrowheads on Loop */}
       <polygon points="1005,280 968,262 968,298" fill="#38BDF8" stroke="none" />
-      <polygon points="1420,525 1402,488 1438,488" fill="#C084FC" stroke="none" />
-      <polygon points="915,696 952,678 952,714" fill="#4ADE80" stroke="none" />
-      <polygon points="500,452 482,488 518,488" fill="#FACC15" stroke="none" />
+      <polygon points="1420,503 1402,466 1438,466" fill="#C084FC" stroke="none" />
+      <polygon points="915,652 952,634 952,670" fill="#4ADE80" stroke="none" />
+      <polygon points="500,430 482,466 518,466" fill="#FACC15" stroke="none" />
 
       {/* Center Luminous Infinity Symbol */}
-      <text x={960} y={518} textAnchor="middle" fill="#FACC15" fontSize={110} fontWeight={900} fontFamily={FONT} opacity={0.92}>
+      <text x={960} y={496} textAnchor="middle" fill="#FACC15" fontSize={110} fontWeight={900} fontFamily={FONT} opacity={0.92}>
         ∞
       </text>
 
-      {/* Top Node: Adult Jellyfish */}
-      <g transform="translate(960, 286)">
+      {/* Top Node: Adult Jellyfish (lifted + scaled + circular clipPath!) */}
+      <g transform="translate(960, 282)">
+        <defs>
+          <clipPath id="clip-jelly-lifecycle-s2-top">
+            <circle cx={0} cy={0} r={63} />
+          </clipPath>
+        </defs>
         <circle cx={0} cy={0} r={66} fill="#0F172A" stroke="#38BDF8" strokeWidth={4.5} />
-        <CuteImmortalJelly x={0} y={8} scale={0.54} frame={frame} pose="front_float" accessory="none" />
+        <g clipPath="url(#clip-jelly-lifecycle-s2-top)">
+          <CuteImmortalJelly x={0} y={-14} scale={0.37} frame={frame} pose="front_float" accessory="none" />
+        </g>
       </g>
       {/* Right Node: Glowing Cyst */}
-      <g transform="translate(1420, 488)">
+      <g transform="translate(1420, 466)">
+        <defs>
+          <clipPath id="clip-jelly-lifecycle-s2-right">
+            <circle cx={0} cy={0} r={63} />
+          </clipPath>
+        </defs>
         <circle cx={0} cy={0} r={66} fill="#1E1B4B" stroke="#C084FC" strokeWidth={4.5} />
-        <CuteImmortalJelly x={0} y={0} scale={0.82} frame={frame} pose="cyst_glow" accessory="none" />
+        <g clipPath="url(#clip-jelly-lifecycle-s2-right)">
+          <CuteImmortalJelly x={0} y={0} scale={0.76} frame={frame} pose="cyst_glow" accessory="none" />
+        </g>
       </g>
       {/* Bottom Node: Seabed Polyp Sprout */}
-      <g transform="translate(960, 680)">
+      <g transform="translate(960, 652)">
+        <defs>
+          <clipPath id="clip-jelly-lifecycle-s2-bottom">
+            <circle cx={0} cy={0} r={63} />
+          </clipPath>
+        </defs>
         <circle cx={0} cy={0} r={66} fill="#082F49" stroke="#4ADE80" strokeWidth={4.5} />
-        <CuteImmortalJelly x={0} y={42} scale={0.48} frame={frame} pose="polyp_sprout" accessory="none" />
+        <g clipPath="url(#clip-jelly-lifecycle-s2-bottom)">
+          <CuteImmortalJelly x={0} y={40} scale={0.44} frame={frame} pose="polyp_sprout" accessory="none" />
+        </g>
       </g>
       {/* Left Hero Node: Newly Detached Baby Medusae (1 star_halo + 2 siblings none!) */}
-      <g transform="translate(500, 488)">
+      <g transform="translate(500, 466)">
+        <defs>
+          <clipPath id="clip-jelly-lifecycle-s2-left">
+            <circle cx={0} cy={0} r={89} />
+          </clipPath>
+        </defs>
         <circle cx={0} cy={0} r={92} fill="#0F172A" stroke="#FACC15" strokeWidth={5.5} />
-        <CuteImmortalJelly x={-36} y={24} scale={0.58} frame={frame + 12} pose="baby_medusa" accessory="none" />
-        <CuteImmortalJelly x={38} y={24} scale={0.58} frame={frame + 24} pose="baby_medusa" accessory="none" />
-        <CuteImmortalJelly x={0} y={-10} scale={0.82} frame={frame} pose="baby_medusa" accessory="star_halo" />
+        <g clipPath="url(#clip-jelly-lifecycle-s2-left)">
+          <CuteImmortalJelly x={-36} y={14} scale={0.52} frame={frame + 12} pose="baby_medusa" accessory="none" />
+          <CuteImmortalJelly x={38} y={14} scale={0.52} frame={frame + 24} pose="baby_medusa" accessory="none" />
+          <CuteImmortalJelly x={0} y={-24} scale={0.72} frame={frame} pose="baby_medusa" accessory="star_halo" />
+        </g>
       </g>
 
-      <SafePill cx={960} cy={782} text="Nụ chồi tách ra thành các chú sứa em bé — Bắt đầu vòng đời mới!" fontSize={23} height={56} fill="#0F172A" stroke="#FACC15" textColor="#FEF08A" />
+      <SafePill id="jelly-b13-bottom-pill" cx={960} cy={816} text="Nụ chồi tách ra thành các chú sứa em bé — Bắt đầu vòng đời mới!" fontSize={23} height={56} fill="#0F172A" stroke="#FACC15" textColor="#FEF08A" />
     </g>
   );
 };
@@ -627,6 +698,11 @@ export const JellyLabKubotaVisual: React.FC<JellyVisualProps> = (props) => {
       <g id="jelly-visual-lab-kubota-step0">
         {/* Left: Lab Microscope Petri Dish with Rejuvenating Jellyfish */}
         <g transform="translate(615, 480)">
+          <defs>
+            <clipPath id="clip-jelly-lab-s0-petri">
+              <circle cx={0} cy={0} r={183} />
+            </clipPath>
+          </defs>
           <circle cx={0} cy={0} r={212} fill="#FFFFFF" stroke={INK} strokeWidth={5.5} />
           <circle cx={0} cy={0} r={186} fill="#E0F2FE" stroke="#0284C7" strokeWidth={4} />
           {/* Revolving circular rejuvenation arrows inside petri rim */}
@@ -634,7 +710,9 @@ export const JellyLabKubotaVisual: React.FC<JellyVisualProps> = (props) => {
           <polygon points="154,-24 134,-54 166,-54" fill="#0284C7" stroke="none" />
           <path d="M 148,40 A 152,152 0 0,1 -148,40" fill="none" stroke="#059669" strokeWidth={6} strokeDasharray="18 12" />
           <polygon points="-154,24 -134,54 -166,54" fill="#059669" stroke="none" />
-          <CuteImmortalJelly x={0} y={8} scale={1.14} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
+          <g clipPath="url(#clip-jelly-lab-s0-petri)">
+            <CuteImmortalJelly x={0} y={-16} scale={0.90} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
+          </g>
         </g>
 
         {/* Right: Digital Laboratory Cycle Counter Card */}
@@ -736,10 +814,19 @@ export const JellyPredatorWebVisual: React.FC<JellyVisualProps> = (props) => {
               {p.kind === "fish" && <CutePredatorFish x={0} y={-18} scale={0.72} frame={frame} />}
               {p.kind === "turtle" && <CuteSeaTurtle x={-6} y={-16} scale={0.68} frame={frame} />}
               {p.kind === "bigjelly" && (
-                <g transform="translate(0, -24)" stroke={INK} strokeWidth={3.5}>
-                  <path d="M -44,6 C -44,-36 44,-36 44,6 Z" fill="#C084FC" />
-                  <path d="M -28,8 L -32,38 M -10,8 L -8,42 M 10,8 L 12,42 M 28,8 L 32,38" stroke="#9333EA" strokeWidth={3.5} />
-                </g>
+                <>
+                  <defs>
+                    <clipPath id="clip-jelly-predator-s0-bigjelly">
+                      <rect x={-156} y={-102} width={312} height={152} rx={22} />
+                    </clipPath>
+                  </defs>
+                  <g clipPath="url(#clip-jelly-predator-s0-bigjelly)">
+                    <g transform="translate(0, -42) scale(0.84)" stroke={INK} strokeWidth={3.5}>
+                      <path d="M -44,6 C -44,-36 44,-36 44,6 Z" fill="#C084FC" />
+                      <path d="M -28,8 L -32,38 M -10,8 L -8,42 M 10,8 L 12,42 M 28,8 L 32,38" stroke="#9333EA" strokeWidth={3.5} />
+                    </g>
+                  </g>
+                </>
               )}
               {p.kind === "snail" && <CuteMarineSnail x={0} y={0} scale={0.86} frame={frame} />}
               <text x={0} y={82} textAnchor="middle" fill="#B91C1C" fontSize={26} fontWeight={900} fontFamily={FONT}>
@@ -756,14 +843,21 @@ export const JellyPredatorWebVisual: React.FC<JellyVisualProps> = (props) => {
           </g>
         ))}
 
-        {/* Bottom Prey Circle: Tiny 4.5 mm Protagonist */}
-        <g transform="translate(960, 675)">
-          <rect x={-350} y={-88} width={700} height={176} rx={36} fill="#0F172A" stroke="#EF4444" strokeWidth={5} />
-          <CuteImmortalJelly x={-215} y={14} scale={0.66} frame={frame} pose="panic_shrink" emotion="scared" accessory="star_halo" hideEmotionBadge={true} />
-          <text x={68} y={-10} textAnchor="middle" fill="#FEF08A" fontSize={28} fontWeight={900} fontFamily={FONT}>
+        {/* Bottom Prey Card: Widened with zero overlap between panic_shrink & text! */}
+        <g id="jelly-b20-prey-card" transform="translate(960, 675)">
+          <defs>
+            <clipPath id="clip-jelly-predator-s0-prey">
+              <rect x={-426} y={-84} width={852} height={168} rx={34} />
+            </clipPath>
+          </defs>
+          <rect x={-430} y={-88} width={860} height={176} rx={36} fill="#0F172A" stroke="#EF4444" strokeWidth={5} />
+          <g clipPath="url(#clip-jelly-predator-s0-prey)">
+            <CuteImmortalJelly x={-330} y={14} scale={0.60} frame={frame} pose="panic_shrink" emotion="scared" accessory="star_halo" hideEmotionBadge={true} />
+          </g>
+          <text x={82} y={-10} textAnchor="middle" fill="#FEF08A" fontSize={28} fontWeight={900} fontFamily={FONT}>
             SỨA BẤT TỬ (4,5 MM)
           </text>
-          <text x={68} y={36} textAnchor="middle" fill="#FECACA" fontSize={23} fontWeight={800} fontFamily={FONT}>
+          <text x={82} y={36} textAnchor="middle" fill="#FECACA" fontSize={22} fontWeight={800} fontFamily={FONT}>
             Không giáp • Không nọc mạnh • Đáy chuỗi thức ăn
           </text>
         </g>
@@ -828,10 +922,17 @@ export const JellyNoBrainParadoxVisual: React.FC<JellyVisualProps> = (props) => 
     ];
     return (
       <g id="jelly-visual-no-brain-step0">
-        {/* Left: X-ray Translucent Jellyfish Card */}
+        {/* Left: X-ray Translucent Jellyfish Card (lifted + scaled + rounded clipPath!) */}
         <g transform="translate(545, 505)">
+          <defs>
+            <clipPath id="clip-jelly-nobrain-s0-xray">
+              <rect x={-257} y={-232} width={514} height={464} rx={35} />
+            </clipPath>
+          </defs>
           <rect x={-260} y={-235} width={520} height={470} rx={38} fill="#0F172A" stroke="#38BDF8" strokeWidth={5} />
-          <CuteImmortalJelly x={0} y={36} scale={1.58} frame={frame} pose="closeup_bell" emotion="curious" accessory="star_halo" showNerveNet={true} hideEmotionBadge={true} />
+          <g clipPath="url(#clip-jelly-nobrain-s0-xray)">
+            <CuteImmortalJelly x={0} y={-10} scale={1.34} frame={frame} pose="closeup_bell" emotion="curious" accessory="star_halo" showNerveNet={true} hideEmotionBadge={true} />
+          </g>
         </g>
 
         {/* Right: 4 Crisp Anatomy Cards */}
@@ -868,8 +969,15 @@ export const JellyNoBrainParadoxVisual: React.FC<JellyVisualProps> = (props) => 
     <g id="jelly-visual-no-brain-step1">
       {/* Stage 1: 1 Old Protagonist (ONLY star_halo here!) */}
       <g transform="translate(360, 480)">
+        <defs>
+          <clipPath id="clip-jelly-nobrain-s1-old">
+            <rect x={-162} y={-187} width={324} height={295} rx={29} />
+          </clipPath>
+        </defs>
         <rect x={-165} y={-190} width={330} height={380} rx={32} fill="#0F172A" stroke="#38BDF8" strokeWidth={4.5} />
-        <CuteImmortalJelly x={0} y={-18} scale={0.94} frame={frame} pose="front_float" accessory="star_halo" />
+        <g clipPath="url(#clip-jelly-nobrain-s1-old)">
+          <CuteImmortalJelly x={0} y={-46} scale={0.82} frame={frame} pose="front_float" accessory="star_halo" />
+        </g>
         <text x={0} y={144} textAnchor="middle" fill="#BAE6FD" fontSize={26} fontWeight={900} fontFamily={FONT}>
           1 CON CŨ
         </text>
@@ -881,8 +989,15 @@ export const JellyNoBrainParadoxVisual: React.FC<JellyVisualProps> = (props) => 
 
       {/* Stage 2: 1 Polyp Cluster */}
       <g transform="translate(860, 480)">
+        <defs>
+          <clipPath id="clip-jelly-nobrain-s1-polyp">
+            <rect x={-162} y={-187} width={324} height={295} rx={29} />
+          </clipPath>
+        </defs>
         <rect x={-165} y={-190} width={330} height={380} rx={32} fill="#0F172A" stroke="#C084FC" strokeWidth={4.5} />
-        <CuteImmortalJelly x={0} y={62} scale={1.1} frame={frame} pose="polyp_sprout" accessory="none" />
+        <g clipPath="url(#clip-jelly-nobrain-s1-polyp)">
+          <CuteImmortalJelly x={0} y={58} scale={1.06} frame={frame} pose="polyp_sprout" accessory="none" />
+        </g>
         <text x={0} y={144} textAnchor="middle" fill="#E9D5FF" fontSize={26} fontWeight={900} fontFamily={FONT}>
           1 CỤM CHỒI NON
         </text>
@@ -894,25 +1009,32 @@ export const JellyNoBrainParadoxVisual: React.FC<JellyVisualProps> = (props) => 
 
       {/* Stage 3: Ring of 5 Identical Clone Baby Medusae — STRICTLY accessory="none"! */}
       <g id="jelly-b27-clone-cluster" transform="translate(1475, 480)">
+        <defs>
+          <clipPath id="clip-jelly-nobrain-s1-clones">
+            <rect x={-277} y={-202} width={554} height={340} rx={33} />
+          </clipPath>
+        </defs>
         <rect x={-280} y={-205} width={560} height={410} rx={36} fill="#0F172A" stroke="#FACC15" strokeWidth={5} />
-        {[
-          [0, -96],
-          [-132, -16],
-          [132, -16],
-          [-78, 76],
-          [78, 76],
-        ].map(([cx, cy], idx) => (
-          <CuteImmortalJelly
-            key={idx}
-            x={cx}
-            y={cy}
-            scale={0.76}
-            frame={frame + idx * 9}
-            pose="baby_medusa"
-            emotion="curious"
-            accessory="none"
-          />
-        ))}
+        <g clipPath="url(#clip-jelly-nobrain-s1-clones)">
+          {[
+            [0, -114],
+            [-132, -34],
+            [132, -34],
+            [-80, 56],
+            [80, 56],
+          ].map(([cx, cy], idx) => (
+            <CuteImmortalJelly
+              key={idx}
+              x={cx}
+              y={cy}
+              scale={0.72}
+              frame={frame + idx * 9}
+              pose="baby_medusa"
+              emotion="curious"
+              accessory="none"
+            />
+          ))}
+        </g>
         <text x={0} y={176} textAnchor="middle" fill="#FEF08A" fontSize={26} fontWeight={900} fontFamily={FONT}>
           NHIỀU BẢN SAO MỚI — ĐÂU LÀ TÔI?
         </text>
@@ -944,11 +1066,18 @@ export const JellyHumanLimitVisual: React.FC<JellyVisualProps> = (props) => {
     // Beat 29: Simple Jellyfish vs Complex Human (>200 Cell Types + Memory Brain)
     return (
       <g id="jelly-visual-human-limit-step0">
-        {/* Left Card: Immortal Jellyfish Simplicity */}
+        {/* Left Card: Immortal Jellyfish Simplicity (lifted + scaled + dark-box clipPath!) */}
         <g transform="translate(555, 480)">
+          <defs>
+            <clipPath id="clip-jelly-human-s0-left">
+              <rect x={-265} y={-178} width={530} height={224} rx={24} />
+            </clipPath>
+          </defs>
           <rect x={-315} y={-215} width={630} height={430} rx={36} fill="#FFFFFF" stroke="#0284C7" strokeWidth={5} />
-          <rect x={-265} y={-175} width={530} height={210} rx={24} fill="#0F172A" />
-          <CuteImmortalJelly x={0} y={-55} scale={1.06} frame={frame} pose="front_float" accessory="star_halo" />
+          <rect x={-265} y={-178} width={530} height={224} rx={24} fill="#0F172A" />
+          <g clipPath="url(#clip-jelly-human-s0-left)">
+            <CuteImmortalJelly x={0} y={-80} scale={0.63} frame={frame} pose="front_float" accessory="star_halo" />
+          </g>
           <text x={0} y={92} textAnchor="middle" fill="#0369A1" fontSize={30} fontWeight={900} fontFamily={FONT}>
             SỨA BẤT TỬ
           </text>
@@ -971,7 +1100,7 @@ export const JellyHumanLimitVisual: React.FC<JellyVisualProps> = (props) => {
         {/* Right Card: Complex Human Body */}
         <g transform="translate(1365, 480)">
           <rect x={-315} y={-215} width={630} height={430} rx={36} fill="#FFFFFF" stroke="#4F46E5" strokeWidth={5} />
-          <rect x={-265} y={-175} width={530} height={210} rx={24} fill="#EEF2FF" stroke="#818CF8" strokeWidth={3} />
+          <rect x={-265} y={-178} width={530} height={224} rx={24} fill="#EEF2FF" stroke="#818CF8" strokeWidth={3} />
           {/* Clean Human Head & Glowing Memory Brain Silhouette */}
           <g transform="translate(0, -68)" stroke={INK} strokeWidth={4} strokeLinejoin="round">
             <circle cx={0} cy={-10} r={74} fill="#FED7AA" />
@@ -1051,10 +1180,17 @@ export const JellyAxolotlTeaserVisual: React.FC<JellyVisualProps> = (props) => {
     // Beat 56: Immortal Jellyfish (Erase all to restart) VS Mystery Axolotl (Keep self, regrow parts!)
     return (
       <g id="jelly-visual-axolotl-teaser-step0">
-        {/* Left: Immortal Jellyfish */}
+        {/* Left: Immortal Jellyfish (lifted + scaled + clipPath strictly above title!) */}
         <g transform={`translate(545, 480) scale(${pop.toFixed(3)})`}>
+          <defs>
+            <clipPath id="clip-jelly-teaser-s0-left">
+              <rect x={-312} y={-212} width={624} height={298} rx={33} />
+            </clipPath>
+          </defs>
           <rect x={-315} y={-215} width={630} height={430} rx={36} fill="#0F172A" stroke="#38BDF8" strokeWidth={5} />
-          <CuteImmortalJelly x={0} y={-24} scale={1.12} frame={frame} pose="front_float" accessory="star_halo" />
+          <g clipPath="url(#clip-jelly-teaser-s0-left)">
+            <CuteImmortalJelly x={0} y={-68} scale={0.84} frame={frame} pose="front_float" accessory="star_halo" />
+          </g>
           <text x={0} y={122} textAnchor="middle" fill="#38BDF8" fontSize={30} fontWeight={900} fontFamily={FONT}>
             SỨA BẤT TỬ
           </text>
@@ -1071,10 +1207,17 @@ export const JellyAxolotlTeaserVisual: React.FC<JellyVisualProps> = (props) => {
           </text>
         </g>
 
-        {/* Right: Mystery Glowing Pink Axolotl */}
+        {/* Right: Mystery Glowing Pink Axolotl (centered + clipPath inside card!) */}
         <g transform={`translate(1375, 480) scale(${pop.toFixed(3)})`}>
+          <defs>
+            <clipPath id="clip-jelly-teaser-s0-right">
+              <rect x={-312} y={-212} width={624} height={298} rx={33} />
+            </clipPath>
+          </defs>
           <rect x={-315} y={-215} width={630} height={430} rx={36} fill="#0F172A" stroke="#F472B6" strokeWidth={5} />
-          <AxolotlSilhouetteHero x={0} y={-24} scale={0.95} frame={frame} variant="silhouette" />
+          <g clipPath="url(#clip-jelly-teaser-s0-right)">
+            <AxolotlSilhouetteHero x={24} y={-40} scale={0.92} frame={frame} variant="silhouette" />
+          </g>
           <text x={0} y={122} textAnchor="middle" fill="#F472B6" fontSize={30} fontWeight={900} fontFamily={FONT}>
             KỲ GIÔNG AXOLOTL
           </text>
