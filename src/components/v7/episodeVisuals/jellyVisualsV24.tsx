@@ -134,17 +134,17 @@ export const JellyTinyScaleVisual: React.FC<JellyVisualProps> = (props) => {
           <circle cx={0} cy={0} r={202} fill="#0F172A" stroke="#0284C7" strokeWidth={8} />
           <circle cx={0} cy={0} r={184} fill="#082F49" stroke="#38BDF8" strokeWidth={3} />
           <g clipPath="url(#clip-jelly-tiny-s0-lens)">
-            <CuteImmortalJelly x={0} y={26} scale={0.78} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
+            <CuteImmortalJelly x={0} y={32} scale={0.75} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
           </g>
-          {/* Precision 4.5 mm Ruler ABOVE Bell Crown inside Dark Pill (0% tentacle overlap!) */}
-          <g id="jelly-b03-top-ruler" transform="translate(0, -116)">
-            <rect x={-72} y={-44} width={144} height={36} rx={18} fill="#0F172A" stroke="#FACC15" strokeWidth={3} />
-            <text x={0} y={-18} textAnchor="middle" fill="#FEF08A" fontSize={23} fontWeight={900} fontFamily={FONT}>
+          {/* Precision 4.5 mm Ruler ABOVE Bell Crown inside Dark Pill (0% tentacle overlap & wide gap above star_halo!) */}
+          <g id="jelly-b03-top-ruler" transform="translate(0, -120)">
+            <rect x={-72} y={-42} width={144} height={36} rx={18} fill="#0F172A" stroke="#FACC15" strokeWidth={3} />
+            <text x={0} y={-16} textAnchor="middle" fill="#FEF08A" fontSize={23} fontWeight={900} fontFamily={FONT}>
               ~4,5 MM
             </text>
-            <line x1={-60} y1={4} x2={60} y2={4} stroke="#FACC15" strokeWidth={4} />
-            <line x1={-60} y1={-4} x2={-60} y2={12} stroke="#FACC15" strokeWidth={4} />
-            <line x1={60} y1={-4} x2={60} y2={12} stroke="#FACC15" strokeWidth={4} />
+            <line x1={-60} y1={2} x2={60} y2={2} stroke="#FACC15" strokeWidth={4} />
+            <line x1={-60} y1={-6} x2={-60} y2={10} stroke="#FACC15" strokeWidth={4} />
+            <line x1={60} y1={-6} x2={60} y2={10} stroke="#FACC15" strokeWidth={4} />
           </g>
         </g>
 
@@ -1076,7 +1076,7 @@ export const JellyHumanLimitVisual: React.FC<JellyVisualProps> = (props) => {
           <rect x={-315} y={-215} width={630} height={430} rx={36} fill="#FFFFFF" stroke="#0284C7" strokeWidth={5} />
           <rect x={-265} y={-178} width={530} height={224} rx={24} fill="#0F172A" />
           <g clipPath="url(#clip-jelly-human-s0-left)">
-            <CuteImmortalJelly x={0} y={-80} scale={0.63} frame={frame} pose="front_float" accessory="star_halo" />
+            <CuteImmortalJelly x={0} y={-70} scale={0.56} frame={frame} pose="front_float" accessory="star_halo" />
           </g>
           <text x={0} y={92} textAnchor="middle" fill="#0369A1" fontSize={30} fontWeight={900} fontFamily={FONT}>
             SỨA BẤT TỬ

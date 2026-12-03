@@ -26,13 +26,14 @@ function computeSafePillWidth(text: string, fontSize: number, minW = 240, padEac
   return Math.max(minW, Math.ceil(est) + padEachSide * 2);
 }
 
-function estimateTightTextWidth(text: string, fontSize: number): number {
+function estimateBoldTextWidth(text: string, fontSize: number): number {
   return Array.from(text).reduce((acc, ch) => {
-    if ("I1l .,:;-•!✓✕➔()~<>".includes(ch)) return acc + fontSize * 0.34;
+    if (ch === " ") return acc + fontSize * 0.28;
+    if ("iíìỉĩịI1l.,:;-•!✓✕➔()~<>".includes(ch)) return acc + fontSize * 0.36;
     if (ch === ch.toUpperCase() && ch !== ch.toLowerCase()) {
-      return acc + fontSize * ("MWÔƠƯĂÂĐGHNQO".includes(ch) ? 0.78 : 0.68);
+      return acc + fontSize * ("MWÔƠƯĂÂĐGHNQO&".includes(ch) ? 0.82 : 0.72);
     }
-    return acc + fontSize * 0.56;
+    return acc + fontSize * 0.60;
   }, 0);
 }
 
@@ -65,10 +66,11 @@ const SafePill: React.FC<{
   leadingIcon,
   id,
 }) => {
-  const iconReserve = leadingIcon ? 36 : 0;
+  const iconReserve = leadingIcon === "comment" ? 64 : leadingIcon ? 56 : 0;
   const w = computeSafePillWidth(text, fontSize, minWidth, padEachSide) + iconReserve;
-  const textX = leadingIcon ? 16 : 0;
-  const iconX = leadingIcon ? Math.round(textX - estimateTightTextWidth(text, fontSize) / 2 - 24) : 0;
+  const textX = leadingIcon === "comment" ? 24 : leadingIcon ? 22 : 0;
+  const iconGap = leadingIcon === "comment" ? 36 : 30;
+  const iconX = leadingIcon ? Math.round(textX - estimateBoldTextWidth(text, fontSize) / 2 - iconGap) : 0;
   return (
     <g id={id} data-leading-icon={leadingIcon} transform={`translate(${cx}, ${cy})`}>
       <rect x={-w / 2} y={-height / 2} width={w} height={height} rx={height / 2} fill={fill} stroke={stroke} strokeWidth={3.8} />
@@ -219,7 +221,7 @@ export const JellyV24ExplainerKit: React.FC<{
           <circle cx={220} cy={-124} r={32} fill="#BAE6FD" stroke="#0284C7" strokeWidth={4} />
           <path d="M 220,-142 L 220,-106 M 202,-124 L 238,-124 M 208,-136 L 232,-112 M 232,-136 L 208,-112" stroke="#0369A1" strokeWidth={3.2} />
           <g clipPath="url(#clip-jelly-b34-right)">
-            <CuteImmortalJelly x={-16} y={-82} scale={0.68} frame={frame} pose="front_float" emotion="proud" accessory="star_halo" />
+            <CuteImmortalJelly x={-16} y={-70} scale={0.60} frame={frame} pose="front_float" emotion="proud" accessory="star_halo" />
           </g>
           <text x={0} y={102} textAnchor="middle" fill="#0369A1" fontSize={30} fontWeight={900} fontFamily={FONT}>
             BIỂN ÔN ĐỚI MÁT
@@ -266,12 +268,12 @@ export const JellyV24ExplainerKit: React.FC<{
           <rect x={-230} y={-230} width={460} height={455} rx={36} fill="#ECFDF5" stroke="#059669" strokeWidth={6} />
           <rect x={-194} y={-192} width={388} height={222} rx={24} fill="#0F172A" stroke="#38BDF8" strokeWidth={4} />
           <g clipPath="url(#clip-jelly-b36-jelly)">
-            <CuteImmortalJelly x={0} y={-88} scale={1.04} frame={frame} pose="baby_medusa" emotion="happy" accessory="star_halo" />
+            <CuteImmortalJelly x={0} y={-74} scale={0.90} frame={frame} pose="baby_medusa" emotion="happy" accessory="star_halo" />
           </g>
           <text x={0} y={84} textAnchor="middle" fill="#047857" fontSize={30} fontWeight={900} fontFamily={FONT}>
             SỨA BẤT TỬ
           </text>
-          <SafePill cx={0} cy={150} leadingIcon="rewind" text="Tua ngược thành em bé ✓" fontSize={21} height={54} fill="#065F46" stroke="#34D399" textColor="#ECFDF5" minWidth={340} padEachSide={24} />
+          <SafePill cx={0} cy={150} leadingIcon="rewind" text="Tua ngược thành em bé ✓" fontSize={21} height={54} fill="#065F46" stroke="#34D399" textColor="#ECFDF5" minWidth={360} padEachSide={26} />
         </g>
       </g>
     );
@@ -397,7 +399,7 @@ export const JellyV24ExplainerKit: React.FC<{
           <rect x={-232} y={-235} width={464} height={470} rx={36} fill="#FFFFFF" stroke="#6366F1" strokeWidth={5} />
           <rect x={-194} y={-196} width={388} height={240} rx={24} fill="#0F172A" />
           <g clipPath="url(#clip-jelly-b38-jelly)">
-            <CuteImmortalJelly x={0} y={-92} scale={0.70} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
+            <CuteImmortalJelly x={0} y={-80} scale={0.61} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
           </g>
           <text x={0} y={96} textAnchor="middle" fill="#4338CA" fontSize={30} fontWeight={900} fontFamily={FONT}>
             SỨA BẤT TỬ
@@ -434,17 +436,17 @@ export const JellyV24ExplainerKit: React.FC<{
               <polygon points="2,104 26,86 26,122" fill="#FACC15" stroke="none" />
             </g>
 
-            {/* Right Pan: Tiny Fragile 4.5 mm Body (lifted + scaled + clipped strictly above pan rim!) */}
+            {/* Right Pan: Tiny Fragile 4.5 mm Body (strictly below yellow beam & strictly above pan rim!) */}
             <g transform="translate(410, 0)">
               <defs>
                 <clipPath id="clip-jelly-b43-right-pan">
-                  <rect x={-110} y={-24} width={220} height={179} />
+                  <rect x={-110} y={6} width={220} height={149} />
                 </clipPath>
               </defs>
               <line x1={0} y1={0} x2={-78} y2={155} stroke="#FDA4AF" strokeWidth={3.5} />
               <line x1={0} y1={0} x2={78} y2={155} stroke="#FDA4AF" strokeWidth={3.5} />
               <g clipPath="url(#clip-jelly-b43-right-pan)">
-                <CuteImmortalJelly x={0} y={62} scale={0.50} frame={frame} pose="front_float" accessory="star_halo" hideEmotionBadge={true} />
+                <CuteImmortalJelly x={0} y={75} scale={0.44} frame={frame} pose="front_float" accessory="star_halo" hideEmotionBadge={true} />
               </g>
               <path d="M -110,155 Q 0,192 110,155 Z" fill="#E11D48" stroke="#FDA4AF" strokeWidth={4} />
             </g>
