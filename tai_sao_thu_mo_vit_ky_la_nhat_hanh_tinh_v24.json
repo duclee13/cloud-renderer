@@ -1022,8 +1022,8 @@
     },
     {
       "id": "b36",
-      "text": "Tạo hóa quá ưu ái tôi: mỏ dò điện 3D, cựa độc kháng Morphine, đẻ trứng, sữa kháng khuẩn và phát sáng dưới tia cực tím!",
-      "ttsText": "Tạo hóa quá ưu ái tôi: mỏ dò điện ba chiều, cựa độc kháng Mô Phin, đẻ trứng, sữa kháng khuẩn và phát sáng dưới tia cực tím!",
+      "text": "Tạo hóa quá chiều chuộng tôi: mỏ dò điện 3D, cựa độc kháng Morphine, đẻ trứng, sữa kháng khuẩn và phát sáng dưới tia cực tím!",
+      "ttsText": "Tạo hóa quá chiều chuộng tôi: mỏ dò điện ba chiều, cựa độc kháng Mô Phin, đẻ trứng, sữa kháng khuẩn và phát sáng dưới tia cực tím!",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "SKY_BLUE",
       "customVisual": "PLATY_POWER_GRID",
@@ -1403,7 +1403,7 @@
     {
       "id": "b49",
       "text": "Làm sao hắn làm được vậy? Hắn bật chế độ chuyển hóa đường Fructose để nuôi tim và não không cần oxy — chiêu thức vốn chỉ có ở thực vật!",
-      "ttsText": "Làm sao hắn làm được vậy? Hắn bật chế độ chuyển hóa đường phờ rút tô để nuôi tim và não không cần ô xy, chiêu thức vốn chỉ có ở thực vật!",
+      "ttsText": "Làm sao hắn làm được vậy? Hắn bật chế độ chuyển hóa đường phờ rúc tô để nuôi tim và não không cần ô xy, chiêu thức vốn chỉ có ở thực vật!",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "MINT_FRESH",
       "customVisual": "PLATY_MOLE_RAT_TEASER",
@@ -1606,8 +1606,8 @@
     },
     {
       "id": "b56",
-      "text": "Hẹn gặp lại bạn trong hành trình xuống lòng đất Đông Phi cùng Chuột chũi trụi lông ở Tập 6. Tạm biệt và hẹn gặp lại!",
-      "ttsText": "Hẹn gặp lại bạn trong hành trình xuống lòng đất Đông Phi cùng Chuột chũi trụi lông ở Tập sáu. Tạm biệt và hẹn gặp lại!",
+      "text": "Hẹn gặp lại bạn ở Tập 6, trong hành trình khám phá lòng đất Đông Phi. Tạm biệt và hẹn gặp lại!",
+      "ttsText": "Hẹn gặp lại bạn ở Tập sáu, trong hành trình khám phá lòng đất Đông Phi. Tạm biệt và hẹn gặp lại!",
       "stageType": "AUSSIE_CREEK_STAGE",
       "creekEnv": "UV_NIGHT_LAB",
       "creekDetail": "PLATY_CREEK_B56_UV_OUTRO",

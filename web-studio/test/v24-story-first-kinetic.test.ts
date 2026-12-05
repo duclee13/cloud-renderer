@@ -2175,9 +2175,9 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
     assert.ok(!svgNoAcc.includes('id="animal-accessory-eucalyptus_leaf_badge"'), `Non-protagonist CutePlatypus(${pose}) must not render eucalyptus_leaf_badge`);
   }
 
-  // 3. Subtitle display normalizer cleanly maps Ep16 scientific terms (including updated phờ rút tô!)
+  // 3. Subtitle display normalizer cleanly maps Ep16 scientific terms (including updated phờ rúc tô!)
   assert.equal(
-    normalizeSubtitleDisplayText("Gioóc So, Mô Phin, Xi Ét Ai Rô, Sơ Li Tem Pồ, Niu Sao Uên, phờ rút tô và đèn U Vê."),
+    normalizeSubtitleDisplayText("Gioóc So, Mô Phin, Xi Ét Ai Rô, Sơ Li Tem Pồ, Niu Sao Uên, phờ rúc tô và đèn U Vê."),
     "George Shaw, Morphine, CSIRO, Shirley Temple, New South Wales, Fructose và đèn UV."
   );
 
@@ -2296,7 +2296,12 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
         assert.ok(svg.includes('id="platy-b29-grounded-drought"'), "Beat 29 grounds platypus right in shrinking puddle");
       }
       if (beat.id === "b32") {
-        assert.ok(svg.includes('id="platy-b32-grounded-shelter"'), "Beat 32 grounds curled platypus on dry mud bank");
+        assert.ok(
+          svg.includes('id="platy-b32-grounded-shelter"') &&
+            svg.includes('data-bank-zone="left-dry-bank"') &&
+            svg.includes("translate(445.0, 656.0)"),
+          "Beat 32 grounds curled platypus on left dry cracked mud bank beside the blue puddle"
+        );
       }
     } else {
       prevBeatPose = null;
@@ -2364,7 +2369,27 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
   assert.ok(ep.beats[17].ttsText.includes("pờ rô tê in"), "Beat 18 ttsText uses pờ rô tê in");
   assert.ok(ep.beats[18].ttsText.includes("pờ rô tê in"), "Beat 19 ttsText uses pờ rô tê in");
   assert.ok(ep.beats[26].ttsText.includes("tia U Vê, giúp tôi"), "Beat 27 ttsText adds pause comma after tia U Vê,");
-  assert.ok(ep.beats[48].ttsText.includes("phờ rút tô"), "Beat 49 ttsText uses phờ rút tô");
+  assert.ok(
+    ep.beats[35].text.includes("Tạo hóa quá chiều chuộng tôi:") &&
+      ep.beats[35].ttsText.includes("Tạo hóa quá chiều chuộng tôi:"),
+    "Beat 36 uses chiều chuộng in both text and ttsText"
+  );
+  assert.ok(
+    ep.beats[48].text.includes("đường Fructose") &&
+      ep.beats[48].ttsText.includes("đường phờ rúc tô") &&
+      !ep.beats[48].ttsText.includes("đường đường"),
+    "Beat 49 uses đường phờ rúc tô in ttsText without duplicate words while preserving đường Fructose in text"
+  );
+  assert.equal(
+    ep.beats[55].text,
+    "Hẹn gặp lại bạn ở Tập 6, trong hành trình khám phá lòng đất Đông Phi. Tạm biệt và hẹn gặp lại!",
+    "Beat 56 text uses clean outro wording"
+  );
+  assert.equal(
+    ep.beats[55].ttsText,
+    "Hẹn gặp lại bạn ở Tập sáu, trong hành trình khám phá lòng đất Đông Phi. Tạm biệt và hẹn gặp lại!",
+    "Beat 56 ttsText uses clean Vietnamese outro wording"
+  );
 
   assert.equal(creekStageCount, 27, "Ep16 must have 27 AUSSIE_CREEK_STAGE beats");
   assert.equal(fullBleedVisualCount, 29, "Ep16 must have 29 full-bleed PLATY_* science visual beats");

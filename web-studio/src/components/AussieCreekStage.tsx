@@ -440,9 +440,9 @@ export const AussieCreekStage: React.FC<AussieCreekStageProps> = React.memo(
           </g>
         )}
 
-        {/* BEAT 32: DROUGHT_BASIN curled tightly on the cracked mud bank right beside the puddle under smoky ash */}
+        {/* BEAT 32: DROUGHT_BASIN curled tightly on the left dry cracked mud bank beside the puddle (x=445, strictly left of puddle x=620..1300!) */}
         {detail === "PLATY_CREEK_B32_BUSHFIRE_SHELTER" && (
-          <g id="platy-b32-grounded-shelter">
+          <g id="platy-b32-grounded-shelter" data-bank-zone="left-dry-bank">
             {/* Subtle warm drifting bushfire ash particles (0 blur!) */}
             <g fill="#FDBA74" opacity={0.42} stroke="none">
               {[320, 560, 780, 1140, 1380, 1610].map((ax, i) => (
@@ -454,9 +454,9 @@ export const AussieCreekStage: React.FC<AussieCreekStageProps> = React.memo(
                 />
               ))}
             </g>
-            {/* Grounded dry mud bank shadow beneath curled platypus */}
-            <ellipse cx={952} cy={776} rx={172} ry={22} fill="#0F172A" opacity={0.72} stroke="none" />
-            <CutePlatypus x={960} y={658} scale={1.64} frame={frame} pose="burrow_curl" emotion="scared" accessory="eucalyptus_leaf_badge" />
+            {/* Grounded dry mud bank shadow beneath curled platypus (x in [276, 600], clear of blue puddle!) */}
+            <ellipse cx={438} cy={774} rx={162} ry={20} fill="#0F172A" opacity={0.74} stroke="none" />
+            <CutePlatypus x={445} y={656} scale={1.64} frame={frame} pose="burrow_curl" emotion="scared" accessory="eucalyptus_leaf_badge" />
           </g>
         )}
 
