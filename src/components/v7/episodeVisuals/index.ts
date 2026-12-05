@@ -40,6 +40,16 @@ import {
   JellyAxolotlTeaserVisual,
 } from './jellyVisualsV24';
 import {
+  AxoRegrowMapVisual,
+  AxoScarVsBlastemaVisual,
+  AxoMacrophageSwitchVisual,
+  AxoGenome32bVisual,
+  AxoWildVsPetVisual,
+  AxoXochimilcoCrashVisual,
+  AxoJellyVsAxoVisual,
+  AxoPlatypusTeaserVisual,
+} from './axolotlVisualsV24';
+import {
   GumIngredientsSplitVisual,
   EsophagusSlideVisual,
   StomachAcidDissolveVisual,
@@ -532,4 +542,14 @@ export const EPISODE_VISUAL_REGISTRY: Record<string, React.FC<EpisodeVisualProps
   JELLY_NO_BRAIN_PARADOX: JellyNoBrainParadoxVisual,
   JELLY_HUMAN_LIMIT: JellyHumanLimitVisual,
   JELLY_AXOLOTL_TEASER: JellyAxolotlTeaserVisual,
+
+  // Episode 15 V24.0 Cinematic Animal POV (8 Full-Bleed Science Visuals: Axolotl Scar-Free Regeneration)
+  AXO_REGROW_MAP: AxoRegrowMapVisual,
+  AXO_SCAR_VS_BLASTEMA: AxoScarVsBlastemaVisual,
+  AXO_MACROPHAGE_SWITCH: AxoMacrophageSwitchVisual,
+  AXO_GENOME_32B: AxoGenome32bVisual,
+  AXO_WILD_VS_PET: AxoWildVsPetVisual,
+  AXO_XOCHIMILCO_CRASH: AxoXochimilcoCrashVisual,
+  AXO_JELLY_VS_AXO: AxoJellyVsAxoVisual,
+  AXO_PLATYPUS_TEASER: AxoPlatypusTeaserVisual,
 };

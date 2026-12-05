@@ -37,12 +37,14 @@ import {
   CuteTardigrade,
   CuteMantisShrimp,
   CuteImmortalJelly,
+  CuteAxolotl,
   type AnimalAccessoryType,
   type AnimalAgeVariant,
   type WoodFrogFreezeState,
   type TardigradeTunState,
   type CuteMantisPose,
   type CuteJellyPose,
+  type CuteAxolotlPose,
 } from "../src/components/AnimalSpriteKit";
 import {
   UniversalAutoStage,
@@ -1857,4 +1859,258 @@ test("V24 #11: Episode 14 Immortal Jellyfish (62 beats ANIMAL_POV, 7-pose CuteIm
   const registered = validatorMod.loadRegisteredCustomVisuals();
   const report = validatorMod.validateEpisodeData(rawJson, registered);
   assert.equal(report.errors.length, 0, `Ep14 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
+});
+
+test("V24 #12: Episode 15 Axolotl (62 beats ANIMAL_POV, 7-pose CuteAxolotl + wild_brown, 6-env XochimilcoLakeStage, 8 Full-Bleed Science Visuals, 5-species crossover, Ep16 Platypus Teaser, strict clipPath & 0 emojis)", async () => {
+  // 1. Static zero-blur/forbidden SVG & zero-emoji audit on all new Episode 15 source files
+  const FORBIDDEN_EMOJIS = /[⏪💬🔒🛡️🧬⏸]/u;
+  for (const rel of [
+    "../src/components/AxolotlSpriteKit.tsx",
+    "../src/components/XochimilcoLakeStage.tsx",
+    "../src/components/v7/AxolotlV24ExplainerKit.tsx",
+    "../src/components/v7/episodeVisuals/axolotlVisualsV24.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(__dirname, rel), "utf8");
+    assertZeroForbiddenSvg(src, rel);
+    assert.ok(!FORBIDDEN_EMOJIS.test(src), `${rel} must contain 0 forbidden color/unicode emojis`);
+  }
+
+  // 2. CuteAxolotl renders ALL 7 distinct poses + both pink & wild_brown morphs + exclusive lotus_leaf_cap + strokeWidth=3.5 with 0 blur
+  const allAxoPoses: readonly CuteAxolotlPose[] = [
+    "smile_float",
+    "closeup_smile",
+    "swim_side",
+    "vacuum_gulp",
+    "injured_calm",
+    "blastema_glow",
+    "top_down_swim",
+  ];
+  for (const pose of allAxoPoses) {
+    for (const colorMorph of ["pink", "wild_brown"] as const) {
+      const svg = renderToStaticMarkup(
+        React.createElement(
+          "svg",
+          { viewBox: "0 0 1920 1080" },
+          React.createElement(CuteAxolotl, {
+            x: 960,
+            y: 540,
+            frame: 24,
+            pose,
+            colorMorph,
+            accessory: colorMorph === "pink" ? "lotus_leaf_cap" : "none",
+          })
+        )
+      );
+      assert.ok(svg.includes(`data-pose="${pose}"`), `CuteAxolotl renders pose=${pose}`);
+      assert.ok(svg.includes(`data-morph="${colorMorph}"`), `CuteAxolotl renders colorMorph=${colorMorph}`);
+      assert.ok(svg.includes('stroke="#1E293B"'), "CuteAxolotl preserves #1E293B stroke");
+      assert.ok(svg.includes('stroke-width="3.5"'), "CuteAxolotl preserves strokeWidth=3.5");
+      if (colorMorph === "pink") {
+        assert.ok(svg.includes('id="animal-accessory-lotus_leaf_cap"'), `CuteAxolotl renders exclusive lotus_leaf_cap on pose=${pose}`);
+      } else {
+        assert.ok(!svg.includes('id="animal-accessory-lotus_leaf_cap"'), "Wild brown axolotl must not render lotus_leaf_cap when accessory=none");
+      }
+      assertZeroForbiddenSvg(svg, `CuteAxolotl(${pose},${colorMorph})`);
+    }
+  }
+
+  // 3. Subtitle display normalizer cleanly maps Axolotl / Mexico / Xochimilco
+  assert.equal(
+    normalizeSubtitleDisplayText("Tôi là Kỳ giông A Xô Lốt ở hồ cổ Xô Chi Min Cô tại Mê Hi Cô."),
+    "Tôi là Kỳ giông Axolotl ở hồ cổ Xochimilco tại Mexico."
+  );
+
+  // 4. Load & verify Episode 15 JSON (synced studio + root copies)
+  const epStudioPath = path.resolve(__dirname, "../episodes/tai_sao_ky_giong_axolotl_moc_lai_tim_nao_v24.json");
+  const epRootPath = path.resolve(__dirname, "../../tai_sao_ky_giong_axolotl_moc_lai_tim_nao_v24.json");
+  assert.ok(fs.existsSync(epStudioPath), "Missing web-studio/episodes/tai_sao_ky_giong_axolotl_moc_lai_tim_nao_v24.json");
+  assert.ok(fs.existsSync(epRootPath), "Missing synced root tai_sao_ky_giong_axolotl_moc_lai_tim_nao_v24.json");
+
+  const rawText = fs.readFileSync(epStudioPath, "utf8");
+  const rootText = fs.readFileSync(epRootPath, "utf8");
+  assert.equal(rawText, rootText, "Root copy and web-studio copy of Ep15 V24 JSON must stay synced");
+
+  const rawJson = JSON.parse(rawText);
+  const ep = sanitizeAndValidateEpisode(rawJson);
+
+  assert.equal(ep.storyMode, "ANIMAL_POV");
+  assert.equal(ep.bgmEnabled, true);
+  assert.equal(ep.sfxEnabled, true);
+  assert.equal(ep.beats.length, 62, "Ep15 must have exactly 62 beats");
+  assert.ok(!/\b\d{2}:\d{2}\b/.test(rawText), "Ep15 JSON must contain 0 digital clock timestamps (HH:MM)");
+
+  const expectedAxoVisuals = new Set([
+    "AXO_REGROW_MAP",
+    "AXO_SCAR_VS_BLASTEMA",
+    "AXO_MACROPHAGE_SWITCH",
+    "AXO_GENOME_32B",
+    "AXO_WILD_VS_PET",
+    "AXO_XOCHIMILCO_CRASH",
+    "AXO_JELLY_VS_AXO",
+    "AXO_PLATYPUS_TEASER",
+  ]);
+  const seenVisuals = new Set<string>();
+  const seenEnvs = new Set<string>();
+  const seenFramings = new Set<string>();
+  let lakeStageCount = 0;
+  let explainerKitCount = 0;
+  let fullBleedVisualCount = 0;
+
+  for (const beat of ep.beats) {
+    assert.notEqual(beat.stageType, "HOST_EXPLAIN_OVERLAY", `${beat.id} must not use HOST_EXPLAIN_OVERLAY`);
+    assert.equal(beat.chapterBanner, undefined, `${beat.id} must hide HỒI X banner`);
+    assert.ok(beat.kineticHeadline && beat.kineticHeadline.text.length <= 26, `${beat.id} headline "${beat.kineticHeadline?.text}" must be concise`);
+    if (beat.timeBadge) {
+      assert.ok(beat.timeBadge.length <= 16, `${beat.id} timeBadge "${beat.timeBadge}" must be <= 16 chars`);
+    }
+    assert.ok(beat.cameraFraming, `${beat.id} specifies cameraFraming`);
+    seenFramings.add(beat.cameraFraming!);
+    assert.ok(!/[0-9zZ—]/.test(beat.ttsText), `${beat.id} ttsText must be pure Vietnamese without digits, z/Z, or em-dash: ${beat.ttsText}`);
+    assert.equal(beat.transitionIn, "CUT", `${beat.id} uses 0-frame CUT`);
+    assert.equal(beat.transitionFrames, 0, `${beat.id} transitionFrames === 0`);
+
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(UniversalAutoStage, {
+          spec: beat,
+          frame: 30,
+          localFrame: 30,
+          durationFrames: 180,
+          u: 0.25,
+          fps: 45,
+        })
+      )
+    );
+    assert.ok(svg.includes('id="layer-kinetic-headline"'), `${beat.id} renders KineticHeadlineLayer`);
+    assertZeroForbiddenSvg(svg, `Ep15 ${beat.id}`);
+    assert.ok(!FORBIDDEN_EMOJIS.test(svg), `Ep15 ${beat.id} rendered SVG must contain 0 forbidden emojis`);
+
+    if (beat.stageType === "XOCHIMILCO_LAKE_STAGE") {
+      lakeStageCount++;
+      assert.ok(beat.lakeEnv, `${beat.id} specifies lakeEnv`);
+      seenEnvs.add(beat.lakeEnv!);
+      assert.ok(svg.includes('id="stage-xochimilco-lake"'), `${beat.id} renders XochimilcoLakeStage`);
+      assert.ok(svg.includes(`data-camera-framing="${beat.cameraFraming}"`), `${beat.id} wires cameraFraming into XochimilcoLakeStage`);
+      // Exclusive lotus_leaf_cap rule on wild peer scenes (b28: 0 protagonist, b44: exactly 1 protagonist!)
+      if (beat.id === "b28") {
+        const capCount = (svg.match(/id="animal-accessory-lotus_leaf_cap"/g) || []).length;
+        assert.equal(capCount, 0, "Beat 28 wild brown axolotls must NOT wear lotus_leaf_cap");
+      }
+      if (beat.id === "b44") {
+        const capCount = (svg.match(/id="animal-accessory-lotus_leaf_cap"/g) || []).length;
+        assert.equal(capCount, 1, "Beat 44 must render lotus_leaf_cap ONLY on protagonist (wild peers accessory='none')");
+      }
+    } else if (beat.customVisual) {
+      fullBleedVisualCount++;
+      assert.ok(expectedAxoVisuals.has(beat.customVisual), `${beat.id} uses expected AXO_* visual`);
+      assert.ok(beat.customVisual in EPISODE_VISUAL_REGISTRY, `${beat.id} visual registered in EPISODE_VISUAL_REGISTRY`);
+      seenVisuals.add(beat.customVisual);
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on AXO_* visual`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      if (beat.id === "b23") {
+        const capCount = (svg.match(/id="animal-accessory-lotus_leaf_cap"/g) || []).length;
+        assert.equal(capCount, 1, "Beat 23 wild brown comparison keeps lotus_leaf_cap ONLY on pink protagonist");
+        assert.ok(svg.includes('id="clip-axo-wild-s0-pink"') && svg.includes('id="clip-axo-wild-s0-brown"'), "Beat 23 wraps both morphs in clipPath");
+      }
+      if (beat.id === "b34") {
+        assert.ok(svg.includes('id="clip-axo-b34-jelly"') && svg.includes('id="clip-axo-b34-axo"'), "Beat 34 wraps Ep14 Jelly & Ep15 Axolotl in clipPath");
+      }
+      if (beat.id === "b52") {
+        assert.ok(svg.includes('id="v24-platypus-silhouette-teaser"') && svg.includes('id="v24-axo-b52-ep16-badge"'), "Beat 52 renders UV Platypus silhouette + Ep16 circular badge");
+      }
+    } else {
+      explainerKitCount++;
+      assert.equal(beat.stageType, "CLEAN_EXPLAINER");
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} renders CleanExplainerStage`);
+      assert.ok(svg.includes("v24-axo-explain-"), `${beat.id} renders AxolotlV24ExplainerKit (never empty!)`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon on AxolotlV24ExplainerKit`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      if (beat.id === "b30") {
+        const capCount = (svg.match(/id="animal-accessory-lotus_leaf_cap"/g) || []).length;
+        assert.equal(capCount, 0, "Beat 30 general lifespan comparison uses accessory='none' on both axolotls");
+      }
+      if (beat.id === "b38") {
+        assert.ok(
+          svg.includes('id="clip-axo-b38-frog"') &&
+            svg.includes('id="clip-axo-b38-tardi"') &&
+            svg.includes('id="clip-axo-b38-mantis"') &&
+            svg.includes('id="clip-axo-b38-jelly"') &&
+            svg.includes('id="clip-axo-b38-axo"'),
+          "Beat 38 5-species crossover clips all 5 GÓC creatures inside circles"
+        );
+      }
+      if (beat.id === "b39") {
+        assert.ok(
+          svg.includes('id="animal-cute-mantis-shrimp-punch"') &&
+            svg.includes('id="animal-cute-immortal-jelly-front_float"') &&
+            svg.includes('id="animal-cute-axolotl-blastema_glow"'),
+          "Beat 39 crosses over Mantis Shrimp, Immortal Jellyfish & Axolotl"
+        );
+      }
+      if (beat.id === "b53") {
+        assert.ok(svg.includes('id="v24-axo-b53-hoac-badge"') && svg.includes("HOẶC") && !svg.includes(">OR<"), "Beat 53 displays Vietnamese HOẶC instead of OR");
+      }
+      if (beat.id === "b57" || beat.id === "b59") {
+        assert.ok(svg.includes('data-leading-icon="comment"'), `${beat.id} renders pure flat vector comment icon instead of emoji`);
+      }
+      if (beat.id === "b49" || beat.id === "b50" || beat.id === "b51" || beat.id === "b53" || beat.id === "b54" || beat.id === "b57" || beat.id === "b61" || beat.id === "b62") {
+        assert.ok(svg.includes('id="v24-platypus-silhouette-teaser"'), `${beat.id} renders UV-glowing Platypus teaser`);
+      }
+    }
+  }
+
+  // Verify subtitle scientific spelling vs phonetic ttsText separation
+  assert.ok(ep.beats[1].text.includes("Axolotl") && ep.beats[1].ttsText.includes("A Xô Lốt"), "Beat 2 separates Axolotl (text) vs A Xô Lốt (ttsText)");
+  assert.ok(
+    ep.beats[23].text.includes("Xochimilco") &&
+      ep.beats[23].text.includes("Mexico") &&
+      ep.beats[23].ttsText.includes("Xô Chi Min Cô") &&
+      ep.beats[23].ttsText.includes("Mê Hi Cô"),
+    "Beat 24 separates Xochimilco/Mexico (text) vs Xô Chi Min Cô/Mê Hi Cô (ttsText)"
+  );
+
+  assert.equal(lakeStageCount, 21, "Ep15 must have 21 XOCHIMILCO_LAKE_STAGE beats");
+  assert.equal(explainerKitCount, 24, "Ep15 must have 24 AxolotlV24ExplainerKit CLEAN_EXPLAINER beats");
+  assert.equal(fullBleedVisualCount, 17, "Ep15 must have 17 full-bleed AXO_* science visual beats");
+  assert.equal(seenVisuals.size, 8, "All 8 AXO_* full-bleed science visuals are used");
+  assert.equal(seenEnvs.size, 6, "All 6 XochimilcoLakeStage environments are covered");
+  assert.equal(seenFramings.size, 7, "All 7 anti-monotony cameraFraming values are covered");
+
+  // 5. Verify Beat 29 & 43 SILENT + sfxCue="none", plus 0 pop/headline_pop on ALL EMOTIONAL/SILENT beats
+  for (const silentIdx of [28, 42]) {
+    assert.equal(ep.beats[silentIdx].bgmMood, "SILENT", `Beat ${silentIdx + 1} must use SILENT mood`);
+    assert.equal(ep.beats[silentIdx].sfxCue, "none", `Beat ${silentIdx + 1} must set sfxCue="none"`);
+  }
+  const timeline = ep.beats.map((b, idx) => ({
+    id: b.id,
+    startFrame: idx * 180,
+    durationFrames: 180,
+    stageType: b.stageType,
+    autoStageSpec: b,
+  }));
+  const sfxPlan = resolveAutoSfxPlan(timeline, 45, true, ep.storyMode);
+  for (const ev of sfxPlan) {
+    const beat = ep.beats[ev.beatIndex];
+    if (beat.bgmMood === "EMOTIONAL" || beat.bgmMood === "SILENT") {
+      assert.notEqual(ev.cueId, "pop", `${beat.id} (${beat.bgmMood}) must NEVER play pop`);
+      assert.notEqual(ev.cueId, "headline_pop", `${beat.id} (${beat.bgmMood}) must NEVER play headline_pop`);
+    }
+  }
+  const bgmSegs = resolveV24BgmSegments(timeline, 45, true);
+  for (const silentIdx of [28, 42]) {
+    const f = silentIdx * 180;
+    assert.ok(
+      bgmSegs.every((seg) => f < seg.startFrame || f >= seg.startFrame + seg.durationFrames),
+      `Beat ${silentIdx + 1} (SILENT) has zero active BGM`
+    );
+  }
+
+  // 6. Run validate_episode.mjs programmatic validation -> must achieve 0 critical errors!
+  const validatorMod = await import("../scripts/validate_episode.mjs");
+  const registered = validatorMod.loadRegisteredCustomVisuals();
+  const report = validatorMod.validateEpisodeData(rawJson, registered);
+  assert.equal(report.errors.length, 0, `Ep15 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
 });

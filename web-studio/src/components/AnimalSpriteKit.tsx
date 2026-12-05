@@ -2542,3 +2542,14 @@ export {
   type CuteJellyPose,
   type JellyAccessoryType,
 } from "./ImmortalJellySpriteKit";
+
+export {
+  CuteAxolotl,
+  PlatypusSilhouetteHero,
+  CuteTilapiaFish,
+  CuteOrdinarySalamander,
+  type CuteAxolotlProps,
+  type CuteAxolotlPose,
+  type AxolotlAccessoryType,
+  type AxolotlColorMorph,
+} from "./AxolotlSpriteKit";

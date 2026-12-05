@@ -41,6 +41,7 @@ import { ForestWinterStage } from "../ForestWinterStage";
 import { MossMicroStage } from "../MossMicroStage";
 import { CoralReefStage } from "../CoralReefStage";
 import { DeepPelagicStage } from "../DeepPelagicStage";
+import { XochimilcoLakeStage } from "../XochimilcoLakeStage";
 import { KineticHeadlineLayer } from "../KineticHeadlineLayer";
 import { OctopusV24ExplainerKit, isOctopusV24ExplainerMode } from "./OctopusV24ExplainerKit";
 import { FrogV24ExplainerKit, isFrogV24ExplainerMode } from "./FrogV24ExplainerKit";
@@ -59,6 +60,11 @@ import {
   isJellyV24ExplainerMode,
   shouldHideHorizonForJellyExplainer,
 } from "./JellyV24ExplainerKit";
+import {
+  AxolotlV24ExplainerKit,
+  isAxolotlV24ExplainerMode,
+  shouldHideHorizonForAxoExplainer,
+} from "./AxolotlV24ExplainerKit";
 import {
   FOREST_PARK_BACKDROP,
   OCEAN_UNDERWATER_BACKDROP,
@@ -2740,6 +2746,7 @@ export const UniversalAutoStage: React.FC<{
     effectiveStageType === "MOSS_MICRO_STAGE" ||
     effectiveStageType === "CORAL_REEF_STAGE" ||
     effectiveStageType === "DEEP_PELAGIC_STAGE" ||
+    effectiveStageType === "XOCHIMILCO_LAKE_STAGE" ||
     effectiveStageType === "BACKYARD_BALCONY_PET" ||
     effectiveStageType === "WATER_POND_OCEAN";
 
@@ -2762,7 +2769,8 @@ export const UniversalAutoStage: React.FC<{
         (spec.customVisual.startsWith("FROG_") ||
           spec.customVisual.startsWith("TARDI_") ||
           spec.customVisual.startsWith("MANTIS_") ||
-          spec.customVisual.startsWith("JELLY_"))
+          spec.customVisual.startsWith("JELLY_") ||
+          spec.customVisual.startsWith("AXO_"))
     );
     return (
       <g id={`universal-auto-stage-${spec.id}`} data-fullscreen-visual="true">
@@ -3580,6 +3588,18 @@ export const UniversalAutoStage: React.FC<{
             uid={spec.id}
           />
         )}
+        {effectiveStageType === "XOCHIMILCO_LAKE_STAGE" && (
+          <XochimilcoLakeStage
+            env={spec.lakeEnv}
+            detail={spec.lakeDetail}
+            cameraFraming={spec.cameraFraming}
+            timeOfDay={spec.timeOfDay}
+            frame={stageRenderFrame}
+            localFrame={localFrame}
+            durationFrames={durationFrames}
+            uid={spec.id}
+          />
+        )}
         {effectiveStageType === "OCEAN_UNDERWATER" && (
           <OCEAN_UNDERWATER_BACKDROP timeOfDay={spec.timeOfDay} frame={stageRenderFrame} uid={spec.id} />
         )}
@@ -3616,7 +3636,8 @@ export const UniversalAutoStage: React.FC<{
               hideHorizon={
                 shouldHideHorizonForTardiExplainer(spec.mossDetail) ||
                 shouldHideHorizonForMantisExplainer(spec.reefDetail) ||
-                shouldHideHorizonForJellyExplainer(spec.pelagicDetail)
+                shouldHideHorizonForJellyExplainer(spec.pelagicDetail) ||
+                shouldHideHorizonForAxoExplainer(spec.lakeDetail)
               }
             />
             {(isOctopusV24ExplainerMode(spec.oceanDetail) ||
@@ -3657,6 +3678,15 @@ export const UniversalAutoStage: React.FC<{
             {isJellyV24ExplainerMode(spec.pelagicDetail) && (
               <JellyV24ExplainerKit
                 mode={spec.pelagicDetail!}
+                cameraFraming={spec.cameraFraming}
+                frame={stageRenderFrame}
+                localFrame={localFrame}
+                durationFrames={durationFrames}
+              />
+            )}
+            {isAxolotlV24ExplainerMode(spec.lakeDetail) && (
+              <AxolotlV24ExplainerKit
+                mode={spec.lakeDetail!}
                 cameraFraming={spec.cameraFraming}
                 frame={stageRenderFrame}
                 localFrame={localFrame}

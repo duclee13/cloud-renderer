@@ -18,6 +18,7 @@ export type AutoStageType =
   | "MOSS_MICRO_STAGE"
   | "CORAL_REEF_STAGE"
   | "DEEP_PELAGIC_STAGE"
+  | "XOCHIMILCO_LAKE_STAGE"
   | "OCEAN_UNDERWATER"
   | "BACKYARD_BALCONY_PET"
   | "SCIENCE_LAB_ROOM"
@@ -546,6 +547,66 @@ export type PelagicDetailId =
   | "V24_JELLY_EXPLAIN_B61_SUGGEST_NEXT"
   | "V24_JELLY_EXPLAIN_B62_OUTRO_WAVE";
 
+/** V24.0 Tập 15: 6 môi trường hồ cổ Mexico đa chiều sâu cho bối cảnh XOCHIMILCO_LAKE_STAGE */
+export type LakeEnvId =
+  | "LAKE_SUNLIT"
+  | "CANAL_MURKY"
+  | "MICRO_CELL_LAB"
+  | "AZTEC_TWILIGHT"
+  | "AQUARIUM_TANK"
+  | "BIO_GLOW_NIGHT";
+
+/** V24.0 Tập 15: Chi tiết sân khấu XOCHIMILCO_LAKE_STAGE (21 cảnh) & CLEAN_EXPLAINER AxolotlV24ExplainerKit (24 cảnh) */
+export type LakeDetailId =
+  | "NONE"
+  // XOCHIMILCO_LAKE_STAGE continuous cinematic story scenes (21 beats)
+  | "AXO_LAKE_B01_CLOSEUP_SMILE"
+  | "AXO_LAKE_B02_SWIM_BABY"
+  | "AXO_LAKE_B03_TOP_GILLS"
+  | "AXO_LAKE_B06_FISH_BITE"
+  | "AXO_LAKE_B09_BLASTEMA_24H"
+  | "AXO_LAKE_B14_POSITION_MAP"
+  | "AXO_LAKE_B19_ETERNAL_BABY"
+  | "AXO_LAKE_B21_VACUUM_GULP"
+  | "AXO_LAKE_B22_AQUARIUM_STAR"
+  | "AXO_LAKE_B24_CHINAMPAS_DUSK"
+  | "AXO_LAKE_B28_INVASIVE_FISH"
+  | "AXO_LAKE_B29_SILENT_WATER"
+  | "AXO_LAKE_B31_CANAL_RESTORE"
+  | "AXO_LAKE_B33_LOTUS_HOPE"
+  | "AXO_LAKE_B40_TINY_TEACHER"
+  | "AXO_LAKE_B41_GENTLE_POWER"
+  | "AXO_LAKE_B43_WOUNDS_HEAL"
+  | "AXO_LAKE_B44_MORNING_SMILE"
+  | "AXO_LAKE_B45_LEAVE_MEXICO"
+  | "AXO_LAKE_B55_THANK_YOU"
+  | "AXO_LAKE_B56_DIVE_LOTUS"
+  // CLEAN_EXPLAINER AxolotlV24ExplainerKit scenes (24 beats)
+  | "V24_AXO_EXPLAIN_B13_HUMAN_MACROPHAGES"
+  | "V24_AXO_EXPLAIN_B17_HEART_REGROW"
+  | "V24_AXO_EXPLAIN_B18_SPINE_BRAIN"
+  | "V24_AXO_EXPLAIN_B20_SALAMANDER_VS_AXO"
+  | "V24_AXO_EXPLAIN_B30_LIFESPAN_5_VS_15"
+  | "V24_AXO_EXPLAIN_B32_GOOD_NEWS_2025"
+  | "V24_AXO_EXPLAIN_B36_WHY_HUMANS_CANT"
+  | "V24_AXO_EXPLAIN_B37_EVOLUTION_SCALE"
+  | "V24_AXO_EXPLAIN_B38_FIVE_POWERS"
+  | "V24_AXO_EXPLAIN_B39_THREE_MIRACLES"
+  | "V24_AXO_EXPLAIN_B42_WATER_DROP_SAVE"
+  | "V24_AXO_EXPLAIN_B47_THREE_PARTS_PUZZLE"
+  | "V24_AXO_EXPLAIN_B48_EGG_LAYING_MAMMAL"
+  | "V24_AXO_EXPLAIN_B49_VENOM_SPUR"
+  | "V24_AXO_EXPLAIN_B50_ELECTRO_HUNT"
+  | "V24_AXO_EXPLAIN_B51_UV_GLOW_PLATYPUS"
+  | "V24_AXO_EXPLAIN_B53_REGROW_OR_UV"
+  | "V24_AXO_EXPLAIN_B54_PROTECT_BOTH"
+  | "V24_AXO_EXPLAIN_B57_CHOOSE_COMMENT"
+  | "V24_AXO_EXPLAIN_B58_MOST_SHOCKING"
+  | "V24_AXO_EXPLAIN_B59_SUGGEST_NEXT"
+  | "V24_AXO_EXPLAIN_B60_LIKE_BUTTON"
+  | "V24_AXO_EXPLAIN_B61_SUBSCRIBE_GOC"
+  | "V24_AXO_EXPLAIN_B62_OUTRO_WAVE";
+
 /** V23.0: Chủ đề giao diện bảng nghiên cứu cho HOST_EXPLAIN_OVERLAY (mặc định LAB_WHITEBOARD) */
 export type HostBoardTheme = "LAB_WHITEBOARD" | "NATURE_FIELD_BOARD";
 
@@ -673,6 +734,10 @@ export interface AutoEpisodeBeat {
   pelagicEnv?: PelagicEnvId;
   /** V24.0 Tập 14: Chi tiết sân khấu DEEP_PELAGIC_STAGE & CLEAN_EXPLAINER (JellyV24ExplainerKit) */
   pelagicDetail?: PelagicDetailId;
+  /** V24.0 Tập 15: 6 môi trường hồ cổ Mexico cho XOCHIMILCO_LAKE_STAGE */
+  lakeEnv?: LakeEnvId;
+  /** V24.0 Tập 15: Chi tiết sân khấu XOCHIMILCO_LAKE_STAGE & CLEAN_EXPLAINER (AxolotlV24ExplainerKit) */
+  lakeDetail?: LakeDetailId;
   /** V24.0 Tập 14: Góc máy điện ảnh Anti-Monotony cho mỗi beat */
   cameraFraming?: CameraFramingId;
   /** V22.5: Chế độ Freeze-Frame Host giải thích (phủ màn trắng sữa 0.84 phẳng lên nền freezeStage) */
@@ -752,6 +817,7 @@ export const VALID_STAGE_TYPES: readonly AutoStageType[] = [
   "MOSS_MICRO_STAGE",
   "CORAL_REEF_STAGE",
   "DEEP_PELAGIC_STAGE",
+  "XOCHIMILCO_LAKE_STAGE",
   "OCEAN_UNDERWATER",
   "BACKYARD_BALCONY_PET",
   "SCIENCE_LAB_ROOM",
@@ -2080,6 +2146,80 @@ function sanitizePelagicDetailId(raw: unknown): PelagicDetailId | undefined {
     : undefined;
 }
 
+export const VALID_LAKE_ENVS: readonly LakeEnvId[] = [
+  "LAKE_SUNLIT",
+  "CANAL_MURKY",
+  "MICRO_CELL_LAB",
+  "AZTEC_TWILIGHT",
+  "AQUARIUM_TANK",
+  "BIO_GLOW_NIGHT",
+];
+
+const VALID_LAKE_DETAILS: readonly LakeDetailId[] = [
+  "NONE",
+  "AXO_LAKE_B01_CLOSEUP_SMILE",
+  "AXO_LAKE_B02_SWIM_BABY",
+  "AXO_LAKE_B03_TOP_GILLS",
+  "AXO_LAKE_B06_FISH_BITE",
+  "AXO_LAKE_B09_BLASTEMA_24H",
+  "AXO_LAKE_B14_POSITION_MAP",
+  "AXO_LAKE_B19_ETERNAL_BABY",
+  "AXO_LAKE_B21_VACUUM_GULP",
+  "AXO_LAKE_B22_AQUARIUM_STAR",
+  "AXO_LAKE_B24_CHINAMPAS_DUSK",
+  "AXO_LAKE_B28_INVASIVE_FISH",
+  "AXO_LAKE_B29_SILENT_WATER",
+  "AXO_LAKE_B31_CANAL_RESTORE",
+  "AXO_LAKE_B33_LOTUS_HOPE",
+  "AXO_LAKE_B40_TINY_TEACHER",
+  "AXO_LAKE_B41_GENTLE_POWER",
+  "AXO_LAKE_B43_WOUNDS_HEAL",
+  "AXO_LAKE_B44_MORNING_SMILE",
+  "AXO_LAKE_B45_LEAVE_MEXICO",
+  "AXO_LAKE_B55_THANK_YOU",
+  "AXO_LAKE_B56_DIVE_LOTUS",
+  "V24_AXO_EXPLAIN_B13_HUMAN_MACROPHAGES",
+  "V24_AXO_EXPLAIN_B17_HEART_REGROW",
+  "V24_AXO_EXPLAIN_B18_SPINE_BRAIN",
+  "V24_AXO_EXPLAIN_B20_SALAMANDER_VS_AXO",
+  "V24_AXO_EXPLAIN_B30_LIFESPAN_5_VS_15",
+  "V24_AXO_EXPLAIN_B32_GOOD_NEWS_2025",
+  "V24_AXO_EXPLAIN_B36_WHY_HUMANS_CANT",
+  "V24_AXO_EXPLAIN_B37_EVOLUTION_SCALE",
+  "V24_AXO_EXPLAIN_B38_FIVE_POWERS",
+  "V24_AXO_EXPLAIN_B39_THREE_MIRACLES",
+  "V24_AXO_EXPLAIN_B42_WATER_DROP_SAVE",
+  "V24_AXO_EXPLAIN_B47_THREE_PARTS_PUZZLE",
+  "V24_AXO_EXPLAIN_B48_EGG_LAYING_MAMMAL",
+  "V24_AXO_EXPLAIN_B49_VENOM_SPUR",
+  "V24_AXO_EXPLAIN_B50_ELECTRO_HUNT",
+  "V24_AXO_EXPLAIN_B51_UV_GLOW_PLATYPUS",
+  "V24_AXO_EXPLAIN_B53_REGROW_OR_UV",
+  "V24_AXO_EXPLAIN_B54_PROTECT_BOTH",
+  "V24_AXO_EXPLAIN_B57_CHOOSE_COMMENT",
+  "V24_AXO_EXPLAIN_B58_MOST_SHOCKING",
+  "V24_AXO_EXPLAIN_B59_SUGGEST_NEXT",
+  "V24_AXO_EXPLAIN_B60_LIKE_BUTTON",
+  "V24_AXO_EXPLAIN_B61_SUBSCRIBE_GOC",
+  "V24_AXO_EXPLAIN_B62_OUTRO_WAVE",
+];
+
+function sanitizeLakeEnvId(raw: unknown): LakeEnvId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_LAKE_ENVS as readonly string[]).includes(norm)
+    ? (norm as LakeEnvId)
+    : undefined;
+}
+
+function sanitizeLakeDetailId(raw: unknown): LakeDetailId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_LAKE_DETAILS as readonly string[]).includes(norm)
+    ? (norm as LakeDetailId)
+    : undefined;
+}
+
 function sanitizeCameraFramingId(raw: unknown): CameraFramingId | undefined {
   if (typeof raw !== "string") return undefined;
   const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
@@ -2245,6 +2385,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
     const reefDetail = sanitizeReefDetailId(rb?.reefDetail ?? rb?.mantisDetail);
     const pelagicEnv = sanitizePelagicEnvId(rb?.pelagicEnv ?? rb?.env);
     const pelagicDetail = sanitizePelagicDetailId(rb?.pelagicDetail ?? rb?.jellyDetail);
+    const lakeEnv = sanitizeLakeEnvId(rb?.lakeEnv ?? rb?.env);
+    const lakeDetail = sanitizeLakeDetailId(rb?.lakeDetail ?? rb?.axoDetail);
     const cameraFraming = sanitizeCameraFramingId(rb?.cameraFraming);
     const oceanBubble =
       typeof rb?.oceanBubble === "string" && rb.oceanBubble.trim()
@@ -2374,6 +2516,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
       ...(reefDetail && reefDetail !== "NONE" ? { reefDetail } : {}),
       ...(pelagicEnv ? { pelagicEnv } : {}),
       ...(pelagicDetail && pelagicDetail !== "NONE" ? { pelagicDetail } : {}),
+      ...(lakeEnv ? { lakeEnv } : {}),
+      ...(lakeDetail && lakeDetail !== "NONE" ? { lakeDetail } : {}),
       ...(cameraFraming ? { cameraFraming } : {}),
       ...(oceanBubble ? { oceanBubble } : {}),
       ...(oceanSpeaker ? { oceanSpeaker } : {}),

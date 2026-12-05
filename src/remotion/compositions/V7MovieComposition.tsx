@@ -57,7 +57,9 @@ export function normalizeSubtitleDisplayText(raw: string): string {
   return raw
     .replace(/\bA\s+Đê\s+En\b/gi, "ADN")
     .replace(/\bMa\s+ri\s+a\s+na\b/gi, "Mariana")
-    .replace(/\bMê\s+Hi\s+Cô(?![\p{L}\p{N}_])/giu, "Mexico");
+    .replace(/\bMê\s+Hi\s+Cô(?![\p{L}\p{N}_])/giu, "Mexico")
+    .replace(/\bA\s+Xô\s+Lốt(?![\p{L}\p{N}_])/giu, "Axolotl")
+    .replace(/\bXô\s+Chi\s+Min\s+Cô(?![\p{L}\p{N}_])/giu, "Xochimilco");
 }
 
 export interface HybridRenderConfig {
