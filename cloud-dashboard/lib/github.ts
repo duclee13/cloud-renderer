@@ -133,6 +133,7 @@ export interface EpisodeFileItem {
   suggestedOutput: string;
   size: number;
   htmlUrl?: string;
+  updatedAt?: string | null;
 }
 
 export interface WorkflowRunSummary {

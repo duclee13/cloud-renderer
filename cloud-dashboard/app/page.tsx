@@ -139,6 +139,36 @@ function formatRelativeTime(iso: string): string {
   });
 }
 
+function formatEpisodeDateShort(iso: string | null | undefined): string | null {
+  if (!iso) return null;
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return null;
+  try {
+    const parts = new Intl.DateTimeFormat("vi-VN", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      day: "2-digit",
+      month: "2-digit",
+    }).formatToParts(new Date(ts));
+    const day = parts.find((p) => p.type === "day")?.value;
+    const month = parts.find((p) => p.type === "month")?.value;
+    if (day && month) return `${day}/${month}`;
+  } catch {
+    // fallback to local date below
+  }
+  const d = new Date(ts);
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}/${mm}`;
+}
+
+function formatEpisodeOptionLabel(ep: EpisodeFileItem, index: number): string {
+  const num = String(index + 1).padStart(2, "0");
+  const sizeKb = Math.max(1, Math.round(ep.size / 1024));
+  const dateShort = formatEpisodeDateShort(ep.updatedAt);
+  const meta = dateShort ? `${sizeKb} KB • ${dateShort}` : `${sizeKb} KB`;
+  return `${num}. ${ep.name} (${meta})`;
+}
+
 function isRunActive(
   run: Pick<WorkflowRunSummary, "status"> | null | undefined
 ): boolean {
@@ -317,6 +347,11 @@ export default function CloudDashboardPage() {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const selectedRunIdRef = useRef<number | null>(null);
   selectedRunIdRef.current = selectedRunId;
+  const selectedEpisodeRef = useRef<string>("");
+  selectedEpisodeRef.current = selectedEpisode;
+  const episodeManuallySelectedRef = useRef<boolean>(false);
+  const outputTouchedRef = useRef<boolean>(false);
+  outputTouchedRef.current = outputTouched;
 
   // Restore PIN from localStorage
   useEffect(() => {
@@ -347,12 +382,16 @@ export default function CloudDashboardPage() {
     }
   };
 
-  // Load Episodes
-  const fetchEpisodes = useCallback(async () => {
+  // Load Episodes (sorted newest-first by latest commit timestamp)
+  const fetchEpisodes = useCallback(async (forceFresh = false) => {
     setLoadingEpisodes(true);
     setEpisodesError(null);
     try {
-      const res = await fetch("/api/episodes", { cache: "no-store" });
+      const endpoint = forceFresh ? "/api/episodes?fresh=1" : "/api/episodes";
+      const res = await fetch(
+        endpoint,
+        forceFresh ? { cache: "no-store" } : undefined
+      );
       const data = await res.json();
       if (data.repo) setRepoLabel(data.repo);
       if (data.branch) setBranchLabel(data.branch);
@@ -370,13 +409,21 @@ export default function CloudDashboardPage() {
       setEpisodes(list);
 
       if (list.length > 0) {
-        setSelectedEpisode((prev) => {
-          if (prev && list.some((e) => e.path === prev)) return prev;
-          const preferred = list[list.length - 1];
-          setOutputName(preferred.suggestedOutput);
-          setOutputTouched(false);
-          return preferred.path;
-        });
+        const currentSelected = selectedEpisodeRef.current;
+        const keepManualSelection =
+          episodeManuallySelectedRef.current &&
+          Boolean(currentSelected) &&
+          list.some((e) => e.path === currentSelected);
+
+        if (!keepManualSelection) {
+          const preferred = list[0];
+          selectedEpisodeRef.current = preferred.path;
+          setSelectedEpisode(preferred.path);
+          if (!outputTouchedRef.current || !currentSelected) {
+            setOutputName(preferred.suggestedOutput);
+            setOutputTouched(false);
+          }
+        }
       }
     } catch (err) {
       setEpisodesError(
@@ -654,6 +701,8 @@ export default function CloudDashboardPage() {
 
   // Handle Episode Change -> auto-suggest output_name unless manually overridden
   const handleSelectEpisode = (epPath: string) => {
+    episodeManuallySelectedRef.current = true;
+    selectedEpisodeRef.current = epPath;
     setSelectedEpisode(epPath);
     const found = episodes.find((e) => e.path === epPath);
     if (found && !outputTouched) {
@@ -762,7 +811,7 @@ export default function CloudDashboardPage() {
             text: errText,
           });
           if (data?.commitSha) {
-            void fetchEpisodes();
+            void fetchEpisodes(true);
           }
           return;
         }
@@ -781,10 +830,12 @@ export default function CloudDashboardPage() {
         rememberDispatchedLabel(outputName.trim() || fn);
 
         if (typeof data.episodeFile === "string") {
+          episodeManuallySelectedRef.current = true;
+          selectedEpisodeRef.current = data.episodeFile;
           setSelectedEpisode(data.episodeFile);
         }
 
-        await fetchEpisodes();
+        await fetchEpisodes(true);
         fetchRuns(true, false);
         window.setTimeout(() => fetchRuns(true, false), 2500);
         window.setTimeout(() => fetchRuns(true, false), 6000);
@@ -1026,7 +1077,7 @@ export default function CloudDashboardPage() {
             <button
               type="button"
               onClick={() => {
-                fetchEpisodes();
+                fetchEpisodes(true);
                 fetchRuns(false, true);
               }}
               aria-label="Làm mới dữ liệu từ GitHub"
@@ -1159,9 +1210,9 @@ export default function CloudDashboardPage() {
                       onChange={(e) => handleSelectEpisode(e.target.value)}
                       className="min-h-[44px] w-full cursor-pointer rounded-xl border border-white/10 bg-[#0b1120] px-3.5 py-2.5 font-mono text-xs text-slate-100 transition focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
                     >
-                      {episodes.map((ep) => (
+                      {episodes.map((ep, idx) => (
                         <option key={ep.path} value={ep.path}>
-                          {ep.name} ({Math.max(1, Math.round(ep.size / 1024))} KB)
+                          {formatEpisodeOptionLabel(ep, idx)}
                         </option>
                       ))}
                     </select>
