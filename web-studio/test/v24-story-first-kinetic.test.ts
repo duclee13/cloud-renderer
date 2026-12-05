@@ -39,6 +39,7 @@ import {
   CuteImmortalJelly,
   CuteAxolotl,
   CutePlatypus,
+  CuteVampireSquid,
   type AnimalAccessoryType,
   type AnimalAgeVariant,
   type WoodFrogFreezeState,
@@ -47,6 +48,7 @@ import {
   type CuteJellyPose,
   type CuteAxolotlPose,
   type CutePlatypusPose,
+  type CuteVampireSquidPose,
 } from "../src/components/AnimalSpriteKit";
 import {
   UniversalAutoStage,
@@ -2423,4 +2425,285 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
   const registered = validatorMod.loadRegisteredCustomVisuals();
   const report = validatorMod.validateEpisodeData(rawJson, registered);
   assert.equal(report.errors.length, 0, `Ep16 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
+});
+
+test("V24 #14: Episode 18 Vampire Squid (52 beats ANIMAL_POV, 0 timeBadge, 7-pose CuteVampireSquid, 6-env AbyssOmzStage + auto Top-Down, 12 Full-Bleed Science Visuals, Ep19 Beetle Teaser, 4 QA fixes & 0 emojis)", async () => {
+  // 1. Static zero-blur/forbidden SVG & zero-emoji audit on all Episode 18 source files
+  const FORBIDDEN_EMOJIS = /[⏪💬🔒🛡️🧬⏸⚡🔥💧🧪🦆🦑🐙🍍💥]/u;
+  for (const rel of [
+    "../src/components/VampireSquidSpriteKit.tsx",
+    "../src/components/AbyssOmzStage.tsx",
+    "../src/components/v7/episodeVisuals/vampireSquidVisualsV24.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(__dirname, rel), "utf8");
+    assertZeroForbiddenSvg(src, rel);
+    assert.ok(!FORBIDDEN_EMOJIS.test(src), `${rel} must contain 0 forbidden color/unicode emojis`);
+  }
+
+  // 2. CuteVampireSquid renders ALL 7 distinct poses + exclusive biolum_pearl_pin + stroke="#0F172A" strokeWidth=3.5 with 0 blur
+  const allVampPoses: readonly CuteVampireSquidPose[] = [
+    "velvet_hover",
+    "closeup_eyes",
+    "top_down_glide",
+    "filament_fish",
+    "pineapple_cloak",
+    "mucus_flash",
+    "glow_stealth",
+  ];
+  for (const pose of allVampPoses) {
+    const svgProtag = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CuteVampireSquid, {
+          x: 960,
+          y: 540,
+          frame: 24,
+          pose,
+          accessory: "biolum_pearl_pin",
+        })
+      )
+    );
+    assert.ok(svgProtag.includes(`data-pose="${pose}"`), `CuteVampireSquid renders pose=${pose}`);
+    assert.ok(svgProtag.includes('id="animal-accessory-biolum_pearl_pin"'), `CuteVampireSquid renders exclusive biolum_pearl_pin on pose=${pose}`);
+    assert.ok(svgProtag.includes('stroke="#0F172A"') && svgProtag.includes('stroke-width="3.5"'), "CuteVampireSquid preserves stroke=#0F172A strokeWidth=3.5");
+    assertZeroForbiddenSvg(svgProtag, `CuteVampireSquid(${pose})`);
+
+    const svgNoAcc = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CuteVampireSquid, {
+          x: 960,
+          y: 540,
+          frame: 24,
+          pose,
+          accessory: "none",
+        })
+      )
+    );
+    assert.ok(!svgNoAcc.includes('id="animal-accessory-biolum_pearl_pin"'), `Non-protagonist CuteVampireSquid(${pose}) must not render biolum_pearl_pin`);
+  }
+
+  // 3. Subtitle display normalizer cleanly maps Ep18 scientific terms
+  assert.equal(
+    normalizeSubtitleDisplayText("Các Chun, hê mô xi a nin, Em Ba Ri và hi đờ rô quy nôn."),
+    "Carl Chun, Hemocyanin, MBARI và Hydroquinone."
+  );
+
+  // 4. Load & verify Episode 18 JSON (synced studio + root copies)
+  const epStudioPath = path.resolve(__dirname, "../episodes/tai_sao_muc_ma_ca_rong_song_o_vung_chet_dai_duong_v24.json");
+  const epRootPath = path.resolve(__dirname, "../../tai_sao_muc_ma_ca_rong_song_o_vung_chet_dai_duong_v24.json");
+  assert.ok(fs.existsSync(epStudioPath), "Missing web-studio/episodes/tai_sao_muc_ma_ca_rong_song_o_vung_chet_dai_duong_v24.json");
+  assert.ok(fs.existsSync(epRootPath), "Missing synced root tai_sao_muc_ma_ca_rong_song_o_vung_chet_dai_duong_v24.json");
+
+  const rawText = fs.readFileSync(epStudioPath, "utf8");
+  const rootText = fs.readFileSync(epRootPath, "utf8");
+  assert.equal(rawText, rootText, "Root copy and web-studio copy of Ep18 V24 JSON must stay synced");
+  assert.ok(!rawText.includes('"timeBadge"'), "Ep18 JSON must completely omit timeBadge on all 52 beats");
+
+  const rawJson = JSON.parse(rawText);
+  const ep = sanitizeAndValidateEpisode(rawJson);
+
+  assert.equal(ep.storyMode, "ANIMAL_POV");
+  assert.equal(ep.bgmEnabled, true);
+  assert.equal(ep.sfxEnabled, true);
+  assert.equal(ep.beats.length, 52, "Ep18 must have exactly 52 beats (QA-tightened 3-beat Outro)");
+
+  const expectedVampVisuals = new Set([
+    "VAMP_NAME_MYTH",
+    "VAMP_EYE_RECORD",
+    "VAMP_OMZ_BREATH",
+    "VAMP_MARINE_SNOW",
+    "VAMP_PINEAPPLE_DEFENSE",
+    "VAMP_NEON_MUCUS",
+    "VAMP_COUNTER_ILLUM",
+    "VAMP_REPRO_CYCLE",
+    "VAMP_CLIMATE_THREAT",
+    "VAMP_TEAM_7_SHOWCASE",
+    "VAMP_BEETLE_TEASER",
+    "VAMP_OUTRO_POLL",
+  ]);
+  const seenVisuals = new Set<string>();
+  const seenEnvs = new Set<string>();
+  const seenAbyssPoses = new Set<string>();
+  let abyssStageCount = 0;
+  let fullBleedVisualCount = 0;
+  let prevBeatPose: string | null = null;
+  let prevExplainerPalette: string | null = null;
+
+  for (const beat of ep.beats) {
+    assert.notEqual(beat.stageType, "HOST_EXPLAIN_OVERLAY", `${beat.id} must not use HOST_EXPLAIN_OVERLAY`);
+    assert.equal(beat.chapterBanner, undefined, `${beat.id} must hide HỒI X banner`);
+    assert.equal(beat.timeBadge, undefined, `${beat.id} must NOT define timeBadge`);
+    assert.ok(beat.kineticHeadline && beat.kineticHeadline.text.length > 0, `${beat.id} must specify kineticHeadline`);
+    assert.ok(beat.cameraFraming, `${beat.id} specifies cameraFraming`);
+    assert.ok(!/[0-9zZ—]/.test(beat.ttsText), `${beat.id} ttsText must be pure Vietnamese without digits, z/Z, or em-dash: ${beat.ttsText}`);
+    assert.equal(beat.transitionIn, "CUT", `${beat.id} uses 0-frame CUT`);
+    assert.equal(beat.transitionFrames, 0, `${beat.id} transitionFrames === 0`);
+
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(UniversalAutoStage, {
+          spec: beat,
+          frame: 30,
+          localFrame: 30,
+          durationFrames: 180,
+          u: 0.25,
+          fps: 45,
+        })
+      )
+    );
+    assert.ok(svg.includes('id="layer-kinetic-headline"'), `${beat.id} renders KineticHeadlineLayer`);
+    assert.ok(!svg.includes('id="layer-v24-time-badge"'), `${beat.id} must NEVER render top-left timeBadge pill`);
+    assertZeroForbiddenSvg(svg, `Ep18 ${beat.id}`);
+    assert.ok(!FORBIDDEN_EMOJIS.test(svg), `Ep18 ${beat.id} rendered SVG must contain 0 forbidden emojis`);
+
+    if (beat.stageType === "ABYSS_OMZ_STAGE") {
+      prevExplainerPalette = null;
+      abyssStageCount++;
+      assert.ok(beat.abyssEnv, `${beat.id} specifies abyssEnv`);
+      seenEnvs.add(beat.abyssEnv!);
+      assert.ok(svg.includes('id="stage-abyss-omz"'), `${beat.id} renders AbyssOmzStage`);
+      assert.ok(svg.includes(`data-camera-framing="${beat.cameraFraming}"`), `${beat.id} wires cameraFraming into AbyssOmzStage`);
+      const poseMatch = svg.match(/id="animal-cute-vampire-squid-([a-z_]+)"/);
+      assert.ok(poseMatch, `${beat.id} renders CuteVampireSquid pose`);
+      const poseName = poseMatch![1];
+      seenAbyssPoses.add(poseName);
+      if (prevBeatPose !== null) {
+        assert.notEqual(poseName, prevBeatPose, `${beat.id} must not repeat same CuteVampireSquid pose "${poseName}" on adjacent character beat`);
+      }
+      prevBeatPose = poseName;
+
+      // Protagonist micro-prop strictly 1 per character scene
+      const pinCount = (svg.match(/id="animal-accessory-biolum_pearl_pin"/g) || []).length;
+      assert.equal(pinCount, 1, `${beat.id} protagonist must wear exactly 1 biolum_pearl_pin`);
+
+      // Mandatory Top-Down background sync on ALL top_down_glide beats (b03, b14, b32, b51)
+      if (poseName === "top_down_glide") {
+        assert.ok(
+          svg.includes('data-abyss-view="top-down"') && svg.includes(`id="abyss-omz-static-${beat.abyssEnv}-TOP_DOWN"`),
+          `${beat.id} uses top_down_glide so ABYSS_OMZ_STAGE MUST render synchronized overhead top-down backdrop`
+        );
+      }
+    } else {
+      prevBeatPose = null;
+      fullBleedVisualCount++;
+      assert.equal(beat.stageType, "CLEAN_EXPLAINER", `${beat.id} uses CLEAN_EXPLAINER`);
+      assert.ok(beat.explainerPalette, `${beat.id} specifies explainerPalette`);
+      if (prevExplainerPalette !== null) {
+        assert.notEqual(
+          beat.explainerPalette,
+          prevExplainerPalette,
+          `${beat.id} must alternate explainerPalette with adjacent CLEAN_EXPLAINER beat (both ${beat.explainerPalette})`
+        );
+      }
+      prevExplainerPalette = beat.explainerPalette!;
+
+      assert.ok(beat.customVisual && expectedVampVisuals.has(beat.customVisual), `${beat.id} uses registered VAMP_* visual`);
+      assert.ok(beat.customVisual! in EPISODE_VISUAL_REGISTRY, `${beat.id} visual registered in EPISODE_VISUAL_REGISTRY`);
+      seenVisuals.add(beat.customVisual!);
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on VAMP_* visual`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      assert.ok(svg.includes('id="vamp-subtitle-contrast-band"'), `${beat.id} renders dark bottom contrast band for white subtitles`);
+
+      if (beat.id === "b04" || beat.id === "b07" || beat.id === "b08" || beat.id === "b20" || beat.id === "b23") {
+        const pinCount = (svg.match(/id="animal-accessory-biolum_pearl_pin"/g) || []).length;
+        assert.equal(pinCount, 0, `${beat.id} anatomy/specimen/comparison visual must use accessory='none'`);
+      }
+      if (beat.id === "b23") {
+        assert.ok(
+          svg.includes('id="clip-vamp-b23-ordinary"') &&
+            svg.includes('id="clip-vamp-b23-neon"') &&
+            svg.includes('data-leading-icon="cross"') &&
+            svg.includes('data-leading-icon="check"'),
+          "Beat 23 wraps both SPLIT_SCREEN frames in clipPath and syncs leading icons"
+        );
+      }
+      if (beat.id === "b29") {
+        assert.ok(svg.includes('data-leading-icon="cross"') && svg.includes('data-leading-icon="check"'), "Beat 29 syncs leading icons on both lifecycle cards");
+      }
+      if (beat.id === "b39") {
+        assert.ok(
+          svg.includes('id="clip-vamp-b39-left"') &&
+            svg.includes('id="clip-vamp-b39-right"') &&
+            svg.includes('id="v24-vamp-b39-hoac-badge"') &&
+            svg.includes('data-leading-icon="shield"') &&
+            svg.includes('data-leading-icon="spark"'),
+          "Beat 39 clips both split frames, shows Vietnamese HOẶC, and syncs leading icons"
+        );
+      }
+      if (beat.id === "b42") {
+        assert.ok(svg.includes('id="vamp-b42-flight-arrow"') && svg.includes("<polygon"), "Beat 42 renders visible flight arrowhead from 900m abyss to hot land");
+      }
+      if (beat.id === "b43") {
+        assert.ok(
+          svg.includes('id="v24-bombardier-beetle-silhouette-teaser"') &&
+            svg.includes('id="v24-vamp-b43-ep19-badge"') &&
+            svg.includes(">TẬP SAU<") &&
+            svg.includes(">BỌ CÁNH CỨNG<") &&
+            svg.includes(">PHÁO THỦ<"),
+          "Beat 43 renders Bombardier Beetle silhouette + r>=125 circular badge with 3 clean lines"
+        );
+      }
+      if (beat.id === "b48" || beat.id === "b49") {
+        assert.ok(svg.includes("ẾCH GỖ ĐÓNG BĂNG") && svg.includes("SÊN BIỂN QUANG HỢP"), `${beat.id} renders Outro Poll candidates`);
+      }
+    }
+  }
+
+  // Verify 4 Ep18 QA fixes!
+  assert.equal(
+    ep.beats[22].text,
+    "Dưới đáy biển tối om, mực đen hoàn toàn vô dụng. Tôi bắn hẳn đám mây chất nhầy phát sáng kéo dài gần 10 phút!",
+    "Beat 23 tightened subtitle matches QA spec"
+  );
+  assert.equal(
+    ep.beats[42].text,
+    "Hắn chỉ nhỏ bằng đốt ngón tay, nhưng giấu hẳn một nhà máy chế tạo chất nổ ngay trong chiếc bụng bé xíu!",
+    "Beat 43 tightened subtitle matches QA spec"
+  );
+  assert.ok(ep.beats[43].ttsText.includes("hi đờ rô quy nôn"), "Beat 44 ttsText uses hi đờ rô quy nôn");
+  assert.equal(ep.beats[50].sfxCue, "none", "Beat 51 merged like/subscribe/bell beat mutes sfxCue");
+  assert.equal(
+    ep.beats[51].text,
+    "Hẹn gặp lại bạn cùng Bọ cánh cứng pháo thủ ở Tập 8. Tạm biệt và hẹn gặp lại trên kênh Hóa Ra Vậy!",
+    "Beat 52 outro matches QA spec"
+  );
+
+  assert.equal(abyssStageCount, 24, "Ep18 must have 24 ABYSS_OMZ_STAGE beats");
+  assert.equal(fullBleedVisualCount, 28, "Ep18 must have 28 full-bleed VAMP_* science visual beats");
+  assert.equal(seenVisuals.size, 12, "All 12 VAMP_* full-bleed science visuals are used");
+  assert.equal(seenEnvs.size, 6, "All 6 AbyssOmzStage environments are covered");
+  assert.equal(seenAbyssPoses.size, 7, "All 7 distinct CuteVampireSquid poses are covered");
+
+  // 5. Verify 0 pop/headline_pop on ALL EMOTIONAL beats (Beat 32..34)
+  for (const emoIdx of [31, 32, 33]) {
+    assert.equal(ep.beats[emoIdx].bgmMood, "EMOTIONAL", `Beat ${emoIdx + 1} must use EMOTIONAL mood`);
+    assert.equal(ep.beats[emoIdx].sfxCue, "none", `Beat ${emoIdx + 1} must set sfxCue="none"`);
+  }
+  const timeline = ep.beats.map((b, idx) => ({
+    id: b.id,
+    startFrame: idx * 180,
+    durationFrames: 180,
+    stageType: b.stageType,
+    autoStageSpec: b,
+  }));
+  const sfxPlan = resolveAutoSfxPlan(timeline, 45, true, ep.storyMode);
+  for (const ev of sfxPlan) {
+    const beat = ep.beats[ev.beatIndex];
+    if (beat.bgmMood === "EMOTIONAL" || beat.bgmMood === "SILENT") {
+      assert.notEqual(ev.cueId, "pop", `${beat.id} (${beat.bgmMood}) must NEVER play pop`);
+      assert.notEqual(ev.cueId, "headline_pop", `${beat.id} (${beat.bgmMood}) must NEVER play headline_pop`);
+    }
+  }
+
+  // 6. Run validate_episode.mjs programmatic validation -> must achieve 0 critical errors!
+  const validatorMod = await import("../scripts/validate_episode.mjs");
+  const registered = validatorMod.loadRegisteredCustomVisuals();
+  const report = validatorMod.validateEpisodeData(rawJson, registered);
+  assert.equal(report.errors.length, 0, `Ep18 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
 });

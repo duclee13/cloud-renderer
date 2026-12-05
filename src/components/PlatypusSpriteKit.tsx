@@ -997,44 +997,4 @@ export const CuteBombardierBeetle: React.FC<{
   );
 };
 
-export const CuteVampireSquid: React.FC<{
-  x: number;
-  y: number;
-  scale?: number;
-  frame: number;
-}> = ({ x, y, scale = 1, frame }) => {
-  const floatY = Math.sin(frame * 0.1) * 5;
-  const glow = 0.65 + Math.sin(frame * 0.16) * 0.35;
-  return (
-    <g
-      id="animal-cute-vampire-squid"
-      transform={`translate(${x.toFixed(1)}, ${(y + floatY).toFixed(1)}) scale(${scale.toFixed(3)})`}
-      stroke={INK}
-      strokeWidth={3.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      {/* Ear-like Mantle Fins */}
-      <path d="M -42,-44 C -74,-62 -76,-30 -44,-22 Z" fill="#9F1239" />
-      <path d="M 42,-44 C 74,-62 76,-30 44,-22 Z" fill="#9F1239" />
-      {/* Cloaked Deep-Sea Crimson Mantle & Webbed Umbrella Arms */}
-      <path d="M 0,-74 C 48,-70 58,-18 68,46 C 44,34 22,56 0,44 C -22,56 -44,34 -68,46 C -58,-18 -48,-70 0,-74 Z" fill="#881337" />
-      <path d="M -52,32 Q 0,10 52,32" fill="none" stroke="#FB7185" strokeWidth={3} opacity={0.65} />
-      {/* Glowing Cyan Deep-Sea Photophore Spots */}
-      <g stroke="none" fill="#38BDF8" opacity={glow.toFixed(2)}>
-        <circle cx={-38} cy={22} r={5.5} />
-        <circle cx={-16} cy={30} r={5} />
-        <circle cx={16} cy={30} r={5} />
-        <circle cx={38} cy={22} r={5.5} />
-        <circle cx={0} cy={-48} r={4.5} />
-      </g>
-      {/* Bright Sapphire-Blue Deep-Sea Eyes */}
-      <circle cx={-20} cy={-14} r={11} fill="#38BDF8" stroke={INK} strokeWidth={3} />
-      <circle cx={20} cy={-14} r={11} fill="#38BDF8" stroke={INK} strokeWidth={3} />
-      <circle cx={-20} cy={-14} r={5} fill={EYE_DARK} stroke="none" />
-      <circle cx={20} cy={-14} r={5} fill={EYE_DARK} stroke="none" />
-      <circle cx={-23} cy={-17} r={2.5} fill="#FFFFFF" stroke="none" />
-      <circle cx={17} cy={-17} r={2.5} fill="#FFFFFF" stroke="none" />
-    </g>
-  );
-};
+export { CuteVampireSquid } from "./VampireSquidSpriteKit";

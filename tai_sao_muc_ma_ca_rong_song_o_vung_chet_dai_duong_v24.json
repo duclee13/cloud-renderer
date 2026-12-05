@@ -1,0 +1,1522 @@
+{
+  "title": "Tôi Mang Tên Ma Cà Rồng Địa Ngục... Nhưng Lại Là Người Dọn Vệ Sinh Hiền Lành Nhất Đáy Biển!",
+  "slug": "tai_sao_muc_ma_ca_rong_song_o_vung_chet_dai_duong_v24",
+  "topic": "Tại sao Mực ma cà rồng Vampyroteuthis infernalis sống khỏe ở vùng tối thiểu oxy 3–5%, sở hữu đôi mắt lớn nhất giới động vật, ăn tuyết biển bằng 2 sợi râu dài 2,4m và phun mây chất nhầy neon phát sáng gần 10 phút",
+  "storyMode": "ANIMAL_POV",
+  "bgmEnabled": true,
+  "sfxEnabled": true,
+  "beats": [
+    {
+      "id": "b01",
+      "text": "Tên khoa học của tôi dịch thẳng ra là Mực ma cà rồng đến từ địa ngục. Nghe đã thấy nổi da gà rồi đúng không?",
+      "ttsText": "Tên khoa học của tôi dịch thẳng ra là Mực ma cà rồng đến từ địa ngục. Nghe đã thấy nổi da gà rồi đúng không?",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B01_VELVET_HOVER",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "TÊN TÔI LÀ MA CÀ RỒNG ĐỊA NGỤC!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "HOOK_INTRIGUE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b02",
+      "text": "Nhưng sự thật là tôi chẳng hề hút máu ai, chỉ dài khoảng 30 cm và còn là sinh vật hiền lành nhất đáy biển sâu!",
+      "ttsText": "Nhưng sự thật là tôi chẳng hề hút máu ai, chỉ dài khoảng ba mươi xen ti mét và còn là sinh vật hiền lành nhất đáy biển sâu!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B02_CLOSEUP_EYES",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "ĐỪNG ĐỂ CÁI TÊN ĐÁNH LỪA!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b03",
+      "text": "Người ta đặt cái tên rùng rợn đó năm 1903 chỉ vì tôi khoác chiếc áo choàng đỏ thẫm và ẩn mình trong bóng tối.",
+      "ttsText": "Người ta đặt cái tên rùng rợn đó năm một nghìn chín trăm linh ba chỉ vì tôi khoác chiếc áo choàng đỏ thẫm và ẩn mình trong bóng tối.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B03_TOP_DOWN_CLOAK",
+      "cameraFraming": "TOP_DOWN",
+      "kineticHeadline": {
+        "text": "CHIẾC ÁO CHOÀNG ĐỎ NHUNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b04",
+      "text": "Nhà thám hiểm Carl Chun tưởng tìm thấy quái vật hung dữ, nào ngờ tôi chỉ nhỏ bằng một quả bóng bầu dục mà thôi.",
+      "ttsText": "Nhà thám hiểm Các Chun tưởng tìm thấy quái vật hung dữ, nào ngờ tôi chỉ nhỏ bằng một quả bóng bầu dục mà thôi.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "VAMP_NAME_MYTH",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "QUÁI VẬT... CỠ BẰNG QUẢ BÓNG!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b05",
+      "text": "Đã thế, tên tôi còn sai nốt chữ \"mực\". Tôi không phải mực, cũng chẳng phải bạch tuộc mà là nhánh riêng biệt 165 triệu năm!",
+      "ttsText": "Đã thế, tên tôi còn sai nốt chữ mực. Tôi không phải mực, cũng chẳng phải bạch tuộc mà là nhánh riêng biệt một trăm sáu mươi lăm triệu năm!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_NAME_MYTH",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "KHÔNG PHẢI MỰC, CHẲNG PHẢI BẠCH TUỘC!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b06",
+      "text": "Tổ tiên tôi đã bơi lượn dưới đại dương từ thời khủng long còn dạo bước trên cạn, và tôi gần như chẳng thay đổi gì.",
+      "ttsText": "Tổ tiên tôi đã bơi lượn dưới đại dương từ thời khủng long còn dạo bước trên cạn, và tôi gần như chẳng thay đổi gì.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "ANCIENT_OCEAN_FLOOR",
+      "abyssDetail": "VAMP_ABYSS_B06_LIVING_FOSSIL",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "HÓA THẠCH SỐNG ĐÁY ĐẠI DƯƠNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b07",
+      "text": "Nhìn kỹ mắt tôi đi! So với kích thước cơ thể, tôi sở hữu đôi mắt lớn nhất trong toàn bộ giới động vật đấy.",
+      "ttsText": "Nhìn kỹ mắt tôi đi! So với kích thước cơ thể, tôi sở hữu đôi mắt lớn nhất trong toàn bộ giới động vật đấy.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "VAMP_EYE_RECORD",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "ĐÔI MẮT KHỔNG LỒ KỶ LỤC!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b08",
+      "text": "Mắt tôi rộng tới 2,5 cm, nhạy sáng cực đỉnh và có thể ánh lên màu xanh ngọc hay đỏ thẫm tùy góc đèn chiếu.",
+      "ttsText": "Mắt tôi rộng tới hai phẩy năm xen ti mét, nhạy sáng cực đỉnh và có thể ánh lên màu xanh ngọc hay đỏ thẫm tùy góc đèn chiếu.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_EYE_RECORD",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "LÚC XANH NGỌC, LÚC ĐỎ THẪM",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b09",
+      "text": "Nhờ cặp ống kính siêu nhạy này, tôi dễ dàng phát hiện những tia sáng yếu ớt nhất giữa vùng biển sâu tối đen như mực.",
+      "ttsText": "Nhờ cặp ống kính siêu nhạy này, tôi dễ dàng phát hiện những tia sáng yếu ớt nhất giữa vùng biển sâu tối đen như mực.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B09_DARK_VISION",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "NHÌN THẤU BÓNG TỐI 900 MÉT",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b10",
+      "text": "Nhưng điều điên rồ nhất không nằm ở đôi mắt, mà ở nơi tôi chọn làm nhà: vùng tối thiểu oxy sâu gần một cây số!",
+      "ttsText": "Nhưng điều điên rồ nhất không nằm ở đôi mắt, mà ở nơi tôi chọn làm nhà: vùng tối thiểu ô xy sâu gần một cây số!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "OMZ_DEAD_ZONE",
+      "abyssDetail": "VAMP_ABYSS_B10_OMZ_HOME",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "NHÀ TÔI Ở \"VÙNG CHẾT\" ĐẠI DƯƠNG",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b11",
+      "text": "Ở độ sâu 600 đến 900 mét, lượng oxy hòa tan tụt xuống mức 3 đến 5%, đủ khiến hầu hết loài cá chết ngạt tức thì.",
+      "ttsText": "Ở độ sâu sáu trăm đến chín trăm mét, lượng ô xy hòa tan tụt xuống mức ba đến năm phần trăm, đủ khiến hầu hết loài cá chết ngạt tức thì.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "VAMP_OMZ_BREATH",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "OXY TỤT XUỐNG CHỈ CÒN 3%",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b12",
+      "text": "Vậy sao tôi vẫn sống phây phây? Nhờ mang diện tích cực lớn và dòng máu xanh chứa Hemocyanin bám dính oxy siêu chặt!",
+      "ttsText": "Vậy sao tôi vẫn sống phây phây? Nhờ mang diện tích cực lớn và dòng máu xanh chứa hê mô xi a nin bám dính ô xy siêu chặt!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_OMZ_BREATH",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "DÒNG MÁU XANH SIÊU HÚT OXY",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b13",
+      "text": "Cộng thêm tốc độ trao đổi chất chậm nhất họ chân đầu, tôi chỉ cần một xíu oxy là đủ trôi lơ lửng cả ngày.",
+      "ttsText": "Cộng thêm tốc độ trao đổi chất chậm nhất họ chân đầu, tôi chỉ cần một xíu ô xy là đủ trôi lơ lửng cả ngày.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "VAMP_OMZ_BREATH",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "CHẾ ĐỘ TIẾT KIỆM PIN CỰC ĐẠI",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b14",
+      "text": "Nghe khắc nghiệt thế thôi, nhưng sống ở vùng thiếu oxy lại cực sướng vì đám kẻ săn mồi to xác chẳng dám bén mảng tới!",
+      "ttsText": "Nghe khắc nghiệt thế thôi, nhưng sống ở vùng thiếu ô xy lại cực sướng vì đám kẻ săn mồi to xác chẳng dám bén mảng tới!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "OMZ_DEAD_ZONE",
+      "abyssDetail": "VAMP_ABYSS_B14_OMZ_SAFE_GLIDE",
+      "cameraFraming": "TOP_DOWN",
+      "kineticHeadline": {
+        "text": "Ở VÙNG CHẾT LẠI AN TOÀN NHẤT!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b15",
+      "text": "Vắng bóng cá mồi như vậy thì tôi ăn gì để sống? Hãy nhìn hai sợi râu mảnh dài thượt tôi vừa thả ra nhé!",
+      "ttsText": "Vắng bóng cá mồi như vậy thì tôi ăn gì để sống? Hãy nhìn hai sợi râu mảnh dài thượt tôi vừa thả ra nhé!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "MARINE_SNOW_DRIFT",
+      "abyssDetail": "VAMP_ABYSS_B15_FILAMENT_FISH",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "KHÔNG SĂN MỒI THÌ ĂN GÌ?",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b16",
+      "text": "Tôi phóng ra hai sợi râu dài tới 2,4 mét, gấp tám lần cơ thể, như dây câu khổng lồ để hứng \"tuyết biển\" rơi xuống.",
+      "ttsText": "Tôi phóng ra hai sợi râu dài tới hai phẩy bốn mét, gấp tám lần cơ thể, như dây câu khổng lồ để hứng tuyết biển rơi xuống.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "VAMP_MARINE_SNOW",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "HAI SỢI RÂU DÀI GẤP 8 LẦN THÂN!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b17",
+      "text": "Tuyết biển gồm xác phù du, tảo chết và mảnh hữu cơ. Tôi gom lại, trộn chất nhầy vo thành viên rồi ăn ngon lành!",
+      "ttsText": "Tuyết biển gồm xác phù du, tảo chết và mảnh hữu cơ. Tôi gom lại, trộn chất nhầy vo thành viên rồi ăn ngon lành!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "VAMP_MARINE_SNOW",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "NGƯỜI DỌN RÁC ĐỘC NHẤT HỌ MỰC",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b18",
+      "text": "Buồn cười thật đấy! Mang danh ma cà rồng địa ngục, nhưng tôi lại là loài chân đầu duy nhất không săn giết mồi sống.",
+      "ttsText": "Buồn cười thật đấy! Mang danh ma cà rồng địa ngục, nhưng tôi lại là loài chân đầu duy nhất không săn giết mồi sống.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "MARINE_SNOW_DRIFT",
+      "abyssDetail": "VAMP_ABYSS_B18_GENTLE_EATER",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "MANG TÊN QUỶ NHƯNG ĂN CHAY HIỀN KHÔ",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b19",
+      "text": "Ấy thế mà thỉnh thoảng vẫn có kẻ săn mồi lớn lặn xuống kiếm ăn. Khi bị dồn vào góc, tôi lập tức bật chiêu \"quả dứa\"!",
+      "ttsText": "Ấy thế mà thỉnh thoảng vẫn có kẻ săn mồi lớn lặn xuống kiếm ăn. Khi bị dồn vào góc, tôi lập tức bật chiêu quả dứa!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "PREDATOR_AMBUSH",
+      "abyssDetail": "VAMP_ABYSS_B19_PINEAPPLE_AMBUSH",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "NHƯNG ĐỪNG TƯỞNG TÔI DỄ BẮT NẠT!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b20",
+      "text": "Tôi lộn ngược toàn bộ áo choàng trùm kín thân, để lộ hàng trăm chiếc gai dựng đứng cùng đầu xúc tu phát sáng rực rỡ.",
+      "ttsText": "Tôi lộn ngược toàn bộ áo choàng trùm kín thân, để lộ hàng trăm chiếc gai dựng đứng cùng đầu xúc tu phát sáng rực rỡ.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_PINEAPPLE_DEFENSE",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "BIẾN HÌNH THÀNH QUẢ DỨA GAI!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b21",
+      "text": "Nhìn hầm hố vậy thôi chứ đám gai thịt đó mềm oặt như cao su, hoàn toàn vô hại! Tất cả chỉ là cú lừa dọa địch.",
+      "ttsText": "Nhìn hầm hố vậy thôi chứ đám gai thịt đó mềm oặt như cao su, hoàn toàn vô hại! Tất cả chỉ là cú lừa dọa địch.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "VAMP_PINEAPPLE_DEFENSE",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "GAI NHỌN... NHƯNG MỀM NHƯ CAO SU!",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b22",
+      "text": "Nếu chiêu quả dứa không ăn thua, tôi sẽ tung tuyệt kỹ đỉnh nhất: không phun mực đen, mà phun hẳn đám mây phát sáng neon!",
+      "ttsText": "Nếu chiêu quả dứa không ăn thua, tôi sẽ tung tuyệt kỹ đỉnh nhất: không phun mực đen, mà phun hẳn đám mây phát sáng nê ông!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "NEON_CLOUD_ESCAPE",
+      "abyssDetail": "VAMP_ABYSS_B22_NEON_CLOUD",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "CHIÊU CUỐI: PHUN PHÁO HOA NEON!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "HOOK_INTRIGUE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.04,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b23",
+      "text": "Dưới đáy biển tối om, mực đen hoàn toàn vô dụng. Tôi bắn hẳn đám mây chất nhầy phát sáng kéo dài gần 10 phút!",
+      "ttsText": "Dưới đáy biển tối om, mực đen hoàn toàn vô dụng. Tôi bắn hẳn đám mây chất nhầy phát sáng kéo dài gần mười phút!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_NEON_MUCUS",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "MỰC ĐEN VÔ DỤNG Ở ĐÁY BIỂN",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b24",
+      "text": "Ánh sáng xanh chói lòa khiến mắt kẻ săn mồi choáng váng, dính đầy hạt sáng lên mặt, đủ thời gian cho tôi lặn mất tăm.",
+      "ttsText": "Ánh sáng xanh chói lòa khiến mắt kẻ săn mồi choáng váng, dính đầy hạt sáng lên mặt, đủ thời gian cho tôi lặn mất tăm.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "VAMP_NEON_MUCUS",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "LÀM LÓA MẮT RỒI CHUỒN ÊM!",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b25",
+      "text": "Chưa hết đâu nhé! Khắp cơ thể tôi gắn hàng loạt cơ quan phát sáng có thể bật tắt tùy ý như đèn sân khấu.",
+      "ttsText": "Chưa hết đâu nhé! Khắp cơ thể tôi gắn hàng loạt cơ quan phát sáng có thể bật tắt tùy ý như đèn sân khấu.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B25_STEALTH_LIGHTS",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "BẬT TẮT ĐÈN TÀNG HÌNH CỰC ĐỈNH",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b26",
+      "text": "Khi bật ánh sáng dịu dưới bụng khớp với ánh sáng mờ từ trên cao, bóng đen cơ thể tôi lập tức biến mất hoàn toàn!",
+      "ttsText": "Khi bật ánh sáng dịu dưới bụng khớp với ánh sáng mờ từ trên cao, bóng đen cơ thể tôi lập tức biến mất hoàn toàn!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "VAMP_COUNTER_ILLUM",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "XÓA SẠCH BÓNG ĐEN DƯỚI BỤNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b27",
+      "text": "Lúc thong dong, tôi vẫy hai vây tai tròn như bay trong nước. Chỉ khi nguy cấp, tôi mới bật phản lực vọt đi chớp nhoáng.",
+      "ttsText": "Lúc thong dong, tôi vẫy hai vây tai tròn như bay trong nước. Chỉ khi nguy cấp, tôi mới bật phản lực vọt đi chớp nhoáng.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_COUNTER_ILLUM",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "HAI CHẾ ĐỘ BƠI SIÊU TIẾT KIỆM",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b28",
+      "text": "Suốt nhiều thập kỷ, giới khoa học cứ nghĩ tôi cũng giống mực và bạch tuộc thường: chỉ đẻ đúng một lần rồi kiệt sức chết.",
+      "ttsText": "Suốt nhiều thập kỷ, giới khoa học cứ nghĩ tôi cũng giống mực và bạch tuộc thường: chỉ đẻ đúng một lần rồi kiệt sức chết.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "ANCIENT_OCEAN_FLOOR",
+      "abyssDetail": "VAMP_ABYSS_B28_LIFECYCLE_TWIST",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "BÍ MẬT VÒNG ĐỜI GÂY SỐC",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b29",
+      "text": "Năm 2015, nhóm nghiên cứu MBARI phát hiện tôi phá vỡ quy tắc đó: tôi có thể đẻ trứng nhiều đợt ngắt quãng suốt đời!",
+      "ttsText": "Năm hai nghìn không trăm mười lăm, nhóm nghiên cứu Em Ba Ri phát hiện tôi phá vỡ quy tắc đó: tôi có thể đẻ trứng nhiều đợt ngắt quãng suốt đời!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "VAMP_REPRO_CYCLE",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "ĐẺ NHIỀU ĐỢT SUỐT CẢ ĐỜI!",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b30",
+      "text": "Giữa mỗi đợt đẻ, tôi chuyển sang chế độ nghỉ ngơi dài ngày để tích tụ đủ năng lượng từ những bữa tuyết biển đạm bạc.",
+      "ttsText": "Giữa mỗi đợt đẻ, tôi chuyển sang chế độ nghỉ ngơi dài ngày để tích tụ đủ năng lượng từ những bữa tuyết biển đạm bạc.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_REPRO_CYCLE",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "NGHỈ DƯỠNG NẠP NĂNG LƯỢNG",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b31",
+      "text": "Nhờ lối sống chậm rãi và kiên nhẫn đó, tôi sống thọ hơn hẳn nhiều họ hàng, âm thầm làm sạch tầng đáy đại dương.",
+      "ttsText": "Nhờ lối sống chậm rãi và kiên nhẫn đó, tôi sống thọ hơn hẳn nhiều họ hàng, âm thầm làm sạch tầng đáy đại dương.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "MARINE_SNOW_DRIFT",
+      "abyssDetail": "VAMP_ABYSS_B31_SNOW_CLEANER",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "MẮT XÍCH QUAN TRỌNG CỦA BIỂN SÂU",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b32",
+      "text": "Tưởng rằng trốn sâu gần một cây số dưới đại dương là an toàn mãi mãi, nhưng thế giới của tôi cũng đang bị đe dọa.",
+      "ttsText": "Tưởng rằng trốn sâu gần một cây số dưới đại dương là an toàn mãi mãi, nhưng thế giới của tôi cũng đang bị đe dọa.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "OMZ_DEAD_ZONE",
+      "abyssDetail": "VAMP_ABYSS_B32_MICROPLASTIC_GLIDE",
+      "cameraFraming": "TOP_DOWN",
+      "kineticHeadline": {
+        "text": "ĐÁY BIỂN SÂU KHÔNG CÒN YÊN ỔN...",
+        "tone": "ALERT"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.45,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.02,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b33",
+      "text": "Biến đổi khí hậu, rác thải vi nhựa chìm theo tuyết biển và kế hoạch khai thác khoáng sản đáy sâu đang khuấy đục nhà tôi.",
+      "ttsText": "Biến đổi khí hậu, rác thải vi nhựa chìm theo tuyết biển và kế hoạch khai thác khoáng sản đáy sâu đang khuấy đục nhà tôi.",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SOFT_SLATE",
+      "customVisual": "VAMP_CLIMATE_THREAT",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "3 MỐI NGUY TỪ TẦNG MẶT",
+        "tone": "ALERT"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.4,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b34",
+      "text": "Mỗi ngày tôi ăn tuyết biển để sống, nên rác nhựa từ đất liền trôi xuống chính là mối nguy âm thầm đáng sợ nhất.",
+      "ttsText": "Mỗi ngày tôi ăn tuyết biển để sống, nên rác nhựa từ đất liền trôi xuống chính là mối nguy âm thầm đáng sợ nhất.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "OMZ_DEAD_ZONE",
+      "abyssDetail": "VAMP_ABYSS_B34_SAD_EYES_PLASTIC",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "TUYẾT BIỂN BỊ TRỘN VI NHỰA",
+        "tone": "ALERT"
+      },
+      "bgmMood": "EMOTIONAL",
+      "sfxCue": "none",
+      "voiceTone": "SLOW_EMOTIONAL",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.45,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b35",
+      "text": "Giữ sạch đại dương không chỉ bảo vệ tôi, mà còn giữ nguyên chu trình carbon giúp ổn định khí hậu cho cả Trái Đất!",
+      "ttsText": "Giữ sạch đại dương không chỉ bảo vệ tôi, mà còn giữ nguyên chu trình các bon giúp ổn định khí hậu cho cả Trái Đất!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "VAMP_CLIMATE_THREAT",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "BẢO VỆ NGƯỜI DỌN VỆ SINH ĐẠI DƯƠNG",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b36",
+      "text": "Hóa ra cái tên \"ma cà rồng địa ngục\" chỉ là vỏ bọc hiểu lầm, bên trong lại là một sinh vật hiền lành đến bất ngờ.",
+      "ttsText": "Hóa ra cái tên ma cà rồng địa ngục chỉ là vỏ bọc hiểu lầm, bên trong lại là một sinh vật hiền lành đến bất ngờ.",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B36_GENTLE_TRUTH",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "ĐỪNG NHÌN MẶT MÀ BẮT HÌNH DONG!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b37",
+      "text": "Đôi mắt kỷ lục, sống khỏe ở vùng 3% oxy, ăn tuyết biển, lộn áo quả dứa và phun chất nhầy neon phát sáng!",
+      "ttsText": "Đôi mắt kỷ lục, sống khỏe ở vùng ba phần trăm ô xy, ăn tuyết biển, lộn áo quả dứa và phun chất nhầy nê ông phát sáng!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "VAMP_TEAM_7_SHOWCASE",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "TỔNG KẾT BỘ KỸ NĂNG ĐỈNH CAO",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "headline_pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b38",
+      "text": "Đứng cạnh Gấu nước, Tôm tích, Sứa bất tử, Axolotl, Thú mỏ vịt và Chuột chũi, tôi xứng đáng một ghế trong đội hình phá luật!",
+      "ttsText": "Đứng cạnh Gấu nước, Tôm tích, Sứa bất tử, A Xô Lốt, Thú mỏ vịt và Chuột chũi, tôi xứng đáng một ghế trong đội hình phá luật!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "NEON_CLOUD_ESCAPE",
+      "abyssDetail": "VAMP_ABYSS_B38_TEAM7_NEON",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "SIÊU NHÂN THỨ 7 CỦA HÓA RA VẬY",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b39",
+      "text": "Nếu được mượn một tuyệt kỹ từ tôi: lộn áo choàng quả dứa hay phun pháo hoa chất nhầy neon, bạn sẽ chọn chiêu nào?",
+      "ttsText": "Nếu được mượn một tuyệt kỹ từ tôi: lộn áo choàng quả dứa hay phun pháo hoa chất nhầy nê ông, bạn sẽ chọn chiêu nào?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_TEAM_7_SHOWCASE",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "BẠN CHỌN TUYỆT KỸ NÀO?",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b40",
+      "text": "À khoan nhé! Tôi chỉ phun chất nhầy phát sáng để dọa địch thôi, còn nhân vật Tập 8 mới đúng là \"tay chơi\" thứ thiệt!",
+      "ttsText": "À khoan nhé! Tôi chỉ phun chất nhầy phát sáng để dọa địch thôi, còn nhân vật Tập tám mới đúng là tay chơi thứ thiệt!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B40_WAIT_RIVAL",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "KHOAN VỘI TẮT VIDEO NHÉ!",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "tick",
+      "voiceTone": "HOOK_INTRIGUE",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b41",
+      "text": "Hắn chẳng thèm dọa suông như tôi đâu. Đụng vào hắn là ăn ngay một phát pháo hóa học nóng bỏng tay lập tức!",
+      "ttsText": "Hắn chẳng thèm dọa suông như tôi đâu. Đụng vào hắn là ăn ngay một phát pháo hóa học nóng bỏng tay lập tức!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "ANCIENT_OCEAN_FLOOR",
+      "abyssDetail": "VAMP_ABYSS_B41_SURFACE_GLOW",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "ĐỐI THỦ NÓNG BỎNG TRÊN MẶT ĐẤT",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b42",
+      "text": "Tập tiếp theo, chúng ta rời đáy biển sâu lạnh giá để lên mặt đất gặp một \"khẩu pháo hóa học\" biết đi bằng sáu chân!",
+      "ttsText": "Tập tiếp theo, chúng ta rời đáy biển sâu lạnh giá để lên mặt đất gặp một khẩu pháo hóa học biết đi bằng sáu chân!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "VAMP_BEETLE_TEASER",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "TỪ ĐÁY BIỂN LẠNH LÊN MẶT ĐẤT NÓNG!",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b43",
+      "text": "Hắn chỉ nhỏ bằng đốt ngón tay, nhưng giấu hẳn một nhà máy chế tạo chất nổ ngay trong chiếc bụng bé xíu!",
+      "ttsText": "Hắn chỉ nhỏ bằng đốt ngón tay, nhưng giấu hẳn một nhà máy chế tạo chất nổ ngay trong chiếc bụng bé xíu!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_BEETLE_TEASER",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "KHẨU PHÁO TÍ HON CỰC NGUY HIỂM!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b44",
+      "text": "Bụng hắn chia làm hai ngăn riêng biệt chứa Hydroquinone và oxy già. Khi gặp nguy hiểm, hắn mở van trộn thẳng hai chất này lại!",
+      "ttsText": "Bụng hắn chia làm hai ngăn riêng biệt chứa hi đờ rô quy nôn và ô xy già. Khi gặp nguy hiểm, hắn mở van trộn thẳng hai chất này lại!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "VAMP_BEETLE_TEASER",
+      "visualStep": 2,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "HAI BUỒNG HÓA CHẤT TRONG BỤNG",
+        "tone": "GOLD"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "tick",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b45",
+      "text": "Phản ứng nổ lập tức bắn ra tia dung dịch độc sôi sùng sục 100°C với tốc độ điên rồ lên tới 500 nhịp mỗi giây!",
+      "ttsText": "Phản ứng nổ lập tức bắn ra tia dung dịch độc sôi sùng sục một trăm độ Xê với tốc độ điên rồ lên tới năm trăm nhịp mỗi giây!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "LAVENDER_NIGHT",
+      "customVisual": "VAMP_BEETLE_TEASER",
+      "visualStep": 3,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "BẮN DUNG DỊCH SÔI 100°C!",
+        "tone": "ALERT"
+      },
+      "bgmMood": "TENSE",
+      "sfxCue": "headline_pop",
+      "voiceTone": "TENSE_CLIMAX",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b46",
+      "text": "Đỉnh nhất là dù bị cóc nuốt chửng vào bụng, hắn vẫn khai hỏa liên thanh khiến con cóc phải nôn ngược hắn ra sống nguyên!",
+      "ttsText": "Đỉnh nhất là dù bị cóc nuốt chửng vào bụng, hắn vẫn khai hỏa liên thanh khiến con cóc phải nôn ngược hắn ra sống nguyên!",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "MINT_FRESH",
+      "customVisual": "VAMP_BEETLE_TEASER",
+      "visualStep": 4,
+      "fullScreenVisual": true,
+      "cameraFraming": "FULL_BLEED_SCIENCE",
+      "kineticHeadline": {
+        "text": "BỊ CÓC NUỐT VẪN BẮN CHUI RA!",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b47",
+      "text": "Toàn bộ cơ chế chế tạo pháo hóa học của Bọ cánh cứng pháo thủ sẽ được giải mã chi tiết trong Tập 8 sắp tới nhé!",
+      "ttsText": "Toàn bộ cơ chế chế tạo pháo hóa học của Bọ cánh cứng pháo thủ sẽ được giải mã chi tiết trong Tập tám sắp tới nhé!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "TWILIGHT_DEPTHS",
+      "abyssDetail": "VAMP_ABYSS_B47_SEE_YOU_EP8",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "HẸN GẶP Ở TẬP 8 BÙNG NỔ!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b48",
+      "text": "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá siêu sinh vật phá luật nào cho Tập 9?",
+      "ttsText": "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá siêu sinh vật phá luật nào cho Tập chín?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "WARM_CREAM",
+      "customVisual": "VAMP_OUTRO_POLL",
+      "visualStep": 0,
+      "fullScreenVisual": true,
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "SAU TẬP 8 LÀM AI TIẾP?",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "pop",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.01,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b49",
+      "text": "Chọn 1 là Ếch gỗ đóng băng 65% cơ thể qua mùa đông, hay chọn 2 là Sên biển ăn cắp lục lạp để tự quang hợp?",
+      "ttsText": "Chọn một là Ếch gỗ đóng băng sáu mươi lăm phần trăm cơ thể qua mùa đông, hay chọn hai là Sên biển ăn cắp lục lạp để tự quang hợp?",
+      "stageType": "CLEAN_EXPLAINER",
+      "explainerPalette": "SKY_BLUE",
+      "customVisual": "VAMP_OUTRO_POLL",
+      "visualStep": 1,
+      "fullScreenVisual": true,
+      "cameraFraming": "SPLIT_SCREEN",
+      "kineticHeadline": {
+        "text": "CHỐT KÈO DƯỚI BÌNH LUẬN!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "ding",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "DAY",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.01,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b50",
+      "text": "Trước khi rời đi, hãy bình luận chi tiết nào về Mực ma cà rồng hôm nay khiến bạn thốt lên \"Hóa ra vậy\" nhất nhé!",
+      "ttsText": "Trước khi rời đi, hãy bình luận chi tiết nào về Mực ma cà rồng hôm nay khiến bạn thốt lên Hóa ra vậy nhất nhé!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "MARINE_SNOW_DRIFT",
+      "abyssDetail": "VAMP_ABYSS_B50_SURPRISE_COMMENT",
+      "cameraFraming": "EXTREME_CLOSEUP",
+      "kineticHeadline": {
+        "text": "BẠN BẤT NGỜ NHẤT ĐIỀU GÌ?",
+        "tone": "INFO"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b51",
+      "text": "Đừng quên nhấn Thích, Đăng Ký và bật chuông kênh Hóa Ra Vậy để không bỏ lỡ phát pháo 100°C ở Tập 8 nhé!",
+      "ttsText": "Đừng quên nhấn Thích, Đăng Ký và bật chuông kênh Hóa Ra Vậy để không bỏ lỡ phát pháo một trăm độ Xê ở Tập tám nhé!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "MARINE_SNOW_DRIFT",
+      "abyssDetail": "VAMP_ABYSS_B51_LIKE_SUB_BELL",
+      "cameraFraming": "TOP_DOWN",
+      "kineticHeadline": {
+        "text": "THÍCH, ĐĂNG KÝ & BẬT CHUÔNG!",
+        "tone": "SUCCESS"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "none",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.35,
+      "actors": [],
+      "camera": {
+        "fromScale": 1.03,
+        "toScale": 1,
+        "focusX": 960,
+        "focusY": 540
+      }
+    },
+    {
+      "id": "b52",
+      "text": "Hẹn gặp lại bạn cùng Bọ cánh cứng pháo thủ ở Tập 8. Tạm biệt và hẹn gặp lại trên kênh Hóa Ra Vậy!",
+      "ttsText": "Hẹn gặp lại bạn cùng Bọ cánh cứng pháo thủ ở Tập tám. Tạm biệt và hẹn gặp lại trên kênh Hóa Ra Vậy!",
+      "stageType": "ABYSS_OMZ_STAGE",
+      "abyssEnv": "NEON_CLOUD_ESCAPE",
+      "abyssDetail": "VAMP_ABYSS_B52_NEON_OUTRO",
+      "cameraFraming": "WIDE_OCEAN",
+      "kineticHeadline": {
+        "text": "ĐĂNG KÝ KÊNH HÓA RA VẬY!",
+        "tone": "GOLD"
+      },
+      "bgmMood": "CURIOUS",
+      "sfxCue": "sparkle",
+      "voiceTone": "CALM_STORY",
+      "timeOfDay": "NIGHT",
+      "weather": "CLEAR",
+      "transitionIn": "CUT",
+      "transitionFrames": 0,
+      "pauseAfterSec": 0.5,
+      "actors": [],
+      "camera": {
+        "fromScale": 1,
+        "toScale": 1.03,
+        "focusX": 960,
+        "focusY": 540
+      }
+    }
+  ]
+}

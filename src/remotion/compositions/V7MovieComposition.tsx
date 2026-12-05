@@ -66,6 +66,10 @@ export function normalizeSubtitleDisplayText(raw: string): string {
     .replace(/\bSơ\s+Li\s+Tem\s+Pồ(?![\p{L}\p{N}_])/giu, "Shirley Temple")
     .replace(/\bNiu\s+Sao\s+Uên(?![\p{L}\p{N}_])/giu, "New South Wales")
     .replace(/\b(?:Phơ|phờ)\s+(?:Rúc|rút)\s+Tô(?![\p{L}\p{N}_])/giu, "Fructose")
+    .replace(/\bCác\s+Chun(?![\p{L}\p{N}_])/giu, "Carl Chun")
+    .replace(/\bhê\s+mô\s+xi\s+a\s+nin(?![\p{L}\p{N}_])/giu, "Hemocyanin")
+    .replace(/\bEm\s+Ba\s+Ri(?![\p{L}\p{N}_])/giu, "MBARI")
+    .replace(/\bhi\s+đờ\s+rô\s+quy\s+nôn(?![\p{L}\p{N}_])/giu, "Hydroquinone")
     .replace(/\bU\s+Vê(?![\p{L}\p{N}_])/giu, "UV");
 }
 

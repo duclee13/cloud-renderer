@@ -20,6 +20,7 @@ export type AutoStageType =
   | "DEEP_PELAGIC_STAGE"
   | "XOCHIMILCO_LAKE_STAGE"
   | "AUSSIE_CREEK_STAGE"
+  | "ABYSS_OMZ_STAGE"
   | "OCEAN_UNDERWATER"
   | "BACKYARD_BALCONY_PET"
   | "SCIENCE_LAB_ROOM"
@@ -648,6 +649,43 @@ export type CreekDetailId =
   | "PLATY_CREEK_B55_THANK_SWIM"
   | "PLATY_CREEK_B56_UV_OUTRO";
 
+/** V24.0 Tập 18 (Video 7 Hóa Ra Vậy): 6 môi trường biển sâu 600–900m đa chiều sâu cho ABYSS_OMZ_STAGE */
+export type AbyssEnvId =
+  | "TWILIGHT_DEPTHS"
+  | "OMZ_DEAD_ZONE"
+  | "MARINE_SNOW_DRIFT"
+  | "PREDATOR_AMBUSH"
+  | "NEON_CLOUD_ESCAPE"
+  | "ANCIENT_OCEAN_FLOOR";
+
+/** V24.0 Tập 18: 24 cảnh nhân vật CuteVampireSquid trên sân khấu ABYSS_OMZ_STAGE */
+export type AbyssDetailId =
+  | "NONE"
+  | "VAMP_ABYSS_B01_VELVET_HOVER"
+  | "VAMP_ABYSS_B02_CLOSEUP_EYES"
+  | "VAMP_ABYSS_B03_TOP_DOWN_CLOAK"
+  | "VAMP_ABYSS_B06_LIVING_FOSSIL"
+  | "VAMP_ABYSS_B09_DARK_VISION"
+  | "VAMP_ABYSS_B10_OMZ_HOME"
+  | "VAMP_ABYSS_B14_OMZ_SAFE_GLIDE"
+  | "VAMP_ABYSS_B15_FILAMENT_FISH"
+  | "VAMP_ABYSS_B18_GENTLE_EATER"
+  | "VAMP_ABYSS_B19_PINEAPPLE_AMBUSH"
+  | "VAMP_ABYSS_B22_NEON_CLOUD"
+  | "VAMP_ABYSS_B25_STEALTH_LIGHTS"
+  | "VAMP_ABYSS_B28_LIFECYCLE_TWIST"
+  | "VAMP_ABYSS_B31_SNOW_CLEANER"
+  | "VAMP_ABYSS_B32_MICROPLASTIC_GLIDE"
+  | "VAMP_ABYSS_B34_SAD_EYES_PLASTIC"
+  | "VAMP_ABYSS_B36_GENTLE_TRUTH"
+  | "VAMP_ABYSS_B38_TEAM7_NEON"
+  | "VAMP_ABYSS_B40_WAIT_RIVAL"
+  | "VAMP_ABYSS_B41_SURFACE_GLOW"
+  | "VAMP_ABYSS_B47_SEE_YOU_EP8"
+  | "VAMP_ABYSS_B50_SURPRISE_COMMENT"
+  | "VAMP_ABYSS_B51_LIKE_SUB_BELL"
+  | "VAMP_ABYSS_B52_NEON_OUTRO";
+
 /** V23.0: Chủ đề giao diện bảng nghiên cứu cho HOST_EXPLAIN_OVERLAY (mặc định LAB_WHITEBOARD) */
 export type HostBoardTheme = "LAB_WHITEBOARD" | "NATURE_FIELD_BOARD";
 
@@ -783,6 +821,10 @@ export interface AutoEpisodeBeat {
   creekEnv?: CreekEnvId;
   /** V24.0 Tập 16: Chi tiết 27 cảnh trên sân khấu AUSSIE_CREEK_STAGE */
   creekDetail?: CreekDetailId;
+  /** V24.0 Tập 18: 6 môi trường biển sâu 600–900m cho ABYSS_OMZ_STAGE */
+  abyssEnv?: AbyssEnvId;
+  /** V24.0 Tập 18: Chi tiết 24 cảnh trên sân khấu ABYSS_OMZ_STAGE */
+  abyssDetail?: AbyssDetailId;
   /** V24.0 Tập 14: Góc máy điện ảnh Anti-Monotony cho mỗi beat */
   cameraFraming?: CameraFramingId;
   /** V22.5: Chế độ Freeze-Frame Host giải thích (phủ màn trắng sữa 0.84 phẳng lên nền freezeStage) */
@@ -864,6 +906,7 @@ export const VALID_STAGE_TYPES: readonly AutoStageType[] = [
   "DEEP_PELAGIC_STAGE",
   "XOCHIMILCO_LAKE_STAGE",
   "AUSSIE_CREEK_STAGE",
+  "ABYSS_OMZ_STAGE",
   "OCEAN_UNDERWATER",
   "BACKYARD_BALCONY_PET",
   "SCIENCE_LAB_ROOM",
@@ -2322,6 +2365,59 @@ function sanitizeCreekDetailId(raw: unknown): CreekDetailId | undefined {
     : undefined;
 }
 
+export const VALID_ABYSS_ENVS: readonly AbyssEnvId[] = [
+  "TWILIGHT_DEPTHS",
+  "OMZ_DEAD_ZONE",
+  "MARINE_SNOW_DRIFT",
+  "PREDATOR_AMBUSH",
+  "NEON_CLOUD_ESCAPE",
+  "ANCIENT_OCEAN_FLOOR",
+];
+
+const VALID_ABYSS_DETAILS: readonly AbyssDetailId[] = [
+  "NONE",
+  "VAMP_ABYSS_B01_VELVET_HOVER",
+  "VAMP_ABYSS_B02_CLOSEUP_EYES",
+  "VAMP_ABYSS_B03_TOP_DOWN_CLOAK",
+  "VAMP_ABYSS_B06_LIVING_FOSSIL",
+  "VAMP_ABYSS_B09_DARK_VISION",
+  "VAMP_ABYSS_B10_OMZ_HOME",
+  "VAMP_ABYSS_B14_OMZ_SAFE_GLIDE",
+  "VAMP_ABYSS_B15_FILAMENT_FISH",
+  "VAMP_ABYSS_B18_GENTLE_EATER",
+  "VAMP_ABYSS_B19_PINEAPPLE_AMBUSH",
+  "VAMP_ABYSS_B22_NEON_CLOUD",
+  "VAMP_ABYSS_B25_STEALTH_LIGHTS",
+  "VAMP_ABYSS_B28_LIFECYCLE_TWIST",
+  "VAMP_ABYSS_B31_SNOW_CLEANER",
+  "VAMP_ABYSS_B32_MICROPLASTIC_GLIDE",
+  "VAMP_ABYSS_B34_SAD_EYES_PLASTIC",
+  "VAMP_ABYSS_B36_GENTLE_TRUTH",
+  "VAMP_ABYSS_B38_TEAM7_NEON",
+  "VAMP_ABYSS_B40_WAIT_RIVAL",
+  "VAMP_ABYSS_B41_SURFACE_GLOW",
+  "VAMP_ABYSS_B47_SEE_YOU_EP8",
+  "VAMP_ABYSS_B50_SURPRISE_COMMENT",
+  "VAMP_ABYSS_B51_LIKE_SUB_BELL",
+  "VAMP_ABYSS_B52_NEON_OUTRO",
+];
+
+function sanitizeAbyssEnvId(raw: unknown): AbyssEnvId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_ABYSS_ENVS as readonly string[]).includes(norm)
+    ? (norm as AbyssEnvId)
+    : undefined;
+}
+
+function sanitizeAbyssDetailId(raw: unknown): AbyssDetailId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_ABYSS_DETAILS as readonly string[]).includes(norm)
+    ? (norm as AbyssDetailId)
+    : undefined;
+}
+
 function sanitizeCameraFramingId(raw: unknown): CameraFramingId | undefined {
   if (typeof raw !== "string") return undefined;
   const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
@@ -2491,6 +2587,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
     const lakeDetail = sanitizeLakeDetailId(rb?.lakeDetail ?? rb?.axoDetail);
     const creekEnv = sanitizeCreekEnvId(rb?.creekEnv ?? rb?.env);
     const creekDetail = sanitizeCreekDetailId(rb?.creekDetail ?? rb?.platyDetail);
+    const abyssEnv = sanitizeAbyssEnvId(rb?.abyssEnv ?? rb?.env);
+    const abyssDetail = sanitizeAbyssDetailId(rb?.abyssDetail ?? rb?.vampDetail);
     const cameraFraming = sanitizeCameraFramingId(rb?.cameraFraming);
     const oceanBubble =
       typeof rb?.oceanBubble === "string" && rb.oceanBubble.trim()
@@ -2624,6 +2722,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
       ...(lakeDetail && lakeDetail !== "NONE" ? { lakeDetail } : {}),
       ...(creekEnv ? { creekEnv } : {}),
       ...(creekDetail && creekDetail !== "NONE" ? { creekDetail } : {}),
+      ...(abyssEnv ? { abyssEnv } : {}),
+      ...(abyssDetail && abyssDetail !== "NONE" ? { abyssDetail } : {}),
       ...(cameraFraming ? { cameraFraming } : {}),
       ...(oceanBubble ? { oceanBubble } : {}),
       ...(oceanSpeaker ? { oceanSpeaker } : {}),

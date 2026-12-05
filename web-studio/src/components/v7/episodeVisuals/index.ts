@@ -10,6 +10,20 @@ import {
   FrogVernalPoolRaceVisual,
 } from './woodFrogVisualsV24';
 import {
+  VampNameMythVisual,
+  VampEyeRecordVisual,
+  VampOmzBreathVisual,
+  VampMarineSnowVisual,
+  VampPineappleDefenseVisual,
+  VampNeonMucusVisual,
+  VampCounterIllumVisual,
+  VampReproCycleVisual,
+  VampClimateThreatVisual,
+  VampTeam7ShowcaseVisual,
+  VampBeetleTeaserVisual,
+  VampOutroPollVisual,
+} from './vampireSquidVisualsV24';
+import {
   TardiSizeScaleVisual,
   TardiTunTransformVisual,
   TardiGlassCellVisual,
@@ -578,4 +592,18 @@ export const EPISODE_VISUAL_REGISTRY: Record<string, React.FC<EpisodeVisualProps
   PLATY_TEAM_5_SHOWCASE: PlatyTeam5ShowcaseVisual,
   PLATY_MOLE_RAT_TEASER: PlatyMoleRatTeaserVisual,
   PLATY_OUTRO_POLL: PlatyOutroPollVisual,
+
+  // Episode 18 / Video 7 Hóa Ra Vậy V24.0 Cinematic Animal POV (12 Full-Bleed Science Visuals: Vampire Squid)
+  VAMP_NAME_MYTH: VampNameMythVisual,
+  VAMP_EYE_RECORD: VampEyeRecordVisual,
+  VAMP_OMZ_BREATH: VampOmzBreathVisual,
+  VAMP_MARINE_SNOW: VampMarineSnowVisual,
+  VAMP_PINEAPPLE_DEFENSE: VampPineappleDefenseVisual,
+  VAMP_NEON_MUCUS: VampNeonMucusVisual,
+  VAMP_COUNTER_ILLUM: VampCounterIllumVisual,
+  VAMP_REPRO_CYCLE: VampReproCycleVisual,
+  VAMP_CLIMATE_THREAT: VampClimateThreatVisual,
+  VAMP_TEAM_7_SHOWCASE: VampTeam7ShowcaseVisual,
+  VAMP_BEETLE_TEASER: VampBeetleTeaserVisual,
+  VAMP_OUTRO_POLL: VampOutroPollVisual,
 };

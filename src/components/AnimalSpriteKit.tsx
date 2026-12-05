@@ -2559,8 +2559,19 @@ export {
   MoleRatSilhouetteHero,
   CuteCreekShrimp,
   CuteBombardierBeetle,
-  CuteVampireSquid,
   type CutePlatypusProps,
   type CutePlatypusPose,
   type PlatypusAccessoryType,
 } from "./PlatypusSpriteKit";
+
+export {
+  CuteVampireSquid,
+  BombardierBeetleSilhouetteHero,
+  CuteOrdinarySquid,
+  CuteDeepShark,
+  CuteGardenToad,
+  CuteLeafSheepSlug,
+  type CuteVampireSquidProps,
+  type CuteVampireSquidPose,
+  type VampireSquidAccessoryType,
+} from "./VampireSquidSpriteKit";
