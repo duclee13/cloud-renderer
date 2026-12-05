@@ -554,14 +554,14 @@ export const AxoGenome32bVisual: React.FC<AxoVisualProps> = (props) => {
   });
 
   if (activeStep === 0) {
-    // Beat 15: Dramatic 10× Genome Bar Chart (3.2B vs 32B) with generous clearance above bars!
-    const hHuman = Math.round(34 * grow);
-    const hAxo = Math.round(280 * grow);
+    // Beat 15: Dramatic 10× Genome Bar Chart (3.2B vs 32B) with generous >= 44px clearance below title!
+    const hHuman = Math.round(28 * grow);
+    const hAxo = Math.round(232 * grow);
     return (
       <g id="axo-visual-genome-32b-step0">
         <g transform="translate(960, 488)">
           <rect x={-660} y={-230} width={1320} height={455} rx={38} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
-          <text id="axo-b15-chart-title" x={0} y={-172} textAnchor="middle" fill="#92400E" fontSize={28} fontWeight={900} fontFamily={FONT}>
+          <text id="axo-b15-chart-title" x={0} y={-184} textAnchor="middle" fill="#92400E" fontSize={28} fontWeight={900} fontFamily={FONT}>
             SO SÁNH KÍCH THƯỚC BỘ GEN (CẶP BAZƠ ADN)
           </text>
           {/* Baseline */}
@@ -579,14 +579,14 @@ export const AxoGenome32bVisual: React.FC<AxoVisualProps> = (props) => {
           </g>
 
           {/* Center ×10 Multiplier Badge */}
-          <g transform="translate(0, -10)">
+          <g transform="translate(0, 12)">
             <circle cx={0} cy={0} r={58} fill="#FACC15" stroke={INK} strokeWidth={5} />
             <text x={0} y={13} textAnchor="middle" fill={INK} fontSize={40} fontWeight={900} fontFamily={FONT}>
               ×10
             </text>
           </g>
 
-          {/* Right Bar: Axolotl (32 Billion) — safely >= 36px below title! */}
+          {/* Right Bar: Axolotl (32 Billion) — safely >= 44px below title! */}
           <g transform="translate(265, 146)">
             <rect x={-110} y={-hAxo} width={220} height={hAxo} rx={14} fill="#EC4899" stroke={INK} strokeWidth={4.5} />
             <text x={0} y={-hAxo - 18} textAnchor="middle" fill="#BE185D" fontSize={32} fontWeight={900} fontFamily={FONT}>
@@ -791,9 +791,9 @@ export const AxoXochimilcoCrashVisual: React.FC<AxoVisualProps> = (props) => {
             MẬT ĐỘ AXOLOTL TẠI HỒ XOCHIMILCO (CON / KM²)
           </text>
           <line x1={-560} y1={146} x2={560} y2={146} stroke="#64748B" strokeWidth={4} />
-          {/* Red crash trend arrow above bars */}
-          <path d="M -310,-75 Q 20,25 350,95" fill="none" stroke="#EF4444" strokeWidth={6} strokeDasharray="14 10" />
-          <polygon points="374,102 338,76 346,112" fill="#EF4444" stroke="none" />
+          {/* Red crash trend arrow cleanly stopped >= 32px above & left of "35/km²!" */}
+          <path d="M -292,-104 Q 16,-40 318,46" fill="none" stroke="#EF4444" strokeWidth={6} strokeDasharray="14 10" />
+          <polygon points="342,56 320,30 308,60" fill="#EF4444" stroke="none" />
 
           {bars.map((b, i) => (
             <g key={i} transform={`translate(${b.x}, 146)`}>
@@ -1041,21 +1041,21 @@ export const AxoPlatypusTeaserVisual: React.FC<AxoVisualProps> = (props) => {
       {/* Left Hero: UV-Glowing Cyan-Teal Platypus Silhouette */}
       <PlatypusSilhouetteHero x={675} y={505} scale={1.82} frame={frame} variant="uv_glow" showUvBeam={true} showElectroWaves={true} />
 
-      {/* Right: Enlarged Circular Ep16 Teaser Badge (Zero text overflow!) */}
-      <g id="v24-axo-b52-ep16-badge" transform={`translate(1355, 505) scale(${pop.toFixed(3)})`}>
-        <circle cx={0} cy={0} r={206} fill="#2DD4BF" opacity={0.14} stroke="none" />
-        <circle cx={0} cy={0} r={184} fill="#0F172A" stroke="#2DD4BF" strokeWidth={6.5} />
-        <circle cx={0} cy={0} r={164} fill="none" stroke="#FACC15" strokeWidth={3} strokeDasharray="12 10" />
-        <text x={0} y={-54} textAnchor="middle" fill="#FACC15" fontSize={24} fontWeight={900} fontFamily={FONT}>
+      {/* Right: Enlarged Circular Ep16 Teaser Badge (Zero text overflow inside inner ring!) */}
+      <g id="v24-axo-b52-ep16-badge" transform={`translate(1365, 505) scale(${pop.toFixed(3)})`}>
+        <circle cx={0} cy={0} r={224} fill="#2DD4BF" opacity={0.14} stroke="none" />
+        <circle cx={0} cy={0} r={202} fill="#0F172A" stroke="#2DD4BF" strokeWidth={6.5} />
+        <circle cx={0} cy={0} r={182} fill="none" stroke="#FACC15" strokeWidth={3} strokeDasharray="12 10" />
+        <text x={0} y={-68} textAnchor="middle" fill="#FACC15" fontSize={22} fontWeight={900} fontFamily={FONT}>
           TẬP SAU • KÊNH GÓC
         </text>
-        <text x={0} y={8} textAnchor="middle" fill="#FFFFFF" fontSize={38} fontWeight={900} fontFamily={FONT}>
+        <text x={0} y={-6} textAnchor="middle" fill="#FFFFFF" fontSize={38} fontWeight={900} fontFamily={FONT}>
           THÚ MỎ VỊT
         </text>
-        <text x={0} y={56} textAnchor="middle" fill="#2DD4BF" fontSize={26} fontWeight={900} fontFamily={FONT}>
+        <text x={0} y={46} textAnchor="middle" fill="#2DD4BF" fontSize={21} fontWeight={900} fontFamily={FONT}>
           PHÁT SÁNG DƯỚI TIA UV
         </text>
-        <text x={0} y={102} textAnchor="middle" fill="#BAE6FD" fontSize={20} fontWeight={800} fontFamily={FONT}>
+        <text x={0} y={86} textAnchor="middle" fill="#BAE6FD" fontSize={17} fontWeight={800} fontFamily={FONT}>
           Đẻ trứng • Dò điện • Cựa độc!
         </text>
       </g>

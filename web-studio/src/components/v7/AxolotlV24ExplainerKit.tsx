@@ -18,24 +18,26 @@ const FONT = "'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif";
 function computeSafePillWidth(text: string, fontSize: number, minW = 240, padEachSide = 48): number {
   const est = Array.from(text).reduce((acc, ch) => {
     if (ch === " ") return acc + fontSize * 0.30;
+    if (ch === "—") return acc + fontSize * 1.00;
     if ("iíìỉĩịI1l.,:;-•!✓✕➔()~<>".includes(ch)) return acc + fontSize * 0.40;
     if (ch === ch.toUpperCase() && ch !== ch.toLowerCase()) {
       return acc + fontSize * ("MWÔƠƯĂÂĐGHNQO&".includes(ch) ? 0.86 : 0.76);
     }
-    return acc + fontSize * 0.64;
+    return acc + fontSize * 0.65;
   }, 0);
   return Math.max(minW, Math.ceil(est) + padEachSide * 2);
 }
 
-/** Accurate bold-900 width estimate so pure flat SVG leading icons sit >= 18px clear of first glyph! */
+/** Accurate bold-900 width estimate so pure flat SVG leading icons sit >= 22px clear of first glyph! */
 function estimateBoldTextWidth(text: string, fontSize: number): number {
   return Array.from(text).reduce((acc, ch) => {
-    if (ch === " ") return acc + fontSize * 0.28;
-    if ("iíìỉĩịI1l.,:;-•!✓✕➔()~<>".includes(ch)) return acc + fontSize * 0.36;
+    if (ch === " ") return acc + fontSize * 0.30;
+    if (ch === "—") return acc + fontSize * 0.96;
+    if ("iíìỉĩịI1l.,:;-•!✓✕➔()~<>".includes(ch)) return acc + fontSize * 0.38;
     if (ch === ch.toUpperCase() && ch !== ch.toLowerCase()) {
-      return acc + fontSize * ("MWÔƠƯĂÂĐGHNQO&".includes(ch) ? 0.82 : 0.72);
+      return acc + fontSize * ("MWÔƠƯĂÂĐGHNQO&".includes(ch) ? 0.84 : 0.74);
     }
-    return acc + fontSize * 0.60;
+    return acc + fontSize * 0.625;
   }, 0);
 }
 
@@ -68,10 +70,10 @@ const SafePill: React.FC<{
   leadingIcon,
   id,
 }) => {
-  const iconReserve = leadingIcon === "comment" ? 64 : leadingIcon ? 56 : 0;
+  const iconReserve = leadingIcon === "comment" ? 68 : leadingIcon === "check" ? 84 : leadingIcon ? 60 : 0;
   const w = computeSafePillWidth(text, fontSize, minWidth, padEachSide) + iconReserve;
-  const textX = leadingIcon === "comment" ? 24 : leadingIcon ? 22 : 0;
-  const iconGap = leadingIcon === "comment" ? 36 : 30;
+  const textX = leadingIcon === "comment" ? 24 : leadingIcon === "check" ? 24 : leadingIcon ? 22 : 0;
+  const iconGap = leadingIcon === "comment" ? 36 : leadingIcon === "check" ? 38 : 30;
   const iconX = leadingIcon ? Math.round(textX - estimateBoldTextWidth(text, fontSize) / 2 - iconGap) : 0;
   return (
     <g id={id} data-leading-icon={leadingIcon} transform={`translate(${cx}, ${cy})`}>
@@ -213,7 +215,7 @@ export const AxolotlV24ExplainerKit: React.FC<{
           </g>
         </g>
 
-        <SafePill cx={960} cy={768} leadingIcon="check" text="Tái tạo cơ tim liên tục • Đập bình thường • 0 mô sẹo ✓" fontSize={23} height={58} fill="#064E3B" stroke="#4ADE80" textColor="#A7F3D0" />
+        <SafePill cx={960} cy={768} leadingIcon="check" text="Tái tạo cơ tim liên tục • Đập bình thường • 0 mô sẹo" fontSize={23} height={58} fill="#064E3B" stroke="#4ADE80" textColor="#A7F3D0" />
       </g>
     );
   }
@@ -418,7 +420,7 @@ export const AxolotlV24ExplainerKit: React.FC<{
             <path d="M 0,-56 L 48,-36 L 44,12 C 38,42 18,58 0,66 C -18,58 -38,42 -44,12 L -48,-36 Z" fill="#FB923C" />
             <polygon points="4,-28 -16,4 0,4 -6,32 18,-4 2,-4" fill="#FEF08A" />
           </g>
-          <SafePill cx={0} cy={146} text="Ưu tiên cầm máu nhanh & chặn khối u" fontSize={22} height={54} fill="#7C2D12" stroke="#FB923C" textColor="#FFEDD5" minWidth={490} padEachSide={26} />
+          <SafePill cx={0} cy={146} text="Ưu tiên cầm máu nhanh & chặn khối u" fontSize={20} height={54} fill="#7C2D12" stroke="#FB923C" textColor="#FFEDD5" minWidth={570} padEachSide={44} />
         </g>
 
         <line x1={960} y1={255} x2={960} y2={735} stroke="#94A3B8" strokeWidth={4} strokeDasharray="14 12" opacity={0.65} />
@@ -438,7 +440,7 @@ export const AxolotlV24ExplainerKit: React.FC<{
           <g clipPath="url(#clip-axo-b36-right)">
             <CuteAxolotl x={0} y={-18} scale={0.72} frame={frame} pose="blastema_glow" emotion="happy" accessory="lotus_leaf_cap" />
           </g>
-          <SafePill cx={0} cy={146} text="Ưu tiên tái tạo chậm mà hoàn hảo ✓" fontSize={22} height={54} fill="#0C4A6E" stroke="#38BDF8" textColor="#BAE6FD" minWidth={490} padEachSide={26} />
+          <SafePill cx={0} cy={146} text="Ưu tiên tái tạo chậm mà hoàn hảo ✓" fontSize={20} height={54} fill="#0C4A6E" stroke="#38BDF8" textColor="#BAE6FD" minWidth={570} padEachSide={44} />
         </g>
       </g>
     );
@@ -549,7 +551,7 @@ export const AxolotlV24ExplainerKit: React.FC<{
           </defs>
           <circle cx={0} cy={0} r={96} fill="#0F172A" stroke="#C084FC" strokeWidth={5} />
           <g clipPath="url(#clip-axo-b38-jelly)">
-            <CuteImmortalJelly x={0} y={-8} scale={0.46} frame={frame} pose="front_float" accessory="star_halo" />
+            <CuteImmortalJelly x={0} y={-16} scale={0.41} frame={frame} pose="front_float" accessory="star_halo" />
           </g>
           <SafePill cx={0} cy={112} text="4. Sứa bất tử" fontSize={20} height={44} fill="#1E293B" stroke="#C084FC" textColor="#F3E8FF" minWidth={205} padEachSide={24} />
         </g>
@@ -595,7 +597,7 @@ export const AxolotlV24ExplainerKit: React.FC<{
           <SafePill cx={0} cy={166} text="CÚ ĐẤM VIÊN ĐẠN" fontSize={22} height={54} fill="#EA580C" stroke={INK} textColor="#FFFFFF" minWidth={290} padEachSide={28} />
         </g>
 
-        {/* Column 2: Immortal Jellyfish (top margin >= 24px inside dark box!) */}
+        {/* Column 2: Immortal Jellyfish (centered cleanly inside dark box with >= 37px top & bottom clearance!) */}
         <g transform={`translate(960, 495) scale(${popIn.toFixed(3)})`}>
           <defs>
             <clipPath id="clip-axo-b39-jelly">
@@ -605,7 +607,7 @@ export const AxolotlV24ExplainerKit: React.FC<{
           <rect x={-232} y={-235} width={464} height={470} rx={36} fill="#FFFFFF" stroke="#6366F1" strokeWidth={5} />
           <rect x={-194} y={-196} width={388} height={240} rx={24} fill="#0F172A" />
           <g clipPath="url(#clip-axo-b39-jelly)">
-            <CuteImmortalJelly x={0} y={-80} scale={0.60} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
+            <CuteImmortalJelly x={0} y={-83} scale={0.50} frame={frame} pose="front_float" emotion="happy" accessory="star_halo" />
           </g>
           <text x={0} y={96} textAnchor="middle" fill="#4338CA" fontSize={30} fontWeight={900} fontFamily={FONT}>
             SỨA BẤT TỬ
@@ -1064,7 +1066,7 @@ export const AxolotlV24ExplainerKit: React.FC<{
                   ?
                 </text>
               </g>
-              <SafePill cx={0} cy={124} text={c.label} fontSize={19} height={50} fill="#E0F2FE" stroke="#0284C7" textColor="#0369A1" minWidth={345} padEachSide={24} />
+              <SafePill cx={0} cy={124} text={c.label} fontSize={17} height={50} fill="#E0F2FE" stroke="#0284C7" textColor="#0369A1" minWidth={386} padEachSide={34} />
             </g>
           );
         })}

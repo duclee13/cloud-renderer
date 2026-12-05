@@ -97,17 +97,18 @@ const XochimilcoBackdropStatic: React.FC<{
           <line x1={-16} y1={744} x2={16} y2={744} stroke="#94A3B8" strokeWidth={4} />
           <line x1={-16} y1={768} x2={16} y2={768} stroke="#94A3B8" strokeWidth={4} />
         </g>
-        {/* Clean White Gravel & Smooth Tank Pebbles Bed */}
-        <path d="M 0,810 Q 480,785 960,810 T 1920,805 L 1920,1080 L 0,1080 Z" fill="#F1F5F9" stroke={INK} strokeWidth={4} />
+        {/* Dark Slate Sand & Smooth Stone Pebbles Bed (high contrast for white subtitles!) */}
+        <path d="M 0,790 Q 480,762 960,790 T 1920,782 L 1920,1080 L 0,1080 Z" fill="#334155" stroke="#0F172A" strokeWidth={4} />
+        <path d="M 0,835 Q 480,810 960,838 T 1920,828 L 1920,1080 L 0,1080 Z" fill="#1E293B" stroke="none" />
         {[220, 380, 610, 880, 1140, 1390, 1590].map((px, i) => (
           <ellipse
             key={px}
             cx={px}
-            cy={848 + (i % 2) * 18}
+            cy={824 + (i % 2) * 14}
             rx={48 + (i % 3) * 12}
-            ry={18}
-            fill={i % 2 === 0 ? "#E2E8F0" : "#CBD5E1"}
-            stroke={INK}
+            ry={16}
+            fill={i % 2 === 0 ? "#475569" : "#334155"}
+            stroke="#0F172A"
             strokeWidth={3}
           />
         ))}
