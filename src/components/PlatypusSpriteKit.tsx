@@ -69,6 +69,8 @@ export interface CutePlatypusProps {
   curiousSparkles?: boolean;
   /** Gentle waving webbed forepaw (Beat 51, 56) */
   wavePaw?: boolean;
+  /** Tightly sealed eyes, ears & nostrils for underwater blind diving (Beat 7 top_down_swim) */
+  closedTight?: boolean;
 }
 
 /** Exclusive micro-prop: compact pair of mint-green Australian eucalyptus leaves (0 blur) */
@@ -226,6 +228,7 @@ export const CutePlatypus: React.FC<CutePlatypusProps> = ({
   showBillSensors = false,
   curiousSparkles = false,
   wavePaw = false,
+  closedTight = false,
 }) => {
   const dir = flipX ? -1 : 1;
   const isUv = pose === "uv_glow";
@@ -294,15 +297,37 @@ export const CutePlatypus: React.FC<CutePlatypusProps> = ({
           fill={pal.billMain}
         />
         <path d="M 74,-12 C 102,-18 124,-12 128,0 C 124,12 102,18 74,12" fill="none" stroke={pal.billLight} strokeWidth={3} opacity={0.8} />
-        {/* Nostrils atop bill */}
-        <ellipse cx={116} cy={-7} rx={4} ry={2.4} fill={EYE_DARK} stroke="none" />
-        <ellipse cx={116} cy={7} rx={4} ry={2.4} fill={EYE_DARK} stroke="none" />
+        {/* Nostrils atop bill (tightly sealed slits when closedTight=true!) */}
+        {closedTight ? (
+          <g id="platypus-topdown-nostrils-sealed" stroke={EYE_DARK} strokeWidth={3.2} strokeLinecap="round">
+            <line x1={112} y1={-7} x2={121} y2={-7} />
+            <line x1={112} y1={7} x2={121} y2={7} />
+          </g>
+        ) : (
+          <>
+            <ellipse cx={116} cy={-7} rx={4} ry={2.4} fill={EYE_DARK} stroke="none" />
+            <ellipse cx={116} cy={7} rx={4} ry={2.4} fill={EYE_DARK} stroke="none" />
+          </>
+        )}
 
-        {/* Top-down cute eyes */}
-        <circle cx={54} cy={-18} r={5.5} fill={EYE_DARK} stroke="none" />
-        <circle cx={56} cy={-20} r={2} fill="#FFFFFF" stroke="none" />
-        <circle cx={54} cy={18} r={5.5} fill={EYE_DARK} stroke="none" />
-        <circle cx={56} cy={16} r={2} fill="#FFFFFF" stroke="none" />
+        {/* Top-down eyes (or tightly sealed eye & ear folds when diving blind on Beat 7!) */}
+        {closedTight ? (
+          <g id="platypus-eyes-sealed" fill="none" stroke={INK} strokeWidth={3.6} strokeLinecap="round">
+            {/* Tightly shut eyelid skin folds */}
+            <path d="M 47,-19 Q 54,-13 61,-19" />
+            <path d="M 47,19 Q 54,13 61,19" />
+            {/* Tightly sealed ear slits behind eyes */}
+            <line x1={34} y1={-25} x2={43} y2={-23} strokeWidth={2.8} opacity={0.85} />
+            <line x1={34} y1={25} x2={43} y2={23} strokeWidth={2.8} opacity={0.85} />
+          </g>
+        ) : (
+          <g id="platypus-eyes-open">
+            <circle cx={54} cy={-18} r={5.5} fill={EYE_DARK} stroke="none" />
+            <circle cx={56} cy={-20} r={2} fill="#FFFFFF" stroke="none" />
+            <circle cx={54} cy={18} r={5.5} fill={EYE_DARK} stroke="none" />
+            <circle cx={56} cy={16} r={2} fill="#FFFFFF" stroke="none" />
+          </g>
+        )}
 
         {/* Optional double-coat insulated air bubbles (Beat 23) */}
         {showAirBubbles && (
@@ -569,6 +594,73 @@ export const CutePlatypus: React.FC<CutePlatypusProps> = ({
    * POSE 6: BURROW_CURL — Cozy Curled Posture in Earthen Burrow (Eggs / Milk Groove)
    * ======================================================================== */
   if (pose === "burrow_curl") {
+    if (showMilkGroove) {
+      // Beat 17 dedicated nursing-belly framing: mother's head & duck bill rest far upper-left
+      // facing AWAY from her exposed warm cream abdomen so glowing milk beads strictly along
+      // the belly fur grooves (> 94 local units away from bill — zero ambiguity with mouth!)
+      return (
+        <g
+          id="animal-cute-platypus-burrow_curl"
+          data-pose={pose}
+          data-milk-zone="belly-only"
+          transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${(dir * scale).toFixed(3)}, ${(scale * breathY).toFixed(3)})`}
+          stroke={INK}
+          strokeWidth={STROKE_W}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {/* Cozy Beaver Tail tucked gently behind lower-left hip */}
+          <path d="M -78,24 C -114,56 -72,82 -14,74 C -46,60 -68,42 -68,18 Z" fill={pal.tailMain} />
+
+          {/* Wide Curled Torso angled to expose soft warm cream belly on right */}
+          <ellipse cx={18} cy={14} rx={92} ry={62} fill={pal.furMain} />
+          <ellipse cx={32} cy={22} rx={68} ry={42} fill={pal.belly} stroke="none" />
+
+          {/* Subtle soft belly-fur texture tufts framing the abdomen */}
+          <g fill="none" stroke="#B08D6A" strokeWidth={2.4} opacity={0.65}>
+            <path d="M -22,10 Q -12,18 -2,12" />
+            <path d="M 68,6 Q 78,14 86,8" />
+            <path d="M 10,52 Q 26,58 44,52" />
+          </g>
+
+          {/* Glowing Clean Milk Grooves & Droplets Beading Strictly on Belly Fur (x >= 2, y >= 14) */}
+          <g id="platypus-belly-milk-groove">
+            <path d="M -6,14 Q 32,28 72,12" fill="none" stroke="#F8FAFC" strokeWidth={7} opacity={0.88} />
+            <path d="M 2,34 Q 34,48 68,32" fill="none" stroke="#E0F2FE" strokeWidth={5.5} opacity={0.82} />
+            {[
+              [4, 18],
+              [26, 26],
+              [48, 24],
+              [66, 16],
+              [18, 42],
+              [46, 40],
+            ].map(([mx, my], idx) => {
+              const glow = 0.75 + Math.sin(frame * 0.14 + idx) * 0.25;
+              return (
+                <g key={idx} transform={`translate(${mx}, ${my})`} opacity={glow.toFixed(2)}>
+                  <circle cx={0} cy={0} r={9} fill="#BAE6FD" opacity={0.35} stroke="none" />
+                  <path d="M 0,-7 C 4,-1 5,2 5,4 A 5,5 0 1,1 -5,4 C -5,2 -4,-1 0,-7 Z" fill="#FFFFFF" stroke="#38BDF8" strokeWidth={2} />
+                </g>
+              );
+            })}
+          </g>
+
+          {/* Mother's Head Resting Comfortably Far Upper-Left, Facing LEFT Away From Belly */}
+          <ellipse cx={-66} cy={-30} rx={44} ry={36} fill={pal.furMain} />
+          <PlatypusEyes lx={-82} rx={-56} ey={-34} r={6.8} frame={frame} emotion="sleepy" />
+          <ellipse cx={-84} cy={-20} rx={7} ry={4.5} fill={pal.cheek} opacity={0.48} stroke="none" />
+
+          {/* Rubbery Duck Bill Pointing Far Left (x in [-140, -90], >= 94px away from belly milk!) */}
+          <path d="M -98,-26 C -126,-28 -144,-14 -140,2 C -134,16 -108,16 -90,4 Z" fill={pal.billMain} />
+          <ellipse cx={-120} cy={-10} rx={3.4} ry={2.2} fill={EYE_DARK} stroke="none" />
+
+          {accessory === "eucalyptus_leaf_badge" && (
+            <EucalyptusLeafBadgeOverlay cx={-64} cy={-68} scale={0.94} rotateDeg={-16} frame={frame} />
+          )}
+        </g>
+      );
+    }
+
     return (
       <g
         id="animal-cute-platypus-burrow_curl"
@@ -586,30 +678,6 @@ export const CutePlatypus: React.FC<CutePlatypusProps> = ({
         <ellipse cx={-6} cy={12} rx={84} ry={58} fill={pal.furMain} />
         {/* Warm Cream Belly Fur Patch */}
         <ellipse cx={8} cy={28} rx={56} ry={34} fill={pal.belly} stroke="none" />
-
-        {/* Optional Belly Fur Sweating Clean Glowing Milk Droplets (Beat 17!) */}
-        {showMilkGroove && (
-          <g id="platypus-belly-milk-groove">
-            <path d="M -28,22 Q 8,36 44,22" fill="none" stroke="#F8FAFC" strokeWidth={7} opacity={0.85} />
-            <path d="M -18,36 Q 10,48 38,36" fill="none" stroke="#E0F2FE" strokeWidth={5.5} opacity={0.8} />
-            {[
-              [-22, 16],
-              [-4, 26],
-              [14, 28],
-              [30, 20],
-              [2, 42],
-              [24, 38],
-            ].map(([mx, my], idx) => {
-              const glow = 0.72 + Math.sin(frame * 0.14 + idx) * 0.28;
-              return (
-                <g key={idx} transform={`translate(${mx}, ${my})`} opacity={glow.toFixed(2)}>
-                  <circle cx={0} cy={0} r={9} fill="#BAE6FD" opacity={0.35} stroke="none" />
-                  <path d="M 0,-7 C 4,-1 5,2 5,4 A 5,5 0 1,1 -5,4 C -5,2 -4,-1 0,-7 Z" fill="#FFFFFF" stroke="#38BDF8" strokeWidth={2} />
-                </g>
-              );
-            })}
-          </g>
-        )}
 
         {/* Curled Head Resting Comfortably */}
         <ellipse cx={-44} cy={-26} rx={48} ry={40} fill={pal.furMain} />
@@ -821,11 +889,53 @@ export const CuteCreekShrimp: React.FC<{
   scale?: number;
   frame: number;
   showElectricPulse?: boolean;
-}> = ({ x, y, scale = 1, frame, showElectricPulse = true }) => {
+  /** Overhead aerial view matching top_down_swim platypus (Beat 7) */
+  topDown?: boolean;
+}> = ({ x, y, scale = 1, frame, showElectricPulse = true, topDown = false }) => {
   const pulse = 1 + Math.sin(frame * 0.2) * 0.16;
+  if (topDown) {
+    const wiggle = Math.sin(frame * 0.18) * 3;
+    return (
+      <g
+        id="animal-cute-creek-shrimp"
+        data-view="top-down"
+        transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(3)})`}
+        stroke={INK}
+        strokeWidth={3.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {showElectricPulse && (
+          <g transform={`scale(${pulse.toFixed(3)})`} fill="none" stroke="#FACC15" strokeWidth={3.2}>
+            <circle cx={0} cy={0} r={44} opacity={0.45} />
+            <circle cx={0} cy={0} r={66} strokeDasharray="8 8" opacity={0.32} />
+          </g>
+        )}
+        {/* Symmetrical top-down swimming legs */}
+        <g fill="none" stroke="#FED7AA" strokeWidth={2.4}>
+          <path d="M -8,-12 L -14,-24 M 4,-14 L 4,-26 M 16,-12 L 22,-22" />
+          <path d="M -8,12 L -14,24 M 4,14 L 4,26 M 16,12 L 22,22" />
+        </g>
+        {/* Broad overhead tail fan */}
+        <path
+          d={`M -28,0 L -48,${(-15 + wiggle).toFixed(1)} L -43,0 L -48,${(15 + wiggle).toFixed(1)} Z`}
+          fill="#EA580C"
+        />
+        {/* Segmented overhead shrimp carapace */}
+        <ellipse cx={2} cy={0} rx={32} ry={14} fill="#FB923C" />
+        <path d="M -12,-11 Q -8,0 -12,11 M 2,-13 Q 6,0 2,13 M 16,-11 Q 20,0 16,11" fill="none" stroke="#C2410C" strokeWidth={2.2} />
+        {/* Symmetrical forward sweeping antennae */}
+        <path d="M 30,-6 Q 48,-22 64,-18 M 30,6 Q 48,22 64,18" fill="none" stroke="#FED7AA" strokeWidth={2.4} />
+        {/* Symmetrical top-down stalked eyes */}
+        <circle cx={24} cy={-10} r={3.6} fill={EYE_DARK} stroke="none" />
+        <circle cx={24} cy={10} r={3.6} fill={EYE_DARK} stroke="none" />
+      </g>
+    );
+  }
   return (
     <g
       id="animal-cute-creek-shrimp"
+      data-view="side"
       transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale.toFixed(3)})`}
       stroke={INK}
       strokeWidth={3.2}

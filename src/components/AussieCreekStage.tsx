@@ -11,6 +11,20 @@ import type {
 const INK = "#1E293B";
 const FONT = "'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif";
 
+/**
+ * Every RIVER_SUNLIT beat rendering CutePlatypus with pose="top_down_swim"
+ * MUST render the overhead top-down water backdrop (ripples + floating leaves)
+ * so character angle and background perspective are 100% synchronized!
+ */
+const TOP_DOWN_RIVER_DETAILS = new Set<CreekDetailId>([
+  "PLATY_CREEK_B02_TOP_SWIM",
+  "PLATY_CREEK_B23_COLD_COAT",
+  "PLATY_CREEK_B28_ANCIENT_FERN",
+  "PLATY_CREEK_B33_RESCUE_CREEK",
+  "PLATY_CREEK_B41_EVOLUTION_MASTER",
+  "PLATY_CREEK_B55_THANK_SWIM",
+]);
+
 export interface AussieCreekStageProps {
   env?: CreekEnvId;
   detail?: CreekDetailId;
@@ -33,9 +47,9 @@ export interface AussieCreekStageProps {
 
 const AussieCreekBackdropStatic: React.FC<{
   env: CreekEnvId;
-  cameraFraming: CameraFramingId;
+  useTopDownRiver: boolean;
   gradId: string;
-}> = React.memo(({ env, cameraFraming, gradId }) => {
+}> = React.memo(({ env, useTopDownRiver, gradId }) => {
   if (env === "MUSEUM_1799") {
     return (
       <g id="aussie-creek-static-MUSEUM_1799">
@@ -194,7 +208,7 @@ const AussieCreekBackdropStatic: React.FC<{
   }
 
   // Default: RIVER_SUNLIT (TOP_DOWN or Underwater/Surface Creek — both with dark bottom contrast band!)
-  if (cameraFraming === "TOP_DOWN") {
+  if (useTopDownRiver) {
     return (
       <g id="aussie-creek-static-RIVER_SUNLIT-TOP_DOWN">
         <defs>
@@ -290,6 +304,8 @@ export const AussieCreekStage: React.FC<AussieCreekStageProps> = React.memo(
     const u = Math.max(0, Math.min(1, localFrame / safeDur));
     const gradId = `aussie-creek-bg-${uid}-${env}`;
     const isWaterEnv = env === "RIVER_SUNLIT" || env === "DARK_RIVERBED" || env === "UV_NIGHT_LAB";
+    const useTopDownRiver =
+      env === "RIVER_SUNLIT" && (cameraFraming === "TOP_DOWN" || TOP_DOWN_RIVER_DETAILS.has(detail));
 
     return (
       <g
@@ -297,8 +313,9 @@ export const AussieCreekStage: React.FC<AussieCreekStageProps> = React.memo(
         data-env={env}
         data-detail={detail}
         data-camera-framing={cameraFraming}
+        data-river-view={useTopDownRiver ? "top-down" : "side"}
       >
-        <AussieCreekBackdropStatic env={env} cameraFraming={cameraFraming} gradId={gradId} />
+        <AussieCreekBackdropStatic env={env} useTopDownRiver={useTopDownRiver} gradId={gradId} />
 
         {/* Subtle Rising Creek Water Bubbles */}
         {isWaterEnv && (
@@ -334,13 +351,22 @@ export const AussieCreekStage: React.FC<AussieCreekStageProps> = React.memo(
           <CutePlatypus x={960} y={545} scale={2.15} frame={frame} pose="closeup_bill" emotion="happy" accessory="eucalyptus_leaf_badge" showBillSensors={true} />
         )}
 
-        {/* BEAT 7: DARK_RIVERBED diving down toward hidden shrimp in silt */}
+        {/* BEAT 7: DARK_RIVERBED synchronized top-down dive with eyes/ears/nostrils tightly sealed toward top-down shrimp */}
         {detail === "PLATY_CREEK_B07_DARK_DIVE" && (() => {
           const sx = interpolate(u, [0, 1], [620, 880], { easing: Easing.inOut(Easing.sin) });
           return (
             <g>
-              <CuteCreekShrimp x={1350} y={665} scale={1.2} frame={frame} showElectricPulse={true} />
-              <CutePlatypus x={sx} y={485} scale={1.55} frame={frame} pose="top_down_swim" emotion="happy" accessory="eucalyptus_leaf_badge" />
+              <CuteCreekShrimp x={1350} y={555} scale={1.22} frame={frame} showElectricPulse={true} topDown={true} />
+              <CutePlatypus
+                x={sx}
+                y={505}
+                scale={1.58}
+                frame={frame}
+                pose="top_down_swim"
+                emotion="happy"
+                accessory="eucalyptus_leaf_badge"
+                closedTight={true}
+              />
             </g>
           );
         })()}
@@ -406,14 +432,32 @@ export const AussieCreekStage: React.FC<AussieCreekStageProps> = React.memo(
           );
         })()}
 
-        {/* BEAT 29: DROUGHT_BASIN somber receding creek puddle */}
+        {/* BEAT 29: DROUGHT_BASIN grounded right inside the shrinking creek puddle */}
         {detail === "PLATY_CREEK_B29_DROUGHT_HOME" && (
-          <CutePlatypus x={960} y={565} scale={1.65} frame={frame} pose="curious_float" emotion="scared" accessory="eucalyptus_leaf_badge" />
+          <g id="platy-b29-grounded-drought">
+            <ellipse cx={960} cy={778} rx={155} ry={16} fill="none" stroke="#7DD3FC" strokeWidth={3} opacity={0.62} />
+            <CutePlatypus x={960} y={664} scale={1.54} frame={frame} pose="curious_float" emotion="scared" accessory="eucalyptus_leaf_badge" />
+          </g>
         )}
 
-        {/* BEAT 32: DROUGHT_BASIN EXTREME_CLOSEUP curled near burrow in smoky orange light */}
+        {/* BEAT 32: DROUGHT_BASIN curled tightly on the cracked mud bank right beside the puddle under smoky ash */}
         {detail === "PLATY_CREEK_B32_BUSHFIRE_SHELTER" && (
-          <CutePlatypus x={960} y={555} scale={1.98} frame={frame} pose="burrow_curl" emotion="scared" accessory="eucalyptus_leaf_badge" />
+          <g id="platy-b32-grounded-shelter">
+            {/* Subtle warm drifting bushfire ash particles (0 blur!) */}
+            <g fill="#FDBA74" opacity={0.42} stroke="none">
+              {[320, 560, 780, 1140, 1380, 1610].map((ax, i) => (
+                <circle
+                  key={ax}
+                  cx={ax + Math.sin(frame * 0.05 + i) * 18}
+                  cy={310 + ((frame * 0.9 + i * 95) % 280)}
+                  r={3.5 + (i % 2) * 2}
+                />
+              ))}
+            </g>
+            {/* Grounded dry mud bank shadow beneath curled platypus */}
+            <ellipse cx={952} cy={776} rx={172} ry={22} fill="#0F172A" opacity={0.72} stroke="none" />
+            <CutePlatypus x={960} y={658} scale={1.64} frame={frame} pose="burrow_curl" emotion="scared" accessory="eucalyptus_leaf_badge" />
+          </g>
         )}
 
         {/* BEAT 33: RIVER_SUNLIT restored creek sanctuary swimming briskly */}

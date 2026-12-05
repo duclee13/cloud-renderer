@@ -2175,9 +2175,9 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
     assert.ok(!svgNoAcc.includes('id="animal-accessory-eucalyptus_leaf_badge"'), `Non-protagonist CutePlatypus(${pose}) must not render eucalyptus_leaf_badge`);
   }
 
-  // 3. Subtitle display normalizer cleanly maps Ep16 scientific terms
+  // 3. Subtitle display normalizer cleanly maps Ep16 scientific terms (including updated phờ rút tô!)
   assert.equal(
-    normalizeSubtitleDisplayText("Gioóc So, Mô Phin, Xi Ét Ai Rô, Sơ Li Tem Pồ, Niu Sao Uên, Phơ Rúc Tô và đèn U Vê."),
+    normalizeSubtitleDisplayText("Gioóc So, Mô Phin, Xi Ét Ai Rô, Sơ Li Tem Pồ, Niu Sao Uên, phờ rút tô và đèn U Vê."),
     "George Shaw, Morphine, CSIRO, Shirley Temple, New South Wales, Fructose và đèn UV."
   );
 
@@ -2271,6 +2271,33 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
       } else {
         assert.equal(badgeCount, 1, `${beat.id} protagonist must wear exactly 1 eucalyptus_leaf_badge`);
       }
+
+      // Ep16 hotfix regression assertions on AUSSIE_CREEK_STAGE beats
+      if (["b02", "b23", "b28", "b33", "b41", "b55"].includes(beat.id)) {
+        assert.ok(
+          svg.includes('id="aussie-creek-static-RIVER_SUNLIT-TOP_DOWN"'),
+          `${beat.id} uses top_down_swim on RIVER_SUNLIT so it MUST render overhead top-down water backdrop`
+        );
+      }
+      if (beat.id === "b07") {
+        assert.ok(svg.includes('data-view="top-down"'), "Beat 7 synchronizes shrimp to top-down view");
+        assert.ok(
+          svg.includes('id="platypus-eyes-sealed"') && svg.includes('id="platypus-topdown-nostrils-sealed"'),
+          "Beat 7 seals platypus eyes, ears & nostrils tightly shut"
+        );
+      }
+      if (beat.id === "b17") {
+        assert.ok(
+          svg.includes('data-milk-zone="belly-only"') && svg.includes('id="platypus-belly-milk-groove"'),
+          "Beat 17 places milk groove strictly on belly fur away from bill"
+        );
+      }
+      if (beat.id === "b29") {
+        assert.ok(svg.includes('id="platy-b29-grounded-drought"'), "Beat 29 grounds platypus right in shrinking puddle");
+      }
+      if (beat.id === "b32") {
+        assert.ok(svg.includes('id="platy-b32-grounded-shelter"'), "Beat 32 grounds curled platypus on dry mud bank");
+      }
     } else {
       prevBeatPose = null;
       fullBleedVisualCount++;
@@ -2283,9 +2310,15 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
       assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
       assert.ok(svg.includes('id="platy-subtitle-contrast-band"'), `${beat.id} renders dark bottom contrast band for white subtitles`);
 
+      if (beat.id === "b16") {
+        assert.ok(
+          svg.includes('id="platy-b16-top-left-card"') && svg.includes('id="platy-b16-center-card"'),
+          "Beat 16 separates top cards and center Monotreme card with clean vertical clearance"
+        );
+      }
       if (beat.id === "b26") {
         const badgeCount = (svg.match(/id="animal-accessory-eucalyptus_leaf_badge"/g) || []).length;
-        assert.equal(badgeCount, 1, "Beat 26 UV split renders eucalyptus_leaf_badge ONLY on right UV protagonist");
+        assert.equal(badgeCount, 0, "Beat 26 UV museum specimen comparison uses accessory='none' on BOTH frames");
         assert.ok(svg.includes('id="clip-platy-b26-normal"') && svg.includes('id="clip-platy-b26-uv"'), "Beat 26 wraps both platypus frames in clipPath");
       }
       if (beat.id === "b38") {
@@ -2295,18 +2328,43 @@ test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose Cut
             svg.includes('id="clip-platy-b38-jelly"'),
           "Beat 38 clips all 3 trio medallions cleanly"
         );
+        assert.ok(svg.includes("scale(0.520, 0.520)"), "Beat 38 reduces jellyfish scale ~15% to 0.52 inside medallion");
       }
       if (beat.id === "b39") {
         assert.ok(svg.includes('id="clip-platy-b39-axo"') && svg.includes('id="clip-platy-b39-platy"'), "Beat 39 clips both Axolotl and Platypus cards");
+        const checkIcons = (svg.match(/data-leading-icon="check"/g) || []).length;
+        assert.equal(checkIcons, 2, "Beat 39 syncs leading check icon on BOTH left & right hero pills");
       }
       if (beat.id === "b42") {
         assert.ok(svg.includes('id="clip-platy-b42-left"') && svg.includes('id="clip-platy-b42-right"') && svg.includes("HOẶC"), "Beat 42 clips both split frames and shows Vietnamese HOẶC");
+        assert.ok(svg.includes('data-leading-icon="bolt"') && svg.includes('data-leading-icon="uv"'), "Beat 42 renders flat vector leading icons on BOTH choice pills");
+      }
+      if (beat.id === "b45") {
+        assert.ok(svg.includes('id="platy-b45-flight-arrow"') && svg.includes("<polygon"), "Beat 45 renders visible golden flight arrowhead pointing into East Africa");
       }
       if (beat.id === "b46") {
         assert.ok(svg.includes('id="v24-mole-rat-silhouette-teaser"') && svg.includes('id="v24-platy-b46-ep17-badge"'), "Beat 46 renders Mole-Rat silhouette + wide Ep17 circular badge");
       }
+      if (beat.id === "b47") {
+        assert.ok(
+          svg.includes('id="platy-b47-cancer-shield"') && svg.includes(">KHÁNG<") && svg.includes(">UNG THƯ<") && !svg.includes("KHÁNG U<"),
+          "Beat 47 widens shield and renders full KHÁNG / UNG THƯ text"
+        );
+      }
+      if (beat.id === "b48" || beat.id === "b49") {
+        assert.ok(svg.includes('data-leading-icon="cross"') && !svg.includes("✕"), `${beat.id} places vector X icon at leading start of red pill instead of trailing ✕`);
+      }
+      if (beat.id === "b50") {
+        assert.ok(svg.includes('id="platy-b50-acid-label"') && svg.includes('id="platy-b50-chili-label"'), "Beat 50 places AXIT & ỚT CAY labels cleanly outside beneath icons");
+      }
     }
   }
+
+  // Verify Ep16 hotfix VieNeu-TTS pronunciation updates
+  assert.ok(ep.beats[17].ttsText.includes("pờ rô tê in"), "Beat 18 ttsText uses pờ rô tê in");
+  assert.ok(ep.beats[18].ttsText.includes("pờ rô tê in"), "Beat 19 ttsText uses pờ rô tê in");
+  assert.ok(ep.beats[26].ttsText.includes("tia U Vê, giúp tôi"), "Beat 27 ttsText adds pause comma after tia U Vê,");
+  assert.ok(ep.beats[48].ttsText.includes("phờ rút tô"), "Beat 49 ttsText uses phờ rút tô");
 
   assert.equal(creekStageCount, 27, "Ep16 must have 27 AUSSIE_CREEK_STAGE beats");
   assert.equal(fullBleedVisualCount, 29, "Ep16 must have 29 full-bleed PLATY_* science visual beats");

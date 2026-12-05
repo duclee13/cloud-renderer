@@ -122,8 +122,8 @@
     },
     {
       "id": "b05",
-      "text": "Ông thậm chí còn vác cả kéo ra rạch thử quanh mỏ để tìm đường chỉ khâu. Kết quả là chẳng có mũi chỉ nào, tôi là hàng thật một trăm phần trăm!",
-      "ttsText": "Ông thậm chí còn vác cả kéo ra rạch thử quanh mỏ để tìm đường chỉ khâu. Kết quả là chẳng có mũi chỉ nào, tôi là hàng thật một trăm phần trăm!",
+      "text": "Ông còn cầm kéo rạch thử quanh mỏ tìm chỉ khâu. Kết quả chẳng có mũi chỉ nào, tôi là hàng thật 100%!",
+      "ttsText": "Ông còn cầm kéo rạch thử quanh mỏ tìm chỉ khâu. Kết quả chẳng có mũi chỉ nào, tôi là hàng thật một trăm phần trăm!",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "WARM_CREAM",
       "customVisual": "PLATY_1799_HOAX",
@@ -180,8 +180,8 @@
     },
     {
       "id": "b07",
-      "text": "Bạn thử nhắm tịt mắt, bịt kín tai và nín thở bịt luôn lỗ mũi rồi lặn xuống đáy sông đục ngầu kiếm ăn xem sao. Nghe bất khả thi đúng không?",
-      "ttsText": "Bạn thử nhắm tịt mắt, bịt kín tai và nín thở bịt luôn lỗ mũi rồi lặn xuống đáy sông đục ngầu kiếm ăn xem sao. Nghe bất khả thi đúng không?",
+      "text": "Thử nhắm tịt mắt, bịt kín tai và lỗ mũi rồi lặn xuống đáy sông đục kiếm ăn xem. Nghe bất khả thi đúng không?",
+      "ttsText": "Thử nhắm tịt mắt, bịt kín tai và lỗ mũi rồi lặn xuống đáy sông đục kiếm ăn xem. Nghe bất khả thi đúng không?",
       "stageType": "AUSSIE_CREEK_STAGE",
       "creekEnv": "DARK_RIVERBED",
       "creekDetail": "PLATY_CREEK_B07_DARK_DIVE",
@@ -354,8 +354,8 @@
     },
     {
       "id": "b13",
-      "text": "Nọc độc này không giết chết người, nhưng cơn đau nó gây ra khủng khiếp đến mức ngay cả thuốc giảm đau mạnh như Morphine cũng không chặn nổi!",
-      "ttsText": "Nọc độc này không giết chết người, nhưng cơn đau nó gây ra khủng khiếp đến mức ngay cả thuốc giảm đau mạnh như Mô Phin cũng không chặn nổi!",
+      "text": "Nọc độc này không giết người, nhưng cơn đau khủng khiếp đến mức thuốc giảm đau mạnh như Morphine cũng bó tay!",
+      "ttsText": "Nọc độc này không giết người, nhưng cơn đau khủng khiếp đến mức thuốc giảm đau mạnh như Mô Phin cũng bó tay!",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "LAVENDER_NIGHT",
       "customVisual": "PLATY_VENOM_SPUR",
@@ -501,7 +501,7 @@
     {
       "id": "b18",
       "text": "Vì sữa đọng ngoài lông dễ nhiễm bẩn, cơ thể mẹ tôi tiến hóa ra một loại protein kháng khuẩn siêu mạnh để bảo vệ đám con non.",
-      "ttsText": "Vì sữa đọng ngoài lông dễ nhiễm bẩn, cơ thể mẹ tôi tiến hóa ra một loại prô tê in kháng khuẩn siêu mạnh để bảo vệ đám con non.",
+      "ttsText": "Vì sữa đọng ngoài lông dễ nhiễm bẩn, cơ thể mẹ tôi tiến hóa ra một loại pờ rô tê in kháng khuẩn siêu mạnh để bảo vệ đám con non.",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "MINT_FRESH",
       "customVisual": "PLATY_EGG_MILK_LAB",
@@ -531,7 +531,7 @@
     {
       "id": "b19",
       "text": "Năm 2018, nhóm CSIRO giải mã protein xoắn lọn này, đặt tên là Shirley Temple để diệt siêu vi khuẩn kháng thuốc.",
-      "ttsText": "Năm hai nghìn không trăm mười tám, nhóm Xi Ét Ai Rô giải mã prô tê in xoắn lọn này, đặt tên là Sơ Li Tem Pồ để diệt siêu vi khuẩn kháng thuốc.",
+      "ttsText": "Năm hai nghìn không trăm mười tám, nhóm Xi Ét Ai Rô giải mã pờ rô tê in xoắn lọn này, đặt tên là Sơ Li Tem Pồ để diệt siêu vi khuẩn kháng thuốc.",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "SKY_BLUE",
       "customVisual": "PLATY_EGG_MILK_LAB",
@@ -763,7 +763,7 @@
     {
       "id": "b27",
       "text": "Tôi săn mồi ban đêm, nên giới khoa học đoán lớp lông hấp thụ tia UV giúp tôi ẩn mình trước kẻ săn mồi nhạy tia cực tím.",
-      "ttsText": "Tôi săn mồi ban đêm, nên giới khoa học đoán lớp lông hấp thụ tia U Vê giúp tôi ẩn mình trước kẻ săn mồi nhạy tia cực tím.",
+      "ttsText": "Tôi săn mồi ban đêm, nên giới khoa học đoán lớp lông hấp thụ tia U Vê, giúp tôi ẩn mình trước kẻ săn mồi nhạy tia cực tím.",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "LAVENDER_NIGHT",
       "customVisual": "PLATY_UV_GLOW",
@@ -878,8 +878,8 @@
     },
     {
       "id": "b31",
-      "text": "Hạn hán kéo dài, đại cháy rừng năm 2019 đến 2020, đập ngăn dòng và những chiếc lưới bẫy tôm kín đang cắt đứt hoàn toàn đường bơi của tôi.",
-      "ttsText": "Hạn hán kéo dài, đại cháy rừng năm hai nghìn không trăm mười chín đến hai nghìn không trăm hai mươi, đập ngăn dòng và những chiếc lưới bẫy tôm kín đang cắt đứt hoàn toàn đường bơi của tôi.",
+      "text": "Hạn hán, đại cháy rừng 2019–2020, đập ngăn dòng và lưới bẫy tôm kín đang cắt đứt đường bơi của tôi.",
+      "ttsText": "Hạn hán, đại cháy rừng hai nghìn không trăm mười chín đến hai nghìn không trăm hai mươi, đập ngăn dòng và lưới bẫy tôm kín đang cắt đứt đường bơi của tôi.",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "SOFT_SLATE",
       "customVisual": "PLATY_CRISIS_MAP",
@@ -1403,7 +1403,7 @@
     {
       "id": "b49",
       "text": "Làm sao hắn làm được vậy? Hắn bật chế độ chuyển hóa đường Fructose để nuôi tim và não không cần oxy — chiêu thức vốn chỉ có ở thực vật!",
-      "ttsText": "Làm sao hắn làm được vậy? Hắn bật chế độ chuyển hóa đường Phơ Rúc Tô để nuôi tim và não không cần ô xy, chiêu thức vốn chỉ có ở thực vật!",
+      "ttsText": "Làm sao hắn làm được vậy? Hắn bật chế độ chuyển hóa đường phờ rút tô để nuôi tim và não không cần ô xy, chiêu thức vốn chỉ có ở thực vật!",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "MINT_FRESH",
       "customVisual": "PLATY_MOLE_RAT_TEASER",

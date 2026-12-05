@@ -82,7 +82,7 @@ function estimateBoldTextWidth(text: string, fontSize: number): number {
   }, 0);
 }
 
-type PlatyLeadingIcon = "check" | "bolt" | "shield" | "comment";
+type PlatyLeadingIcon = "check" | "bolt" | "shield" | "comment" | "cross" | "uv";
 
 const SafePill: React.FC<{
   cx: number;
@@ -111,8 +111,9 @@ const SafePill: React.FC<{
   leadingIcon,
   id,
 }) => {
+  const safePad = Math.max(36, padEachSide);
   const iconReserve = leadingIcon ? 84 : 0;
-  const w = computeSafePillWidth(text, fontSize, minWidth, padEachSide) + iconReserve;
+  const w = computeSafePillWidth(text, fontSize, minWidth, safePad) + iconReserve;
   const textX = leadingIcon ? 24 : 0;
   const iconGap = 38;
   const iconX = leadingIcon
@@ -169,6 +170,28 @@ const SafePill: React.FC<{
           />
           <line x1={-7} y1={-2} x2={7} y2={-2} stroke={fill} strokeWidth={2.4} strokeLinecap="round" />
           <line x1={-7} y1={2.5} x2={3} y2={2.5} stroke={fill} strokeWidth={2.4} strokeLinecap="round" />
+        </g>
+      )}
+      {leadingIcon === "cross" && (
+        <g transform={`translate(${iconX}, 0)`}>
+          <circle cx={0} cy={0} r={12} fill={textColor} stroke="none" />
+          <path
+            d="M -4.5,-4.5 L 4.5,4.5 M 4.5,-4.5 L -4.5,4.5"
+            fill="none"
+            stroke={fill}
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {leadingIcon === "uv" && (
+        <g transform={`translate(${iconX}, 0)`}>
+          <circle cx={0} cy={0} r={12} fill={textColor} stroke="none" />
+          <path
+            d="M 0,-8 L 2.2,-2.2 L 8,0 L 2.2,2.2 L 0,8 L -2.2,2.2 L -8,0 L -2.2,-2.2 Z"
+            fill={fill}
+            stroke="none"
+          />
         </g>
       )}
       <text
@@ -703,49 +726,53 @@ export const PlatyEggMilkLabVisual: React.FC<PlatyVisualProps> = (props) => {
   });
 
   if (activeStep === 0) {
-    // Beat 16: Evolutionary Convergence Diagram — Egg-Laying + Milk-Nursing -> Monotremes (Only 5 species!)
+    // Beat 16: Evolutionary Convergence Diagram — Egg-Laying + Milk-Nursing -> Monotremes (64px clean vertical gap!)
     return (
       <g id="platy-visual-egg-milk-step0">
         <BottomSubtitleContrastBand accent="#059669" />
 
-        {/* Top Left Branch: Egg Laying */}
-        <g transform={`translate(470, 395) scale(${pop.toFixed(3)})`}>
-          <rect x={-255} y={-140} width={510} height={280} rx={32} fill="#FFFFFF" stroke="#D97706" strokeWidth={5} />
-          <path d="M 0,-96 C 32,-96 44,-38 38,-6 C 32,22 -32,22 -38,-6 C -44,-38 -32,-96 0,-96 Z" fill="#FEF3C7" stroke={INK} strokeWidth={4} />
-          <text x={0} y={70} textAnchor="middle" fill="#92400E" fontSize={27} fontWeight={900} fontFamily={FONT}>
+        {/* Top Left Branch: Egg Laying (y in [224, 452]) */}
+        <g id="platy-b16-top-left-card" transform={`translate(470, 338) scale(${pop.toFixed(3)})`}>
+          <rect x={-255} y={-114} width={510} height={228} rx={30} fill="#FFFFFF" stroke="#D97706" strokeWidth={5} />
+          <path d="M 0,-94 C 28,-94 38,-46 33,-18 C 28,6 -28,6 -33,-18 C -38,-46 -28,-94 0,-94 Z" fill="#FEF3C7" stroke={INK} strokeWidth={4} />
+          <text x={0} y={52} textAnchor="middle" fill="#92400E" fontSize={26} fontWeight={900} fontFamily={FONT}>
             ĐẺ TRỨNG (NHƯ BÒ SÁT)
           </text>
-          <text x={0} y={108} textAnchor="middle" fill={INK} fontSize={20} fontWeight={700} fontFamily={FONT}>
+          <text x={0} y={88} textAnchor="middle" fill={INK} fontSize={20} fontWeight={700} fontFamily={FONT}>
             Giữ nguyên đặc điểm cổ xưa
           </text>
         </g>
 
-        {/* Top Right Branch: Milk Nursing */}
-        <g transform={`translate(1450, 395) scale(${pop.toFixed(3)})`}>
-          <rect x={-255} y={-140} width={510} height={280} rx={32} fill="#FFFFFF" stroke="#0284C7" strokeWidth={5} />
-          <path d="M 0,-96 C 30,-48 40,-24 40,-8 A 40,40 0 1,1 -40,-8 C -40,-24 -30,-48 0,-96 Z" fill="#E0F2FE" stroke="#0284C7" strokeWidth={4} />
-          <text x={0} y={70} textAnchor="middle" fill="#0369A1" fontSize={27} fontWeight={900} fontFamily={FONT}>
+        {/* Top Right Branch: Milk Nursing (y in [224, 452]) */}
+        <g id="platy-b16-top-right-card" transform={`translate(1450, 338) scale(${pop.toFixed(3)})`}>
+          <rect x={-255} y={-114} width={510} height={228} rx={30} fill="#FFFFFF" stroke="#0284C7" strokeWidth={5} />
+          <path d="M 0,-94 C 26,-52 35,-30 35,-16 A 35,35 0 1,1 -35,-16 C -35,-30 -26,-52 0,-94 Z" fill="#E0F2FE" stroke="#0284C7" strokeWidth={4} />
+          <text x={0} y={52} textAnchor="middle" fill="#0369A1" fontSize={26} fontWeight={900} fontFamily={FONT}>
             NUÔI SỮA (NHƯ THÚ)
           </text>
-          <text x={0} y={108} textAnchor="middle" fill={INK} fontSize={20} fontWeight={700} fontFamily={FONT}>
+          <text x={0} y={88} textAnchor="middle" fill={INK} fontSize={20} fontWeight={700} fontFamily={FONT}>
             Lông dày &amp; máu nóng chuẩn thú
           </text>
         </g>
 
-        {/* Converging Lines into Center Monotreme Badge */}
-        <path d="M 725,440 Q 840,480 865,540" fill="none" stroke="#D97706" strokeWidth={7} strokeDasharray="12 8" />
-        <path d="M 1195,440 Q 1080,480 1055,540" fill="none" stroke="#0284C7" strokeWidth={7} strokeDasharray="12 8" />
+        {/* Clean Converging Dashed Arrows across the 64px gap into Center Monotreme Card */}
+        <g id="platy-b16-converging-arrows">
+          <path d="M 725,388 Q 828,438 846,502" fill="none" stroke="#D97706" strokeWidth={7} strokeDasharray="12 8" strokeLinecap="round" />
+          <polygon points="852,514 832,496 856,490" fill="#D97706" stroke="none" />
+          <path d="M 1195,388 Q 1092,438 1074,502" fill="none" stroke="#0284C7" strokeWidth={7} strokeDasharray="12 8" strokeLinecap="round" />
+          <polygon points="1068,514 1064,490 1088,496" fill="#0284C7" stroke="none" />
+        </g>
 
-        {/* Bottom Center Convergence Card */}
-        <g transform={`translate(960, 588) scale(${pop.toFixed(3)})`}>
-          <rect x={-360} y={-95} width={720} height={190} rx={34} fill="#0F172A" stroke="#10B981" strokeWidth={5.5} />
-          <text x={0} y={-24} textAnchor="middle" fill="#4ADE80" fontSize={32} fontWeight={900} fontFamily={FONT}>
+        {/* Bottom Center Convergence Card (y in [516, 688] — 64px clear below top cards!) */}
+        <g id="platy-b16-center-card" transform={`translate(960, 602) scale(${pop.toFixed(3)})`}>
+          <rect x={-360} y={-86} width={720} height={172} rx={32} fill="#0F172A" stroke="#10B981" strokeWidth={5.5} />
+          <text x={0} y={-28} textAnchor="middle" fill="#4ADE80" fontSize={31} fontWeight={900} fontFamily={FONT}>
             BỘ THÚ ĐƠN HUYỆT (MONOTREMATA)
           </text>
-          <text x={0} y={24} textAnchor="middle" fill="#E2E8F0" fontSize={23} fontWeight={800} fontFamily={FONT}>
+          <text x={0} y={18} textAnchor="middle" fill="#E2E8F0" fontSize={23} fontWeight={800} fontFamily={FONT}>
             Chỉ còn đúng 5 loài trên hơn 6.000 loài thú!
           </text>
-          <text x={0} y={62} textAnchor="middle" fill="#99F6E4" fontSize={20} fontWeight={700} fontFamily={FONT}>
+          <text x={0} y={54} textAnchor="middle" fill="#99F6E4" fontSize={20} fontWeight={700} fontFamily={FONT}>
             1 loài Thú mỏ vịt + 4 loài Nhím mỏ (Echidna)
           </text>
         </g>
@@ -1016,7 +1043,7 @@ export const PlatyUvGlowVisual: React.FC<PlatyVisualProps> = (props) => {
           </text>
         </g>
 
-        {/* Right: UV Light Biofluorescence (Mammalia 2020) */}
+        {/* Right: UV Light Biofluorescence Museum Specimen (Mammalia 2020 — accessory="none" synced with left!) */}
         <g transform={`translate(1375, 470) scale(${pop.toFixed(3)})`}>
           <defs>
             <clipPath id="clip-platy-b26-uv">
@@ -1026,12 +1053,12 @@ export const PlatyUvGlowVisual: React.FC<PlatyVisualProps> = (props) => {
           <rect x={-320} y={-218} width={640} height={436} rx={36} fill="#0F172A" stroke="#2DD4BF" strokeWidth={5.5} />
           <rect x={-284} y={-188} width={568} height={236} rx={24} fill="#09051A" stroke="#A855F7" strokeWidth={3} />
           <g clipPath="url(#clip-platy-b26-uv)">
-            <CutePlatypus x={0} y={-62} scale={1.08} frame={frame} pose="uv_glow" accessory="eucalyptus_leaf_badge" />
+            <CutePlatypus x={0} y={-62} scale={1.08} frame={frame} pose="uv_glow" accessory="none" />
           </g>
           <text x={0} y={98} textAnchor="middle" fill="#5EEAD4" fontSize={29} fontWeight={900} fontFamily={FONT}>
             DƯỚI ĐÈN TIA CỰC TÍM UV
           </text>
-          <SafePill cx={0} cy={156} leadingIcon="check" text="Xanh lam-lục • Mammalia 2020" fontSize={20} height={48} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={420} padEachSide={34} />
+          <SafePill cx={0} cy={156} leadingIcon="check" text="Xanh lam-lục • Mammalia 2020" fontSize={20} height={48} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={420} padEachSide={36} />
         </g>
 
         <SafePill cx={960} cy={752} text="Hơn 200 năm không ai hay — mãi đến năm 2020 mới tình cờ phát hiện!" fontSize={22} fill="#1E1B4B" stroke="#2DD4BF" textColor="#CCFBF1" />
@@ -1361,7 +1388,7 @@ export const PlatyPowerGridVisual: React.FC<PlatyVisualProps> = (props) => {
         <g clipPath="url(#clip-platy-b42-left)">
           <CutePlatypus x={-35} y={-56} scale={1.18} frame={frame} pose="blind_dive" accessory="eucalyptus_leaf_badge" />
         </g>
-        <SafePill cx={0} cy={144} leadingIcon="bolt" text="MỎ DÒ ĐIỆN 3D TRONG BÓNG TỐI" fontSize={20} height={52} fill="#082F49" stroke="#38BDF8" textColor="#BAE6FD" minWidth={470} padEachSide={34} />
+        <SafePill cx={0} cy={144} leadingIcon="bolt" text="MỎ DÒ ĐIỆN 3D TRONG BÓNG TỐI" fontSize={19} height={52} fill="#082F49" stroke="#38BDF8" textColor="#BAE6FD" minWidth={440} padEachSide={36} />
       </g>
 
       {/* Center Vietnamese "HOẶC" Badge */}
@@ -1384,7 +1411,7 @@ export const PlatyPowerGridVisual: React.FC<PlatyVisualProps> = (props) => {
         <g clipPath="url(#clip-platy-b42-right)">
           <CutePlatypus x={0} y={-56} scale={1.16} frame={frame} pose="uv_glow" accessory="eucalyptus_leaf_badge" />
         </g>
-        <SafePill cx={0} cy={144} text="LÔNG PHÁT QUANG DƯỚI TIA UV" fontSize={20} height={52} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={460} padEachSide={36} />
+        <SafePill cx={0} cy={144} leadingIcon="uv" text="LÔNG PHÁT QUANG DƯỚI TIA UV" fontSize={19} height={52} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={440} padEachSide={36} />
       </g>
 
       <SafePill cx={960} cy={752} leadingIcon="comment" text="Bình luận siêu năng lực bạn muốn mượn nhất nhé!" fontSize={22} fill="#1E1B4B" stroke="#FACC15" textColor="#FEF08A" />
@@ -1445,7 +1472,7 @@ export const PlatyTeam5ShowcaseVisual: React.FC<PlatyVisualProps> = (props) => {
           </text>
         </g>
 
-        {/* 3. Immortal Jellyfish (generous >= 28px clearance for star_halo & tentacles!) */}
+        {/* 3. Immortal Jellyfish (compact scale 0.52 & raised y=-26 so star_halo + all tentacles stay comfortably inside r=144!) */}
         <g transform={`translate(1485, 455) scale(${pop.toFixed(3)})`}>
           <defs>
             <clipPath id="clip-platy-b38-jelly">
@@ -1454,7 +1481,7 @@ export const PlatyTeam5ShowcaseVisual: React.FC<PlatyVisualProps> = (props) => {
           </defs>
           <circle cx={0} cy={0} r={148} fill="#0F172A" stroke="#C084FC" strokeWidth={5.5} />
           <g clipPath="url(#clip-platy-b38-jelly)">
-            <CuteImmortalJelly x={0} y={-14} scale={0.62} frame={frame} pose="front_float" accessory="star_halo" />
+            <CuteImmortalJelly x={0} y={-26} scale={0.52} frame={frame} pose="front_float" accessory="star_halo" />
           </g>
           <SafePill cx={0} cy={176} text="3. SỨA BẤT TỬ" fontSize={22} height={50} fill="#2E1065" stroke="#C084FC" textColor="#F3E8FF" minWidth={270} padEachSide={36} />
           <text x={0} y={226} textAnchor="middle" fill="#CBD5E1" fontSize={21} fontWeight={700} fontFamily={FONT}>
@@ -1487,7 +1514,7 @@ export const PlatyTeam5ShowcaseVisual: React.FC<PlatyVisualProps> = (props) => {
         <text x={0} y={102} textAnchor="middle" fill="#BE185D" fontSize={30} fontWeight={900} fontFamily={FONT}>
           4. KỲ GIÔNG AXOLOTL
         </text>
-        <SafePill cx={0} cy={158} leadingIcon="check" text="Tái sinh cả tim & não — 0 sẹo" fontSize={20} height={48} fill="#831843" stroke="#F472B6" textColor="#FCE7F3" minWidth={440} padEachSide={34} />
+        <SafePill cx={0} cy={158} leadingIcon="check" text="Tái sinh cả tim & não — 0 sẹo" fontSize={19} height={48} fill="#831843" stroke="#F472B6" textColor="#FCE7F3" minWidth={420} padEachSide={36} />
       </g>
 
       {/* Right Hero: Ep 5 UV Platypus */}
@@ -1505,7 +1532,7 @@ export const PlatyTeam5ShowcaseVisual: React.FC<PlatyVisualProps> = (props) => {
         <text x={0} y={102} textAnchor="middle" fill="#5EEAD4" fontSize={30} fontWeight={900} fontFamily={FONT}>
           5. THÚ MỎ VỊT
         </text>
-        <SafePill cx={0} cy={158} text="Đẻ trứng • Cựa độc • Phát sáng UV" fontSize={20} height={48} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={450} padEachSide={34} />
+        <SafePill cx={0} cy={158} leadingIcon="check" text="Đẻ trứng • Cựa độc • Phát sáng UV" fontSize={19} height={48} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={440} padEachSide={36} />
       </g>
 
       <SafePill cx={960} cy={752} text="5 mảnh ghép khó tin nhất của sự sống trên Trái Đất!" fontSize={22} fill="#1E1B4B" stroke="#FACC15" textColor="#FEF08A" />
@@ -1547,10 +1574,6 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
             <path d="M 325,-15 C 405,-75 540,-62 590,22 C 608,95 545,158 438,154 C 350,148 288,88 325,-15 Z" />
           </g>
 
-          {/* Dashed Golden Flight Arc Right (Australia) -> Left (East Africa) */}
-          <path d="M 430,36 Q 0,-168 -415,24" fill="none" stroke="#FACC15" strokeWidth={7} strokeDasharray="18 14" strokeLinecap="round" />
-          <polygon points="-442,36 -402,38 -420,4" fill="#FACC15" stroke="none" />
-
           {/* Origin: Australia (Clipped Platypus) */}
           <g transform="translate(455, 42)">
             <defs>
@@ -1562,7 +1585,7 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
             <g clipPath="url(#clip-platy-b45-aus)">
               <CutePlatypus x={0} y={2} scale={0.62} frame={frame} pose="uv_glow" accessory="eucalyptus_leaf_badge" />
             </g>
-            <SafePill cx={0} cy={120} text="SÔNG SUỐI ÚC" fontSize={19} height={44} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={220} padEachSide={26} />
+            <SafePill cx={0} cy={120} text="SÔNG SUỐI ÚC" fontSize={19} height={44} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={220} padEachSide={36} />
           </g>
 
           {/* Destination: East Africa Underground (?) */}
@@ -1572,7 +1595,13 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
             <text x={0} y={26} textAnchor="middle" fill="#FACC15" fontSize={86} fontWeight={900} fontFamily={FONT}>
               ?
             </text>
-            <SafePill cx={0} cy={120} text="LÒNG ĐẤT ĐÔNG PHI" fontSize={19} height={44} fill="#78350F" stroke="#FACC15" textColor="#FEF08A" minWidth={250} padEachSide={26} />
+            <SafePill cx={0} cy={120} text="LÒNG ĐẤT ĐÔNG PHI" fontSize={19} height={44} fill="#78350F" stroke="#FACC15" textColor="#FEF08A" minWidth={250} padEachSide={36} />
+          </g>
+
+          {/* Dashed Golden Flight Arc + Crisp Visible Arrowhead Rendered ABOVE Circles Pointing Into East Africa! */}
+          <g id="platy-b45-flight-arrow">
+            <path d="M 396,-24 Q 0,-195 -356,-26" fill="none" stroke="#FACC15" strokeWidth={7} strokeDasharray="18 14" strokeLinecap="round" />
+            <polygon points="-384,-13 -358,-46 -342,-12" fill="#FACC15" stroke="#0F172A" strokeWidth={3} strokeLinejoin="round" />
           </g>
         </g>
 
@@ -1658,7 +1687,7 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
           </g>
 
           {/* Right Bar: Naked Mole-Rat (>30 years) */}
-          <g transform="translate(230, 142)">
+          <g transform="translate(215, 142)">
             <rect x={-105} y={-hMoleRat} width={210} height={hMoleRat} rx={14} fill="#10B981" stroke={INK} strokeWidth={4.5} />
             <text x={0} y={-hMoleRat - 18} textAnchor="middle" fill="#047857" fontSize={32} fontWeight={900} fontFamily={FONT}>
               &gt;30 năm!
@@ -1668,14 +1697,14 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
             </text>
           </g>
 
-          {/* Far Right DNA Shield Emblem */}
-          <g transform="translate(505, -6)" stroke={INK} strokeWidth={4} strokeLinejoin="round">
-            <path d="M 0,-68 L 56,-44 L 50,16 C 44,50 22,68 0,76 C -22,68 -44,50 -50,16 L -56,-44 Z" fill="#064E3B" stroke="#10B981" strokeWidth={5} />
-            <text x={0} y={-8} textAnchor="middle" fill="#FEF08A" fontSize={24} fontWeight={900} fontFamily={FONT} stroke="none">
-              ADN
+          {/* Far Right Widened Cancer-Resistant Shield Emblem (KHÁNG / UNG THƯ cleanly enclosed!) */}
+          <g id="platy-b47-cancer-shield" transform="translate(500, -8)" stroke={INK} strokeWidth={4} strokeLinejoin="round">
+            <path d="M 0,-82 L 96,-54 L 88,18 C 78,60 36,84 0,94 C -36,84 -78,60 -88,18 L -96,-54 Z" fill="#064E3B" stroke="#10B981" strokeWidth={5.5} />
+            <text x={0} y={-12} textAnchor="middle" fill="#FEF08A" fontSize={26} fontWeight={900} fontFamily={FONT} stroke="none">
+              KHÁNG
             </text>
-            <text x={0} y={24} textAnchor="middle" fill="#6EE7B7" fontSize={18} fontWeight={900} fontFamily={FONT} stroke="none">
-              KHÁNG U
+            <text x={0} y={24} textAnchor="middle" fill="#6EE7B7" fontSize={23} fontWeight={900} fontFamily={FONT} stroke="none">
+              UNG THƯ
             </text>
           </g>
         </g>
@@ -1701,7 +1730,7 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
           <text x={0} y={76} textAnchor="middle" fill="#FECACA" fontSize={25} fontWeight={800} fontFamily={FONT}>
             Tế bào não bắt đầu tổn thương nặng
           </text>
-          <SafePill cx={0} cy={146} text="Mức báo động sinh tử ✕" fontSize={20} height={48} fill="#0F172A" stroke="#EF4444" textColor="#FCA5A5" minWidth={340} padEachSide={34} />
+          <SafePill cx={0} cy={146} leadingIcon="cross" text="Mức báo động sinh tử" fontSize={20} height={48} fill="#0F172A" stroke="#EF4444" textColor="#FCA5A5" minWidth={340} padEachSide={36} />
         </g>
 
         {/* Center 0% O2 Gauge */}
@@ -1718,14 +1747,14 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
         {/* Right: Naked Mole-Rat (18 Minutes!) */}
         <g transform={`translate(1355, 470) scale(${pop.toFixed(3)})`}>
           <rect x={-325} y={-208} width={650} height={416} rx={36} fill="#0F172A" stroke="#2DD4BF" strokeWidth={5.5} />
-          <SafePill cx={0} cy={-144} text="0% OXY • CHUỘT CHŨI TRỤI LÔNG" fontSize={20} height={46} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={460} padEachSide={32} />
+          <SafePill cx={0} cy={-144} text="0% OXY • CHUỘT CHŨI TRỤI LÔNG" fontSize={20} height={46} fill="#134E4A" stroke="#2DD4BF" textColor="#CCFBF1" minWidth={460} padEachSide={36} />
           <text x={0} y={10} textAnchor="middle" fill="#4ADE80" fontSize={86} fontWeight={900} fontFamily={FONT}>
             18 PHÚT
           </text>
           <text x={0} y={76} textAnchor="middle" fill="#A7F3D0" fontSize={25} fontWeight={800} fontFamily={FONT}>
             Sống khỏe &amp; hồi phục hoàn toàn!
           </text>
-          <SafePill cx={0} cy={146} leadingIcon="check" text="Không tổn thương não" fontSize={20} height={48} fill="#064E3B" stroke="#4ADE80" textColor="#ECFDF5" minWidth={340} padEachSide={34} />
+          <SafePill cx={0} cy={146} leadingIcon="check" text="Không tổn thương não" fontSize={20} height={48} fill="#064E3B" stroke="#4ADE80" textColor="#ECFDF5" minWidth={340} padEachSide={36} />
         </g>
 
         <SafePill cx={960} cy={752} text="Kỷ lục sinh tồn không tưởng trong đường hầm cạn sạch oxy!" fontSize={22} fill="#0F172A" stroke="#2DD4BF" textColor="#CCFBF1" />
@@ -1752,7 +1781,7 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
           <text x={0} y={8} textAnchor="middle" fill="#0369A1" fontSize={26} fontWeight={900} fontFamily={FONT}>
             GLUCOSE
           </text>
-          <SafePill cx={0} cy={138} text="Hết oxy ➔ Ngừng tạo năng lượng ✕" fontSize={20} height={50} fill="#FEE2E2" stroke="#EF4444" textColor="#991B1B" minWidth={450} padEachSide={32} />
+          <SafePill cx={0} cy={138} leadingIcon="cross" text="Hết oxy ➔ Ngừng tạo năng lượng" fontSize={18} height={50} fill="#FEE2E2" stroke="#EF4444" textColor="#991B1B" minWidth={420} padEachSide={36} />
         </g>
 
         {/* Center Switch Arrow */}
@@ -1776,7 +1805,7 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
           <text x={0} y={8} textAnchor="middle" fill="#4ADE80" fontSize={26} fontWeight={900} fontFamily={FONT}>
             FRUCTOSE
           </text>
-          <SafePill cx={0} cy={138} leadingIcon="check" text="Chuyển hóa như thực vật nuôi tim & não" fontSize={20} height={50} fill="#065F46" stroke="#34D399" textColor="#ECFDF5" minWidth={490} padEachSide={32} />
+          <SafePill cx={0} cy={138} leadingIcon="check" text="Chuyển hóa như thực vật nuôi tim & não" fontSize={18} height={50} fill="#065F46" stroke="#34D399" textColor="#ECFDF5" minWidth={440} padEachSide={36} />
         </g>
 
         <SafePill cx={960} cy={752} leadingIcon="bolt" text="Đổi sang động cơ Fructose không cần oxy — Chiêu thức của thực vật!" fontSize={22} fill="#064E3B" stroke="#34D399" textColor="#A7F3D0" />
@@ -1796,20 +1825,24 @@ export const PlatyMoleRatTeaserVisual: React.FC<PlatyVisualProps> = (props) => {
           LÀN DA MIỄN NHIỄM CẢM GIÁC ĐAU RÁT
         </text>
 
-        {/* Left: Acid Drop & Red Chili Pepper Bouncing Back */}
-        <g transform={`translate(${(-385 - deflect).toFixed(1)}, 10)`}>
-          {/* Green Acid Drop */}
-          <g transform="translate(-70, -45)">
-            <path d="M 0,-44 C 24,-10 32,8 32,20 A 32,32 0 1,1 -32,20 C -32,8 -24,-10 0,-44 Z" fill="#84CC16" stroke={INK} strokeWidth={3.5} />
-            <text x={0} y={24} textAnchor="middle" fill="#1A2E05" fontSize={18} fontWeight={900} fontFamily={FONT}>
+        {/* Left: Acid Drop & Red Chili Pepper Bouncing Back — Labels Placed Cleanly Underneath Both Icons! */}
+        <g transform={`translate(${(-395 - deflect).toFixed(1)}, 0)`}>
+          {/* Green Acid Drop + External Bottom Label */}
+          <g id="platy-b50-acid-group" transform="translate(-110, -18)">
+            <path d="M 0,-50 C 28,-12 36,10 36,24 A 36,36 0 1,1 -36,24 C -36,10 -28,-12 0,-50 Z" fill="#84CC16" stroke={INK} strokeWidth={3.5} />
+            <ellipse cx={-12} cy={18} rx={7} ry={12} transform="rotate(-14 -12 18)" fill="#ECFCCB" opacity={0.72} stroke="none" />
+            <text id="platy-b50-acid-label" x={0} y={96} textAnchor="middle" fill="#BEF264" fontSize={23} fontWeight={900} fontFamily={FONT}>
               AXIT
             </text>
           </g>
-          {/* Red Chili Vector */}
-          <g transform="translate(40, 45) rotate(-18)">
-            <path d="M -42,-8 C -10,-32 34,-20 56,16 C 18,34 -24,22 -42,-8 Z" fill="#EF4444" stroke={INK} strokeWidth={3.5} />
-            <path d="M -42,-8 Q -58,-18 -64,-6" fill="none" stroke="#22C55E" strokeWidth={6} strokeLinecap="round" />
-            <text x={8} y={10} textAnchor="middle" fill="#FEF08A" fontSize={18} fontWeight={900} fontFamily={FONT}>
+          {/* Red Chili Vector + External Bottom Label (aligned horizontally with AXIT!) */}
+          <g id="platy-b50-chili-group" transform="translate(110, -12)">
+            <g transform="rotate(-16)">
+              <path d="M -46,-10 C -12,-36 38,-22 62,18 C 20,38 -26,26 -46,-10 Z" fill="#EF4444" stroke={INK} strokeWidth={3.5} />
+              <path d="M -26,-10 C 0,-22 26,-14 42,6" fill="none" stroke="#FCA5A5" strokeWidth={4} strokeLinecap="round" opacity={0.75} />
+              <path d="M -46,-10 Q -62,-22 -70,-8" fill="none" stroke="#22C55E" strokeWidth={7} strokeLinecap="round" />
+            </g>
+            <text id="platy-b50-chili-label" x={0} y={90} textAnchor="middle" fill="#FCA5A5" fontSize={23} fontWeight={900} fontFamily={FONT}>
               ỚT CAY
             </text>
           </g>
