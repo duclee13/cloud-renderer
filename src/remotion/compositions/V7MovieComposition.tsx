@@ -59,7 +59,14 @@ export function normalizeSubtitleDisplayText(raw: string): string {
     .replace(/\bMa\s+ri\s+a\s+na\b/gi, "Mariana")
     .replace(/\bMê\s+Hi\s+Cô(?![\p{L}\p{N}_])/giu, "Mexico")
     .replace(/\bA\s+Xô\s+Lốt(?![\p{L}\p{N}_])/giu, "Axolotl")
-    .replace(/\bXô\s+Chi\s+Min\s+Cô(?![\p{L}\p{N}_])/giu, "Xochimilco");
+    .replace(/\bXô\s+Chi\s+Min\s+Cô(?![\p{L}\p{N}_])/giu, "Xochimilco")
+    .replace(/\bGioóc\s+So(?![\p{L}\p{N}_])/giu, "George Shaw")
+    .replace(/\bMô\s+Phin(?![\p{L}\p{N}_])/giu, "Morphine")
+    .replace(/\bXi\s+Ét\s+Ai\s+Rô(?![\p{L}\p{N}_])/giu, "CSIRO")
+    .replace(/\bSơ\s+Li\s+Tem\s+Pồ(?![\p{L}\p{N}_])/giu, "Shirley Temple")
+    .replace(/\bNiu\s+Sao\s+Uên(?![\p{L}\p{N}_])/giu, "New South Wales")
+    .replace(/\bPhơ\s+Rúc\s+Tô(?![\p{L}\p{N}_])/giu, "Fructose")
+    .replace(/\bU\s+Vê(?![\p{L}\p{N}_])/giu, "UV");
 }
 
 export interface HybridRenderConfig {

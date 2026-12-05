@@ -38,6 +38,7 @@ import {
   CuteMantisShrimp,
   CuteImmortalJelly,
   CuteAxolotl,
+  CutePlatypus,
   type AnimalAccessoryType,
   type AnimalAgeVariant,
   type WoodFrogFreezeState,
@@ -45,6 +46,7 @@ import {
   type CuteMantisPose,
   type CuteJellyPose,
   type CuteAxolotlPose,
+  type CutePlatypusPose,
 } from "../src/components/AnimalSpriteKit";
 import {
   UniversalAutoStage,
@@ -2113,4 +2115,229 @@ test("V24 #12: Episode 15 Axolotl (62 beats ANIMAL_POV, 7-pose CuteAxolotl + wil
   const registered = validatorMod.loadRegisteredCustomVisuals();
   const report = validatorMod.validateEpisodeData(rawJson, registered);
   assert.equal(report.errors.length, 0, `Ep15 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
+});
+
+test("V24 #13: Episode 16 Platypus (56 beats ANIMAL_POV, 0 timeBadge, 7-pose CutePlatypus, 6-env AussieCreekStage, 11 Full-Bleed Science Visuals, dark subtitle band, Ep17 Mole-Rat Teaser, strict clipPath & 0 emojis)", async () => {
+  // 1. Static zero-blur/forbidden SVG & zero-emoji audit on all new Episode 16 source files
+  const FORBIDDEN_EMOJIS = /[⏪💬🔒🛡️🧬⏸⚡🔥💧🧪🦆]/u;
+  for (const rel of [
+    "../src/components/PlatypusSpriteKit.tsx",
+    "../src/components/AussieCreekStage.tsx",
+    "../src/components/v7/episodeVisuals/platypusVisualsV24.tsx",
+  ]) {
+    const src = fs.readFileSync(path.resolve(__dirname, rel), "utf8");
+    assertZeroForbiddenSvg(src, rel);
+    assert.ok(!FORBIDDEN_EMOJIS.test(src), `${rel} must contain 0 forbidden color/unicode emojis`);
+  }
+
+  // 2. CutePlatypus renders ALL 7 distinct poses + exclusive eucalyptus_leaf_badge + strokeWidth=3.5 with 0 blur
+  const allPlatyPoses: readonly CutePlatypusPose[] = [
+    "curious_float",
+    "closeup_bill",
+    "blind_dive",
+    "spur_defense",
+    "uv_glow",
+    "burrow_curl",
+    "top_down_swim",
+  ];
+  for (const pose of allPlatyPoses) {
+    const svgProtag = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CutePlatypus, {
+          x: 960,
+          y: 540,
+          frame: 24,
+          pose,
+          accessory: "eucalyptus_leaf_badge",
+        })
+      )
+    );
+    assert.ok(svgProtag.includes(`data-pose="${pose}"`), `CutePlatypus renders pose=${pose}`);
+    assert.ok(svgProtag.includes('id="animal-accessory-eucalyptus_leaf_badge"'), `CutePlatypus renders exclusive eucalyptus_leaf_badge on pose=${pose}`);
+    assert.ok(svgProtag.includes('stroke-width="3.5"'), "CutePlatypus preserves strokeWidth=3.5");
+    assertZeroForbiddenSvg(svgProtag, `CutePlatypus(${pose})`);
+
+    const svgNoAcc = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CutePlatypus, {
+          x: 960,
+          y: 540,
+          frame: 24,
+          pose,
+          accessory: "none",
+        })
+      )
+    );
+    assert.ok(!svgNoAcc.includes('id="animal-accessory-eucalyptus_leaf_badge"'), `Non-protagonist CutePlatypus(${pose}) must not render eucalyptus_leaf_badge`);
+  }
+
+  // 3. Subtitle display normalizer cleanly maps Ep16 scientific terms
+  assert.equal(
+    normalizeSubtitleDisplayText("Gioóc So, Mô Phin, Xi Ét Ai Rô, Sơ Li Tem Pồ, Niu Sao Uên, Phơ Rúc Tô và đèn U Vê."),
+    "George Shaw, Morphine, CSIRO, Shirley Temple, New South Wales, Fructose và đèn UV."
+  );
+
+  // 4. Load & verify Episode 16 JSON (synced studio + root copies)
+  const epStudioPath = path.resolve(__dirname, "../episodes/tai_sao_thu_mo_vit_ky_la_nhat_hanh_tinh_v24.json");
+  const epRootPath = path.resolve(__dirname, "../../tai_sao_thu_mo_vit_ky_la_nhat_hanh_tinh_v24.json");
+  assert.ok(fs.existsSync(epStudioPath), "Missing web-studio/episodes/tai_sao_thu_mo_vit_ky_la_nhat_hanh_tinh_v24.json");
+  assert.ok(fs.existsSync(epRootPath), "Missing synced root tai_sao_thu_mo_vit_ky_la_nhat_hanh_tinh_v24.json");
+
+  const rawText = fs.readFileSync(epStudioPath, "utf8");
+  const rootText = fs.readFileSync(epRootPath, "utf8");
+  assert.equal(rawText, rootText, "Root copy and web-studio copy of Ep16 V24 JSON must stay synced");
+  assert.ok(!rawText.includes('"timeBadge"'), "Ep16 JSON must completely omit timeBadge on all 56 beats");
+
+  const rawJson = JSON.parse(rawText);
+  const ep = sanitizeAndValidateEpisode(rawJson);
+
+  assert.equal(ep.storyMode, "ANIMAL_POV");
+  assert.equal(ep.bgmEnabled, true);
+  assert.equal(ep.sfxEnabled, true);
+  assert.equal(ep.beats.length, 56, "Ep16 must have exactly 56 beats");
+
+  const expectedPlatyVisuals = new Set([
+    "PLATY_1799_HOAX",
+    "PLATY_ELECTRO_RADAR",
+    "PLATY_VENOM_SPUR",
+    "PLATY_EGG_MILK_LAB",
+    "PLATY_WEIRD_ANATOMY",
+    "PLATY_UV_GLOW",
+    "PLATY_CRISIS_MAP",
+    "PLATY_POWER_GRID",
+    "PLATY_TEAM_5_SHOWCASE",
+    "PLATY_MOLE_RAT_TEASER",
+    "PLATY_OUTRO_POLL",
+  ]);
+  const seenVisuals = new Set<string>();
+  const seenEnvs = new Set<string>();
+  const seenCreekPoses = new Set<string>();
+  let creekStageCount = 0;
+  let fullBleedVisualCount = 0;
+  let prevBeatPose: string | null = null;
+
+  for (const beat of ep.beats) {
+    assert.notEqual(beat.stageType, "HOST_EXPLAIN_OVERLAY", `${beat.id} must not use HOST_EXPLAIN_OVERLAY`);
+    assert.equal(beat.chapterBanner, undefined, `${beat.id} must hide HỒI X banner`);
+    assert.equal(beat.timeBadge, undefined, `${beat.id} must NOT define timeBadge`);
+    assert.ok(beat.kineticHeadline && beat.kineticHeadline.text.length > 0, `${beat.id} must specify kineticHeadline`);
+    assert.ok(beat.cameraFraming, `${beat.id} specifies cameraFraming`);
+    assert.ok(!/[0-9zZ—]/.test(beat.ttsText), `${beat.id} ttsText must be pure Vietnamese without digits, z/Z, or em-dash: ${beat.ttsText}`);
+    assert.equal(beat.transitionIn, "CUT", `${beat.id} uses 0-frame CUT`);
+    assert.equal(beat.transitionFrames, 0, `${beat.id} transitionFrames === 0`);
+
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(UniversalAutoStage, {
+          spec: beat,
+          frame: 30,
+          localFrame: 30,
+          durationFrames: 180,
+          u: 0.25,
+          fps: 45,
+        })
+      )
+    );
+    assert.ok(svg.includes('id="layer-kinetic-headline"'), `${beat.id} renders KineticHeadlineLayer`);
+    assert.ok(!svg.includes('id="layer-v24-time-badge"'), `${beat.id} must NEVER render top-left timeBadge pill`);
+    assertZeroForbiddenSvg(svg, `Ep16 ${beat.id}`);
+    assert.ok(!FORBIDDEN_EMOJIS.test(svg), `Ep16 ${beat.id} rendered SVG must contain 0 forbidden emojis`);
+
+    if (beat.stageType === "AUSSIE_CREEK_STAGE") {
+      creekStageCount++;
+      assert.ok(beat.creekEnv, `${beat.id} specifies creekEnv`);
+      seenEnvs.add(beat.creekEnv!);
+      assert.ok(svg.includes('id="stage-aussie-creek"'), `${beat.id} renders AussieCreekStage`);
+      assert.ok(svg.includes(`data-camera-framing="${beat.cameraFraming}"`), `${beat.id} wires cameraFraming into AussieCreekStage`);
+      const poseMatch = svg.match(/id="animal-cute-platypus-([a-z_]+)"/);
+      assert.ok(poseMatch, `${beat.id} renders CutePlatypus pose`);
+      const poseName = poseMatch![1];
+      seenCreekPoses.add(poseName);
+      if (prevBeatPose !== null) {
+        assert.notEqual(poseName, prevBeatPose, `${beat.id} must not repeat same CutePlatypus pose "${poseName}" on adjacent character beat`);
+      }
+      prevBeatPose = poseName;
+
+      // Exclusive eucalyptus_leaf_badge check: 0 on museum specimen (b03) & mother belly zoom (b17); 1 on all protagonist scenes
+      const badgeCount = (svg.match(/id="animal-accessory-eucalyptus_leaf_badge"/g) || []).length;
+      if (beat.id === "b03" || beat.id === "b17") {
+        assert.equal(badgeCount, 0, `${beat.id} non-protagonist/specimen must NOT wear eucalyptus_leaf_badge`);
+      } else {
+        assert.equal(badgeCount, 1, `${beat.id} protagonist must wear exactly 1 eucalyptus_leaf_badge`);
+      }
+    } else {
+      prevBeatPose = null;
+      fullBleedVisualCount++;
+      assert.equal(beat.stageType, "CLEAN_EXPLAINER", `${beat.id} uses CLEAN_EXPLAINER`);
+      assert.ok(beat.customVisual && expectedPlatyVisuals.has(beat.customVisual), `${beat.id} uses registered PLATY_* visual (0 empty explainer beats!)`);
+      assert.ok(beat.customVisual! in EPISODE_VISUAL_REGISTRY, `${beat.id} visual registered in EPISODE_VISUAL_REGISTRY`);
+      seenVisuals.add(beat.customVisual!);
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on PLATY_* visual`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      assert.ok(svg.includes('id="platy-subtitle-contrast-band"'), `${beat.id} renders dark bottom contrast band for white subtitles`);
+
+      if (beat.id === "b26") {
+        const badgeCount = (svg.match(/id="animal-accessory-eucalyptus_leaf_badge"/g) || []).length;
+        assert.equal(badgeCount, 1, "Beat 26 UV split renders eucalyptus_leaf_badge ONLY on right UV protagonist");
+        assert.ok(svg.includes('id="clip-platy-b26-normal"') && svg.includes('id="clip-platy-b26-uv"'), "Beat 26 wraps both platypus frames in clipPath");
+      }
+      if (beat.id === "b38") {
+        assert.ok(
+          svg.includes('id="clip-platy-b38-tardi"') &&
+            svg.includes('id="clip-platy-b38-mantis"') &&
+            svg.includes('id="clip-platy-b38-jelly"'),
+          "Beat 38 clips all 3 trio medallions cleanly"
+        );
+      }
+      if (beat.id === "b39") {
+        assert.ok(svg.includes('id="clip-platy-b39-axo"') && svg.includes('id="clip-platy-b39-platy"'), "Beat 39 clips both Axolotl and Platypus cards");
+      }
+      if (beat.id === "b42") {
+        assert.ok(svg.includes('id="clip-platy-b42-left"') && svg.includes('id="clip-platy-b42-right"') && svg.includes("HOẶC"), "Beat 42 clips both split frames and shows Vietnamese HOẶC");
+      }
+      if (beat.id === "b46") {
+        assert.ok(svg.includes('id="v24-mole-rat-silhouette-teaser"') && svg.includes('id="v24-platy-b46-ep17-badge"'), "Beat 46 renders Mole-Rat silhouette + wide Ep17 circular badge");
+      }
+    }
+  }
+
+  assert.equal(creekStageCount, 27, "Ep16 must have 27 AUSSIE_CREEK_STAGE beats");
+  assert.equal(fullBleedVisualCount, 29, "Ep16 must have 29 full-bleed PLATY_* science visual beats");
+  assert.equal(seenVisuals.size, 11, "All 11 PLATY_* full-bleed science visuals are used");
+  assert.equal(seenEnvs.size, 6, "All 6 AussieCreekStage environments are covered");
+  assert.equal(seenCreekPoses.size, 7, "All 7 distinct CutePlatypus poses are covered");
+
+  // 5. Verify 0 pop/headline_pop on ALL EMOTIONAL beats (Beats 29..32)
+  for (const emoIdx of [28, 29, 30, 31]) {
+    assert.equal(ep.beats[emoIdx].bgmMood, "EMOTIONAL", `Beat ${emoIdx + 1} must use EMOTIONAL mood`);
+    assert.equal(ep.beats[emoIdx].sfxCue, "none", `Beat ${emoIdx + 1} must set sfxCue="none"`);
+  }
+  const timeline = ep.beats.map((b, idx) => ({
+    id: b.id,
+    startFrame: idx * 180,
+    durationFrames: 180,
+    stageType: b.stageType,
+    autoStageSpec: b,
+  }));
+  const sfxPlan = resolveAutoSfxPlan(timeline, 45, true, ep.storyMode);
+  for (const ev of sfxPlan) {
+    const beat = ep.beats[ev.beatIndex];
+    if (beat.bgmMood === "EMOTIONAL" || beat.bgmMood === "SILENT") {
+      assert.notEqual(ev.cueId, "pop", `${beat.id} (${beat.bgmMood}) must NEVER play pop`);
+      assert.notEqual(ev.cueId, "headline_pop", `${beat.id} (${beat.bgmMood}) must NEVER play headline_pop`);
+    }
+  }
+
+  // 6. Run validate_episode.mjs programmatic validation -> must achieve 0 critical errors!
+  const validatorMod = await import("../scripts/validate_episode.mjs");
+  const registered = validatorMod.loadRegisteredCustomVisuals();
+  const report = validatorMod.validateEpisodeData(rawJson, registered);
+  assert.equal(report.errors.length, 0, `Ep16 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
 });

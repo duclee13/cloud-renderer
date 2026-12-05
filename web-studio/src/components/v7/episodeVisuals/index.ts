@@ -50,6 +50,19 @@ import {
   AxoPlatypusTeaserVisual,
 } from './axolotlVisualsV24';
 import {
+  Platy1799HoaxVisual,
+  PlatyElectroRadarVisual,
+  PlatyVenomSpurVisual,
+  PlatyEggMilkLabVisual,
+  PlatyWeirdAnatomyVisual,
+  PlatyUvGlowVisual,
+  PlatyCrisisMapVisual,
+  PlatyPowerGridVisual,
+  PlatyTeam5ShowcaseVisual,
+  PlatyMoleRatTeaserVisual,
+  PlatyOutroPollVisual,
+} from './platypusVisualsV24';
+import {
   GumIngredientsSplitVisual,
   EsophagusSlideVisual,
   StomachAcidDissolveVisual,
@@ -552,4 +565,17 @@ export const EPISODE_VISUAL_REGISTRY: Record<string, React.FC<EpisodeVisualProps
   AXO_XOCHIMILCO_CRASH: AxoXochimilcoCrashVisual,
   AXO_JELLY_VS_AXO: AxoJellyVsAxoVisual,
   AXO_PLATYPUS_TEASER: AxoPlatypusTeaserVisual,
+
+  // Episode 16 / Video 5 Hóa Ra Vậy V24.0 Cinematic Animal POV (11 Full-Bleed Science Visuals: Platypus)
+  PLATY_1799_HOAX: Platy1799HoaxVisual,
+  PLATY_ELECTRO_RADAR: PlatyElectroRadarVisual,
+  PLATY_VENOM_SPUR: PlatyVenomSpurVisual,
+  PLATY_EGG_MILK_LAB: PlatyEggMilkLabVisual,
+  PLATY_WEIRD_ANATOMY: PlatyWeirdAnatomyVisual,
+  PLATY_UV_GLOW: PlatyUvGlowVisual,
+  PLATY_CRISIS_MAP: PlatyCrisisMapVisual,
+  PLATY_POWER_GRID: PlatyPowerGridVisual,
+  PLATY_TEAM_5_SHOWCASE: PlatyTeam5ShowcaseVisual,
+  PLATY_MOLE_RAT_TEASER: PlatyMoleRatTeaserVisual,
+  PLATY_OUTRO_POLL: PlatyOutroPollVisual,
 };

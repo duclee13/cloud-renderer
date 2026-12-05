@@ -19,6 +19,7 @@ export type AutoStageType =
   | "CORAL_REEF_STAGE"
   | "DEEP_PELAGIC_STAGE"
   | "XOCHIMILCO_LAKE_STAGE"
+  | "AUSSIE_CREEK_STAGE"
   | "OCEAN_UNDERWATER"
   | "BACKYARD_BALCONY_PET"
   | "SCIENCE_LAB_ROOM"
@@ -607,6 +608,46 @@ export type LakeDetailId =
   | "V24_AXO_EXPLAIN_B61_SUBSCRIBE_GOC"
   | "V24_AXO_EXPLAIN_B62_OUTRO_WAVE";
 
+/** V24.0 Tập 16 (Video 5 Hóa Ra Vậy): 6 môi trường sông suối nước Úc đa chiều sâu cho AUSSIE_CREEK_STAGE */
+export type CreekEnvId =
+  | "RIVER_SUNLIT"
+  | "MUSEUM_1799"
+  | "DARK_RIVERBED"
+  | "UV_NIGHT_LAB"
+  | "RIVERBANK_BURROW"
+  | "DROUGHT_BASIN";
+
+/** V24.0 Tập 16: 27 cảnh nhân vật CutePlatypus trên sân khấu AUSSIE_CREEK_STAGE */
+export type CreekDetailId =
+  | "NONE"
+  | "PLATY_CREEK_B01_CURIOUS_FLOAT"
+  | "PLATY_CREEK_B02_TOP_SWIM"
+  | "PLATY_CREEK_B03_MUSEUM_1799"
+  | "PLATY_CREEK_B06_CLOSEUP_BILL"
+  | "PLATY_CREEK_B07_DARK_DIVE"
+  | "PLATY_CREEK_B08_BLIND_RADAR"
+  | "PLATY_CREEK_B11_SPUR_WARN"
+  | "PLATY_CREEK_B15_BURROW_EGGS"
+  | "PLATY_CREEK_B17_MILK_SWEAT"
+  | "PLATY_CREEK_B20_PUFFED_CHEEKS"
+  | "PLATY_CREEK_B23_COLD_COAT"
+  | "PLATY_CREEK_B24_NIGHT_WAIT"
+  | "PLATY_CREEK_B25_UV_BOOM"
+  | "PLATY_CREEK_B28_ANCIENT_FERN"
+  | "PLATY_CREEK_B29_DROUGHT_HOME"
+  | "PLATY_CREEK_B32_BUSHFIRE_SHELTER"
+  | "PLATY_CREEK_B33_RESCUE_CREEK"
+  | "PLATY_CREEK_B35_ONE_OF_A_KIND"
+  | "PLATY_CREEK_B37_TEAM_INTRO"
+  | "PLATY_CREEK_B40_DONT_JUDGE"
+  | "PLATY_CREEK_B41_EVOLUTION_MASTER"
+  | "PLATY_CREEK_B43_WAIT_RIVAL"
+  | "PLATY_CREEK_B44_TUNNEL_PORTAL"
+  | "PLATY_CREEK_B51_SEE_YOU_EP6"
+  | "PLATY_CREEK_B54_SURPRISE_COMMENT"
+  | "PLATY_CREEK_B55_THANK_SWIM"
+  | "PLATY_CREEK_B56_UV_OUTRO";
+
 /** V23.0: Chủ đề giao diện bảng nghiên cứu cho HOST_EXPLAIN_OVERLAY (mặc định LAB_WHITEBOARD) */
 export type HostBoardTheme = "LAB_WHITEBOARD" | "NATURE_FIELD_BOARD";
 
@@ -738,6 +779,10 @@ export interface AutoEpisodeBeat {
   lakeEnv?: LakeEnvId;
   /** V24.0 Tập 15: Chi tiết sân khấu XOCHIMILCO_LAKE_STAGE & CLEAN_EXPLAINER (AxolotlV24ExplainerKit) */
   lakeDetail?: LakeDetailId;
+  /** V24.0 Tập 16: 6 môi trường sông suối nước Úc cho AUSSIE_CREEK_STAGE */
+  creekEnv?: CreekEnvId;
+  /** V24.0 Tập 16: Chi tiết 27 cảnh trên sân khấu AUSSIE_CREEK_STAGE */
+  creekDetail?: CreekDetailId;
   /** V24.0 Tập 14: Góc máy điện ảnh Anti-Monotony cho mỗi beat */
   cameraFraming?: CameraFramingId;
   /** V22.5: Chế độ Freeze-Frame Host giải thích (phủ màn trắng sữa 0.84 phẳng lên nền freezeStage) */
@@ -818,6 +863,7 @@ export const VALID_STAGE_TYPES: readonly AutoStageType[] = [
   "CORAL_REEF_STAGE",
   "DEEP_PELAGIC_STAGE",
   "XOCHIMILCO_LAKE_STAGE",
+  "AUSSIE_CREEK_STAGE",
   "OCEAN_UNDERWATER",
   "BACKYARD_BALCONY_PET",
   "SCIENCE_LAB_ROOM",
@@ -2220,6 +2266,62 @@ function sanitizeLakeDetailId(raw: unknown): LakeDetailId | undefined {
     : undefined;
 }
 
+export const VALID_CREEK_ENVS: readonly CreekEnvId[] = [
+  "RIVER_SUNLIT",
+  "MUSEUM_1799",
+  "DARK_RIVERBED",
+  "UV_NIGHT_LAB",
+  "RIVERBANK_BURROW",
+  "DROUGHT_BASIN",
+];
+
+const VALID_CREEK_DETAILS: readonly CreekDetailId[] = [
+  "NONE",
+  "PLATY_CREEK_B01_CURIOUS_FLOAT",
+  "PLATY_CREEK_B02_TOP_SWIM",
+  "PLATY_CREEK_B03_MUSEUM_1799",
+  "PLATY_CREEK_B06_CLOSEUP_BILL",
+  "PLATY_CREEK_B07_DARK_DIVE",
+  "PLATY_CREEK_B08_BLIND_RADAR",
+  "PLATY_CREEK_B11_SPUR_WARN",
+  "PLATY_CREEK_B15_BURROW_EGGS",
+  "PLATY_CREEK_B17_MILK_SWEAT",
+  "PLATY_CREEK_B20_PUFFED_CHEEKS",
+  "PLATY_CREEK_B23_COLD_COAT",
+  "PLATY_CREEK_B24_NIGHT_WAIT",
+  "PLATY_CREEK_B25_UV_BOOM",
+  "PLATY_CREEK_B28_ANCIENT_FERN",
+  "PLATY_CREEK_B29_DROUGHT_HOME",
+  "PLATY_CREEK_B32_BUSHFIRE_SHELTER",
+  "PLATY_CREEK_B33_RESCUE_CREEK",
+  "PLATY_CREEK_B35_ONE_OF_A_KIND",
+  "PLATY_CREEK_B37_TEAM_INTRO",
+  "PLATY_CREEK_B40_DONT_JUDGE",
+  "PLATY_CREEK_B41_EVOLUTION_MASTER",
+  "PLATY_CREEK_B43_WAIT_RIVAL",
+  "PLATY_CREEK_B44_TUNNEL_PORTAL",
+  "PLATY_CREEK_B51_SEE_YOU_EP6",
+  "PLATY_CREEK_B54_SURPRISE_COMMENT",
+  "PLATY_CREEK_B55_THANK_SWIM",
+  "PLATY_CREEK_B56_UV_OUTRO",
+];
+
+function sanitizeCreekEnvId(raw: unknown): CreekEnvId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_CREEK_ENVS as readonly string[]).includes(norm)
+    ? (norm as CreekEnvId)
+    : undefined;
+}
+
+function sanitizeCreekDetailId(raw: unknown): CreekDetailId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_CREEK_DETAILS as readonly string[]).includes(norm)
+    ? (norm as CreekDetailId)
+    : undefined;
+}
+
 function sanitizeCameraFramingId(raw: unknown): CameraFramingId | undefined {
   if (typeof raw !== "string") return undefined;
   const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
@@ -2387,6 +2489,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
     const pelagicDetail = sanitizePelagicDetailId(rb?.pelagicDetail ?? rb?.jellyDetail);
     const lakeEnv = sanitizeLakeEnvId(rb?.lakeEnv ?? rb?.env);
     const lakeDetail = sanitizeLakeDetailId(rb?.lakeDetail ?? rb?.axoDetail);
+    const creekEnv = sanitizeCreekEnvId(rb?.creekEnv ?? rb?.env);
+    const creekDetail = sanitizeCreekDetailId(rb?.creekDetail ?? rb?.platyDetail);
     const cameraFraming = sanitizeCameraFramingId(rb?.cameraFraming);
     const oceanBubble =
       typeof rb?.oceanBubble === "string" && rb.oceanBubble.trim()
@@ -2518,6 +2622,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
       ...(pelagicDetail && pelagicDetail !== "NONE" ? { pelagicDetail } : {}),
       ...(lakeEnv ? { lakeEnv } : {}),
       ...(lakeDetail && lakeDetail !== "NONE" ? { lakeDetail } : {}),
+      ...(creekEnv ? { creekEnv } : {}),
+      ...(creekDetail && creekDetail !== "NONE" ? { creekDetail } : {}),
       ...(cameraFraming ? { cameraFraming } : {}),
       ...(oceanBubble ? { oceanBubble } : {}),
       ...(oceanSpeaker ? { oceanSpeaker } : {}),

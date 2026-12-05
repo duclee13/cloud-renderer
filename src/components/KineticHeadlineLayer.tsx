@@ -80,7 +80,7 @@ export const KineticHeadlineLayer: React.FC<KineticHeadlineLayerProps> = ({
     const coords = POSITION_COORDS[position] ?? POSITION_COORDS.TOP_CENTER;
     const delay = Math.max(0, Math.round(headline.delayFrames ?? 0));
     const tiltDeg = typeof headline.tiltDeg === "number" && Number.isFinite(headline.tiltDeg) ? headline.tiltDeg : -2;
-    const fontSize = cleanText.length > 18 ? 52 : 64;
+    const fontSize = cleanText.length > 32 ? 44 : cleanText.length > 18 ? 52 : 64;
 
     const animFrame = Math.max(0, localFrame - delay);
     const springVal = spring({

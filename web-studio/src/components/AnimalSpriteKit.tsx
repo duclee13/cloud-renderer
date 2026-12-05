@@ -2553,3 +2553,14 @@ export {
   type AxolotlAccessoryType,
   type AxolotlColorMorph,
 } from "./AxolotlSpriteKit";
+
+export {
+  CutePlatypus,
+  MoleRatSilhouetteHero,
+  CuteCreekShrimp,
+  CuteBombardierBeetle,
+  CuteVampireSquid,
+  type CutePlatypusProps,
+  type CutePlatypusPose,
+  type PlatypusAccessoryType,
+} from "./PlatypusSpriteKit";
