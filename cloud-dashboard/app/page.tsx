@@ -24,6 +24,7 @@ import {
   KeyRound,
   Layers,
   ListChecks,
+  ListPlus,
   Loader2,
   Play,
   RefreshCw,
@@ -37,6 +38,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { RenderNotificationToastStack } from "@/components/RenderNotificationToast";
+import { RenderQueueCard } from "@/components/RenderQueueCard";
 import { useRenderNotifications } from "@/lib/useRenderNotifications";
 import {
   RENDER_FPS_OPTIONS,
@@ -44,6 +46,7 @@ import {
   type EpisodeFileItem,
   type RenderFpsOption,
   type RenderQualityOption,
+  type RenderQueueItem,
   type RunDetailPayload,
   type StageJobSummary,
   type StageVisualState,
@@ -336,6 +339,20 @@ export default function CloudDashboardPage() {
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [cancellingRunId, setCancellingRunId] = useState<number | null>(null);
 
+  // Render Queue State (Redis-backed + 2-Layer Auto-Advance)
+  const [queueItems, setQueueItems] = useState<RenderQueueItem[]>([]);
+  const [queuePaused, setQueuePaused] = useState(false);
+  const [queueRedisEnabled, setQueueRedisEnabled] = useState<boolean | null>(null);
+  const [loadingQueue, setLoadingQueue] = useState(true);
+  const [queueBusyAction, setQueueBusyAction] = useState<string | null>(null);
+  const [queueError, setQueueError] = useState<string | null>(null);
+  const [enqueuing, setEnqueuing] = useState(false);
+  const [queueToast, setQueueToast] = useState<{
+    id: number;
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+
   // Drawer / Modal state for inspecting steps of any clicked VM or Stage
   const [inspectedTarget, setInspectedTarget] = useState<{
     title: string;
@@ -352,6 +369,11 @@ export default function CloudDashboardPage() {
   const episodeManuallySelectedRef = useRef<boolean>(false);
   const outputTouchedRef = useRef<boolean>(false);
   outputTouchedRef.current = outputTouched;
+  const prevActiveRunIdsRef = useRef<Set<number>>(new Set());
+  const hasRunsSnapshotRef = useRef<boolean>(false);
+  const advancingQueueRef = useRef<boolean>(false);
+  const lastAutoAdvanceAtRef = useRef<number>(0);
+  const queueToastTimerRef = useRef<number | null>(null);
 
   // Restore PIN from localStorage
   useEffect(() => {
@@ -513,16 +535,72 @@ export default function CloudDashboardPage() {
     [fetchRunDetail]
   );
 
+  const showQueueToast = useCallback(
+    (type: "success" | "error", text: string) => {
+      if (queueToastTimerRef.current !== null) {
+        window.clearTimeout(queueToastTimerRef.current);
+      }
+      setQueueToast({ id: Date.now(), type, text });
+      queueToastTimerRef.current = window.setTimeout(() => {
+        setQueueToast(null);
+        queueToastTimerRef.current = null;
+      }, 4200);
+    },
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      if (queueToastTimerRef.current !== null) {
+        window.clearTimeout(queueToastTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Load Render Queue from Redis
+  const fetchQueue = useCallback(async (showSpinner = false) => {
+    if (showSpinner) setLoadingQueue(true);
+    try {
+      const res = await fetch("/api/queue", { cache: "no-store" });
+      const data = await res.json();
+      if (typeof data.redisEnabled === "boolean") {
+        setQueueRedisEnabled(data.redisEnabled);
+      }
+      if (!res.ok) {
+        setQueueError(data.error || "Không thể tải Hàng đợi Render.");
+        return;
+      }
+      setQueueError(null);
+      setQueueItems(Array.isArray(data.items) ? data.items : []);
+      setQueuePaused(Boolean(data.paused));
+    } catch (err) {
+      setQueueError(
+        err instanceof Error ? err.message : "Lỗi mạng khi đồng bộ hàng đợi."
+      );
+    } finally {
+      if (showSpinner) setLoadingQueue(false);
+    }
+  }, []);
+
   // Initial load
   useEffect(() => {
     fetchEpisodes();
     fetchRuns(true, true);
-  }, [fetchEpisodes, fetchRuns]);
+    fetchQueue(true);
+  }, [fetchEpisodes, fetchRuns, fetchQueue]);
 
   // Auto-poll every 4s when visible (and gently every 10s when backgrounded so OS Notification triggers!)
   const hasAnyActiveRun = useMemo(
     () => runs.some((r) => isRunActive(r)) || isRunActive(runDetail?.run),
     [runs, runDetail]
+  );
+  const hasRunningQueueItem = useMemo(
+    () => queueItems.some((it) => it.status === "running"),
+    [queueItems]
+  );
+  const hasPendingQueueItem = useMemo(
+    () => queueItems.some((it) => it.status === "pending"),
+    [queueItems]
   );
 
   const handleSelectRunFromNotification = useCallback(
@@ -548,10 +626,97 @@ export default function CloudDashboardPage() {
     onSelectRun: handleSelectRunFromNotification,
   });
 
+  // Layer 1 (Browser): Trigger /api/queue/advance when a run finishes and queue still has pending items
+  const triggerQueueAdvance = useCallback(async () => {
+    if (advancingQueueRef.current) return;
+    const now = Date.now();
+    if (now - lastAutoAdvanceAtRef.current < 6000) return;
+
+    advancingQueueRef.current = true;
+    lastAutoAdvanceAtRef.current = now;
+    try {
+      const res = await fetch("/api/queue/advance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        setQueueItems(data.items);
+      }
+      if (typeof data.paused === "boolean") {
+        setQueuePaused(data.paused);
+      }
+      if (data.advanced && data.dispatchedItem) {
+        const nextItem = data.dispatchedItem as RenderQueueItem;
+        const shortName = nextItem.jsonFile.replace(/^episodes\//, "");
+        rememberDispatchedLabel(nextItem.outputName || shortName);
+        showQueueToast(
+          "success",
+          `Hàng đợi tự động bắt đầu video tiếp theo: ${shortName}`
+        );
+        window.setTimeout(() => fetchRuns(true, false), 1800);
+        window.setTimeout(() => fetchRuns(true, false), 4500);
+        window.setTimeout(() => fetchRuns(true, false), 8000);
+      }
+    } catch {
+      // silent fallback — Layer 2 GitHub Actions webhook still handles background advance
+    } finally {
+      advancingQueueRef.current = false;
+    }
+  }, [fetchRuns, rememberDispatchedLabel, showQueueToast]);
+
+  useEffect(() => {
+    if (runs.length === 0) return;
+    const currentActiveIds = new Set<number>(
+      runs.filter((r) => isRunActive(r)).map((r) => r.id)
+    );
+    if (runDetail?.run && isRunActive(runDetail.run)) {
+      currentActiveIds.add(runDetail.run.id);
+    }
+
+    if (!hasRunsSnapshotRef.current) {
+      hasRunsSnapshotRef.current = true;
+      prevActiveRunIdsRef.current = currentActiveIds;
+      return;
+    }
+
+    let justFinishedAny = false;
+    for (const prevId of prevActiveRunIdsRef.current) {
+      if (!currentActiveIds.has(prevId)) {
+        const finishedRun = runs.find((r) => r.id === prevId);
+        if (!finishedRun || finishedRun.status === "completed") {
+          justFinishedAny = true;
+        }
+      }
+    }
+    prevActiveRunIdsRef.current = currentActiveIds;
+
+    if (justFinishedAny) {
+      void fetchQueue(false);
+      if (
+        currentActiveIds.size === 0 &&
+        !queuePaused &&
+        hasPendingQueueItem &&
+        queueRedisEnabled !== false
+      ) {
+        void triggerQueueAdvance();
+      }
+    }
+  }, [
+    runs,
+    runDetail,
+    queuePaused,
+    hasPendingQueueItem,
+    queueRedisEnabled,
+    fetchQueue,
+    triggerQueueAdvance,
+  ]);
+
   const lastPollAtRef = useRef<number>(0);
 
   useEffect(() => {
-    if (!hasAnyActiveRun) return;
+    if (!hasAnyActiveRun && !hasRunningQueueItem) return;
     lastPollAtRef.current = Date.now();
 
     const pollInterval = window.setInterval(() => {
@@ -563,12 +728,14 @@ export default function CloudDashboardPage() {
       if (now - lastPollAtRef.current < minGap) return;
       lastPollAtRef.current = now;
       fetchRuns(false, false);
+      fetchQueue(false);
     }, POLL_INTERVAL_MS);
 
     const onVisibility = () => {
       if (document.visibilityState === "visible") {
         lastPollAtRef.current = Date.now();
         fetchRuns(false, false);
+        fetchQueue(false);
       }
     };
     document.addEventListener("visibilitychange", onVisibility);
@@ -577,7 +744,7 @@ export default function CloudDashboardPage() {
       window.clearInterval(pollInterval);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [hasAnyActiveRun, fetchRuns]);
+  }, [hasAnyActiveRun, hasRunningQueueItem, fetchRuns, fetchQueue]);
 
   // 1-second smooth elapsed timer when viewing an active run
   useEffect(() => {
@@ -921,6 +1088,285 @@ export default function CloudDashboardPage() {
     }
   };
 
+  // Add current form selection to Redis Render Queue
+  const handleAddToQueue = async () => {
+    setDispatchFeedback(null);
+    setQueueError(null);
+
+    let targetEpisodeFile = selectedEpisode;
+
+    if (sourceMode === "local") {
+      if (!localDraft) {
+        setDispatchFeedback({
+          type: "error",
+          text: "Vui lòng chọn hoặc kéo-thả một file kịch bản .json từ máy tính trước.",
+        });
+        return;
+      }
+      const fn = localDraft.filename.trim();
+      if (
+        !fn ||
+        !SAFE_EPISODE_FILENAME_RE.test(fn) ||
+        !fn.toLowerCase().endsWith(".json") ||
+        fn.includes("..")
+      ) {
+        setDispatchFeedback({
+          type: "error",
+          text: "Tên file lưu trên GitHub không hợp lệ (chỉ dùng a-z, 0-9, ., _, - và kết thúc bằng .json).",
+        });
+        return;
+      }
+
+      setEnqueuing(true);
+      setUploadPhase("uploading");
+      setLastUploadMeta(null);
+      try {
+        const upRes = await fetch("/api/episodes/upload", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-dashboard-pin": pin.trim(),
+          },
+          body: JSON.stringify({
+            filename: fn,
+            content: localDraft.content,
+            autoDispatch: false,
+            totalChapters: vmCount,
+            quality,
+            fps,
+            outputName: outputName.trim(),
+            previewOnly,
+          }),
+        });
+        const upData = await upRes.json();
+        if (!upRes.ok) {
+          setUploadPhase("error");
+          const errText =
+            upData?.error || "Không thể tải file lên GitHub trước khi thêm hàng đợi.";
+          setDispatchFeedback({ type: "error", text: errText });
+          showQueueToast("error", errText);
+          setEnqueuing(false);
+          return;
+        }
+        setUploadPhase("committed");
+        setLastUploadMeta({
+          commitSha: upData.commitSha || null,
+          overwritten: Boolean(upData.overwritten),
+          episodeFile: upData.episodeFile || `episodes/${fn}`,
+        });
+        targetEpisodeFile = upData.episodeFile || `episodes/${fn}`;
+        episodeManuallySelectedRef.current = true;
+        selectedEpisodeRef.current = targetEpisodeFile;
+        setSelectedEpisode(targetEpisodeFile);
+        void fetchEpisodes(true);
+      } catch (err) {
+        setUploadPhase("error");
+        const errText =
+          err instanceof Error
+            ? err.message
+            : "Lỗi kết nối khi tải file lên GitHub.";
+        setDispatchFeedback({ type: "error", text: errText });
+        showQueueToast("error", errText);
+        setEnqueuing(false);
+        return;
+      }
+    } else {
+      if (!targetEpisodeFile) {
+        setDispatchFeedback({
+          type: "error",
+          text: "Vui lòng chọn một file kịch bản tập phim (.json).",
+        });
+        return;
+      }
+      setEnqueuing(true);
+    }
+
+    try {
+      const res = await fetch("/api/queue", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-dashboard-pin": pin.trim(),
+        },
+        body: JSON.stringify({
+          jsonFile: targetEpisodeFile,
+          vmCount,
+          quality,
+          fps,
+          outputName: outputName.trim(),
+          previewOnly,
+        }),
+      });
+      const data = await res.json();
+      if (typeof data.redisEnabled === "boolean") {
+        setQueueRedisEnabled(data.redisEnabled);
+      }
+      if (!res.ok) {
+        let errText = data.error || "Không thể thêm vào hàng đợi Render.";
+        if (res.status === 401) {
+          errText =
+            data.error ||
+            "Sai hoặc thiếu mã PIN bảo mật (401). Vui lòng kiểm tra lại mã PIN.";
+        }
+        setQueueError(errText);
+        showQueueToast("error", errText);
+        return;
+      }
+
+      setQueueItems(Array.isArray(data.items) ? data.items : []);
+      setQueuePaused(Boolean(data.paused));
+      const msg =
+        data.message || "Đã thêm video vào Hàng đợi Render thành công!";
+      showQueueToast("success", msg);
+
+      if (data.autoStarted) {
+        rememberDispatchedLabel(outputName.trim() || targetEpisodeFile);
+        window.setTimeout(() => fetchRuns(true, false), 2000);
+        window.setTimeout(() => fetchRuns(true, false), 5500);
+      }
+    } catch (err) {
+      const errText =
+        err instanceof Error
+          ? err.message
+          : "Lỗi kết nối tới API /api/queue.";
+      setQueueError(errText);
+      showQueueToast("error", errText);
+    } finally {
+      setEnqueuing(false);
+    }
+  };
+
+  const handleToggleQueuePause = async () => {
+    setQueueBusyAction("pause");
+    setQueueError(null);
+    try {
+      const res = await fetch("/api/queue", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "x-dashboard-pin": pin.trim(),
+        },
+        body: JSON.stringify({ paused: !queuePaused }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const errText =
+          data.error || "Không thể đổi trạng thái tạm dừng hàng đợi.";
+        setQueueError(errText);
+        showQueueToast("error", errText);
+        return;
+      }
+      setQueueItems(Array.isArray(data.items) ? data.items : []);
+      setQueuePaused(Boolean(data.paused));
+      if (data.message) showQueueToast("success", data.message);
+      if (data.advanced) {
+        window.setTimeout(() => fetchRuns(true, false), 2000);
+        window.setTimeout(() => fetchRuns(true, false), 5500);
+      }
+    } catch (err) {
+      const errText =
+        err instanceof Error ? err.message : "Lỗi kết nối khi cập nhật hàng đợi.";
+      setQueueError(errText);
+      showQueueToast("error", errText);
+    } finally {
+      setQueueBusyAction(null);
+    }
+  };
+
+  const handleMoveQueueItem = async (
+    id: string,
+    direction: "moveUp" | "moveDown"
+  ) => {
+    setQueueBusyAction(id);
+    setQueueError(null);
+    try {
+      const res = await fetch("/api/queue", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "x-dashboard-pin": pin.trim(),
+        },
+        body: JSON.stringify({ action: direction, id }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const errText = data.error || "Không thể đổi thứ tự trong hàng đợi.";
+        setQueueError(errText);
+        showQueueToast("error", errText);
+        return;
+      }
+      setQueueItems(Array.isArray(data.items) ? data.items : []);
+      setQueuePaused(Boolean(data.paused));
+    } catch (err) {
+      const errText =
+        err instanceof Error ? err.message : "Lỗi khi đổi thứ tự hàng đợi.";
+      setQueueError(errText);
+      showQueueToast("error", errText);
+    } finally {
+      setQueueBusyAction(null);
+    }
+  };
+
+  const handleDeleteQueueItem = async (id: string) => {
+    setQueueBusyAction(id);
+    setQueueError(null);
+    try {
+      const res = await fetch(`/api/queue?id=${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: {
+          "x-dashboard-pin": pin.trim(),
+        },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const errText = data.error || "Không thể xóa mục khỏi hàng đợi.";
+        setQueueError(errText);
+        showQueueToast("error", errText);
+        return;
+      }
+      setQueueItems(Array.isArray(data.items) ? data.items : []);
+      setQueuePaused(Boolean(data.paused));
+      showQueueToast("success", "Đã xóa mục khỏi Hàng đợi Render.");
+    } catch (err) {
+      const errText =
+        err instanceof Error ? err.message : "Lỗi khi xóa mục hàng đợi.";
+      setQueueError(errText);
+      showQueueToast("error", errText);
+    } finally {
+      setQueueBusyAction(null);
+    }
+  };
+
+  const handleClearCompletedQueue = async () => {
+    setQueueBusyAction("clear");
+    setQueueError(null);
+    try {
+      const res = await fetch("/api/queue?clearCompleted=true", {
+        method: "DELETE",
+        headers: {
+          "x-dashboard-pin": pin.trim(),
+        },
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        const errText = data.error || "Không thể dọn các mục đã hoàn tất.";
+        setQueueError(errText);
+        showQueueToast("error", errText);
+        return;
+      }
+      setQueueItems(Array.isArray(data.items) ? data.items : []);
+      setQueuePaused(Boolean(data.paused));
+      if (data.message) showQueueToast("success", data.message);
+    } catch (err) {
+      const errText =
+        err instanceof Error ? err.message : "Lỗi khi dọn hàng đợi.";
+      setQueueError(errText);
+      showQueueToast("error", errText);
+    } finally {
+      setQueueBusyAction(null);
+    }
+  };
+
   // Cancel Active Run
   const handleCancelRun = async (runId: number, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -1079,6 +1525,7 @@ export default function CloudDashboardPage() {
               onClick={() => {
                 fetchEpisodes(true);
                 fetchRuns(false, true);
+                fetchQueue(true);
               }}
               aria-label="Làm mới dữ liệu từ GitHub"
               className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-slate-900/80 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-sky-400/40 hover:bg-slate-800/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
@@ -1743,46 +2190,85 @@ export default function CloudDashboardPage() {
                 </div>
               )}
 
-              {/* Primary CTA: Run Cloud Render / Upload & Run Cloud Render */}
-              <button
-                type="submit"
-                disabled={
-                  dispatching ||
-                  (sourceMode === "github"
-                    ? !selectedEpisode
-                    : !localDraft || Boolean(localParseError))
-                }
-                className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 shadow-[0_0_24px_rgba(34,197,94,0.32)] transition hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {dispatching ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    <span>
-                      {sourceMode === "local"
-                        ? "Đang tải lên GitHub & khởi chạy VM..."
-                        : "Đang gửi lệnh lên GitHub..."}
-                    </span>
-                  </>
-                ) : sourceMode === "local" ? (
-                  <>
-                    <Upload className="h-4 w-4" aria-hidden="true" />
-                    <span>
-                      {previewOnly
-                        ? "Upload & Run Cloud Render (Preview)"
-                        : `Upload & Run (${vmCount} VMs • ${QUALITY_DISPLAY_LABELS[quality]} @ ${fps}fps)`}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                    <span>
-                      {previewOnly
-                        ? "Run Preview Render (4 Stills)"
-                        : `Run Cloud Render (${vmCount} VMs • ${QUALITY_DISPLAY_LABELS[quality]} @ ${fps}fps)`}
-                    </span>
-                  </>
-                )}
-              </button>
+              {/* Action Buttons: Primary Render + Secondary Add to Queue */}
+              <div className="space-y-2">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  <button
+                    type="submit"
+                    disabled={
+                      dispatching ||
+                      enqueuing ||
+                      (sourceMode === "github"
+                        ? !selectedEpisode
+                        : !localDraft || Boolean(localParseError))
+                    }
+                    className="flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-500 px-3.5 py-2.5 text-xs font-bold text-slate-950 shadow-[0_0_24px_rgba(34,197,94,0.32)] transition hover:bg-emerald-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {dispatching ? (
+                      <>
+                        <Loader2
+                          className="h-4 w-4 shrink-0 animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Đang khởi chạy...</span>
+                      </>
+                    ) : sourceMode === "local" ? (
+                      <>
+                        <Upload className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>Bắt đầu Render</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play
+                          className="h-4 w-4 shrink-0 fill-current"
+                          aria-hidden="true"
+                        />
+                        <span>Bắt đầu Render</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleAddToQueue();
+                    }}
+                    disabled={
+                      dispatching ||
+                      enqueuing ||
+                      queueRedisEnabled === false ||
+                      (sourceMode === "github"
+                        ? !selectedEpisode
+                        : !localDraft || Boolean(localParseError))
+                    }
+                    className="flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3 py-2.5 text-xs font-bold text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.14)] transition hover:border-sky-300/60 hover:bg-sky-500/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    {enqueuing ? (
+                      <>
+                        <Loader2
+                          className="h-4 w-4 shrink-0 animate-spin"
+                          aria-hidden="true"
+                        />
+                        <span>Đang xếp hàng...</span>
+                      </>
+                    ) : (
+                      <>
+                        <ListPlus
+                          className="h-4 w-4 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>+ Thêm vào hàng đợi</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <p className="text-center font-mono text-[11px] text-slate-400">
+                  {previewOnly
+                    ? "Chế độ Preview-Only (4 ảnh đại diện)"
+                    : `${vmCount} VMs • ${QUALITY_DISPLAY_LABELS[quality]} @ ${fps}fps`}
+                </p>
+              </div>
             </form>
           </section>
 
@@ -2103,6 +2589,31 @@ export default function CloudDashboardPage() {
         </div>
 
         {/* ====================================================================
+            2.5 RENDER QUEUE PANEL (REDIS-BACKED AUTO-ADVANCE)
+           ==================================================================== */}
+        <RenderQueueCard
+          items={queueItems}
+          paused={queuePaused}
+          redisEnabled={queueRedisEnabled}
+          loading={loadingQueue}
+          busyAction={queueBusyAction}
+          error={queueError}
+          onTogglePause={() => {
+            void handleToggleQueuePause();
+          }}
+          onMoveItem={(id, dir) => {
+            void handleMoveQueueItem(id, dir);
+          }}
+          onDeleteItem={(id) => {
+            void handleDeleteQueueItem(id);
+          }}
+          onClearCompleted={() => {
+            void handleClearCompletedQueue();
+          }}
+          onSelectRunId={handleSelectRunRow}
+        />
+
+        {/* ====================================================================
             3. RENDER HISTORY TABLE (RECENT 10 WORKFLOW RUNS)
            ==================================================================== */}
         <section
@@ -2276,6 +2787,42 @@ export default function CloudDashboardPage() {
           vm={inspectedTarget.vm}
           onClose={() => setInspectedTarget(null)}
         />
+      )}
+
+      {/* ====================================================================
+          BOTTOM-LEFT QUEUE ACTION TOAST NOTIFICATION
+         ==================================================================== */}
+      {queueToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 left-5 z-50 flex max-w-md items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs shadow-2xl backdrop-blur-xl ${
+            queueToast.type === "success"
+              ? "border-sky-400/45 bg-[#0b1324]/95 text-sky-100 shadow-[0_0_24px_rgba(56,189,248,0.2)]"
+              : "border-rose-500/45 bg-[#1b0d14]/95 text-rose-100 shadow-[0_0_24px_rgba(244,63,94,0.2)]"
+          }`}
+        >
+          {queueToast.type === "success" ? (
+            <CheckCircle2
+              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+              aria-hidden="true"
+            />
+          ) : (
+            <ShieldAlert
+              className="mt-0.5 h-4 w-4 shrink-0 text-rose-400"
+              aria-hidden="true"
+            />
+          )}
+          <span className="leading-relaxed font-medium">{queueToast.text}</span>
+          <button
+            type="button"
+            onClick={() => setQueueToast(null)}
+            aria-label="Đóng thông báo hàng đợi"
+            className="ml-1 shrink-0 cursor-pointer rounded-lg p-0.5 text-slate-400 hover:bg-white/10 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
       )}
 
       {/* ====================================================================

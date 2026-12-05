@@ -251,6 +251,17 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
+      - name: Notify Cloud Dashboard to Auto-Advance Render Queue (Preview-Only or Stage-1 Failure)
+        if: ${{ (inputs.preview_only && always()) || failure() }}
+        env:
+          FINISHED_RUN_ID: ${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          echo "🔔 Triggering Render Queue auto-advance after Job 1 (Run #${FINISHED_RUN_ID}, status=${JOB_STATUS})..."
+          curl -sS --max-time 15 -X POST "https://cloud-renderer-blond.vercel.app/api/queue/advance" \
+            -H "Content-Type: application/json" \
+            -d "{\"completedRunId\":${FINISHED_RUN_ID},\"conclusion\":\"${JOB_STATUS}\"}" || true
+
   # ===========================================================================
   # JOB 2: Tối Đa 20 Máy Ảo Render Song Song Cân Bằng Frame (Mặc định 1080p @ 45fps)
   #        Chạy thẳng trong GHCR prebuilt container (0s setup Node/npm/apt/Chromium)
@@ -400,3 +411,14 @@ jobs:
             web-studio/episodes/current_episode.json
           if-no-files-found: error
           retention-days: 7
+
+      - name: Notify Cloud Dashboard to Auto-Advance Render Queue
+        if: always()
+        env:
+          FINISHED_RUN_ID: ${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          echo "🔔 Triggering Render Queue auto-advance after Stage 3 (Run #${FINISHED_RUN_ID}, status=${JOB_STATUS})..."
+          curl -sS --max-time 15 -X POST "https://cloud-renderer-blond.vercel.app/api/queue/advance" \
+            -H "Content-Type: application/json" \
+            -d "{\"completedRunId\":${FINISHED_RUN_ID},\"conclusion\":\"${JOB_STATUS}\"}" || true

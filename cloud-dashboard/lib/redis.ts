@@ -25,6 +25,68 @@ export function buildRunRedisKey(runId: string | number): string {
 }
 
 /**
+ * Thực thi 1 lệnh Redis bất kỳ qua Upstash REST API (thuần fetch, timeout 3.5s).
+ */
+export async function redisCommand<T = unknown>(
+  command: Array<string | number>
+): Promise<{ ok: boolean; result: T | null }> {
+  const cfg = getUpstashConfig();
+  if (!cfg) return { ok: false, result: null };
+
+  try {
+    const res = await fetch(cfg.url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(command),
+      cache: "no-store",
+      signal: AbortSignal.timeout(3500),
+    });
+
+    if (!res.ok) return { ok: false, result: null };
+    const data = (await res.json()) as { result?: T; error?: string };
+    if (data?.error) return { ok: false, result: null };
+    return { ok: true, result: (data?.result ?? null) as T | null };
+  } catch {
+    return { ok: false, result: null };
+  }
+}
+
+/**
+ * Thực thi nhiều lệnh Redis trong 1 HTTP round-trip qua Upstash `/pipeline`.
+ */
+export async function redisPipeline(
+  commands: Array<Array<string | number>>
+): Promise<{ ok: boolean; results: Array<{ result?: unknown; error?: string }> }> {
+  const cfg = getUpstashConfig();
+  if (!cfg) return { ok: false, results: [] };
+
+  try {
+    const res = await fetch(`${cfg.url}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(commands),
+      cache: "no-store",
+      signal: AbortSignal.timeout(3500),
+    });
+
+    if (!res.ok) return { ok: false, results: [] };
+    const data = (await res.json()) as unknown;
+    const results = Array.isArray(data)
+      ? (data as Array<{ result?: unknown; error?: string }>)
+      : [];
+    return { ok: true, results };
+  } catch {
+    return { ok: false, results: [] };
+  }
+}
+
+/**
  * Lưu tiến độ 1 máy ảo vào Upstash Redis Hash `render_run:{runId}` field `vm_{vmIndex}`
  * kèm TTL 86400s (24 giờ) chỉ bằng 1 HTTP pipeline thuần fetch.
  */

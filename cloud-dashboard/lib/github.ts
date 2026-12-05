@@ -136,6 +136,28 @@ export interface EpisodeFileItem {
   updatedAt?: string | null;
 }
 
+export type RenderQueueItemStatus =
+  | "pending"
+  | "running"
+  | "completed"
+  | "failed";
+
+export interface RenderQueueItem {
+  id: string;
+  jsonFile: string;
+  vmCount: number;
+  quality: RenderQualityOption;
+  fps: RenderFpsOption;
+  outputName: string;
+  previewOnly?: boolean;
+  status: RenderQueueItemStatus;
+  runId?: number;
+  createdAt: string;
+  startedAt?: string;
+  completedAt?: string;
+  error?: string;
+}
+
 export interface WorkflowRunSummary {
   id: number;
   runNumber: number;
