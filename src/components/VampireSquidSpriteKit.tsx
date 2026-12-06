@@ -58,6 +58,8 @@ export interface CuteVampireSquidProps {
   curiousSparkles?: boolean;
   /** Cheerful ear-fin wave (Beat 47) */
   waveFins?: boolean;
+  /** Disable automatic blink cycle so eyes remain wide-open (e.g., Beat 8 optical color comparison) */
+  disableBlink?: boolean;
 }
 
 /** Exclusive protagonist micro-prop: mint bioluminescent pearl pin at left ear-fin base (0 blur) */
@@ -101,6 +103,7 @@ const VampireEyes: React.FC<{
   emotion?: CreatureEmotion;
   eyeColorMode?: "cyan" | "crimson";
   raisedBrow?: boolean;
+  disableBlink?: boolean;
 }> = ({
   lx,
   rx,
@@ -110,8 +113,9 @@ const VampireEyes: React.FC<{
   emotion = "happy",
   eyeColorMode = "cyan",
   raisedBrow = false,
+  disableBlink = false,
 }) => {
-  const blinking = emotion !== "scared" && isAnimalBlinking(frame, 43);
+  const blinking = !disableBlink && emotion !== "scared" && isAnimalBlinking(frame, 43);
   const irisOuter = eyeColorMode === "crimson" ? "#EF4444" : "#38BDF8";
   const irisInner = eyeColorMode === "crimson" ? "#FCA5A5" : "#7DD3FC";
   const ringCol = eyeColorMode === "crimson" ? "#991B1B" : "#0284C7";
@@ -169,6 +173,7 @@ export const CuteVampireSquid: React.FC<CuteVampireSquidProps> = ({
   eyeColorMode = "cyan",
   curiousSparkles = false,
   waveFins = false,
+  disableBlink = false,
 }) => {
   const dir = flipX ? -1 : 1;
   const breathY = computeAnimalBreathScaleY(frame, 23);
@@ -299,6 +304,7 @@ export const CuteVampireSquid: React.FC<CuteVampireSquidProps> = ({
           emotion={emotion}
           eyeColorMode={eyeColorMode}
           raisedBrow={curiousSparkles}
+          disableBlink={disableBlink}
         />
 
         {/* Gentle Smile or Empathetic Expression */}
@@ -396,7 +402,7 @@ export const CuteVampireSquid: React.FC<CuteVampireSquidProps> = ({
         ))}
 
         {/* Expressive Sapphire-Cyan Eyes Watching Marine Snow */}
-        <VampireEyes lx={-22} rx={22} ey={-14} r={13} frame={frame} emotion={emotion} eyeColorMode={eyeColorMode} />
+        <VampireEyes lx={-22} rx={22} ey={-14} r={13} frame={frame} emotion={emotion} eyeColorMode={eyeColorMode} disableBlink={disableBlink} />
         <path d="M -8,14 Q 4,22 16,14" fill="none" stroke="#FDE68A" strokeWidth={3} />
 
         {/* Exclusive Mint Bioluminescent Pearl Pin at Left Ear-Fin Base */}
@@ -478,7 +484,7 @@ export const CuteVampireSquid: React.FC<CuteVampireSquidProps> = ({
         </g>
 
         {/* Peeking Alert Sapphire Eyes Tucked Safely Inside Cloak Opening */}
-        <VampireEyes lx={-20} rx={20} ey={-2} r={11.5} frame={frame} emotion="scared" eyeColorMode={eyeColorMode} />
+        <VampireEyes lx={-20} rx={20} ey={-2} r={11.5} frame={frame} emotion="scared" eyeColorMode={eyeColorMode} disableBlink={disableBlink} />
 
         {/* Exclusive Mint Bioluminescent Pearl Pin peeking neatly on left cloak edge */}
         {accessory === "biolum_pearl_pin" && (
@@ -545,7 +551,7 @@ export const CuteVampireSquid: React.FC<CuteVampireSquidProps> = ({
           {[-50, -28, -6, 16, 36].map((cx, i) => (
             <polygon key={i} points={`${cx - 5},54 ${cx},38 ${cx + 5},54`} fill="#FDE68A" stroke={INK} strokeWidth={1.8} />
           ))}
-          <VampireEyes lx={-34} rx={12} ey={-16} r={13} frame={frame} emotion="happy" eyeColorMode={eyeColorMode} />
+          <VampireEyes lx={-34} rx={12} ey={-16} r={13} frame={frame} emotion="happy" eyeColorMode={eyeColorMode} disableBlink={disableBlink} />
           <path d="M -20,14 Q -10,22 0,14" fill="none" stroke="#FDE68A" strokeWidth={3} />
           {/* Glowing arm tips emitting neon spray */}
           <circle cx={58} cy={46} r={8} fill="#A5F3FC" stroke="#06B6D4" strokeWidth={2.5} />
@@ -638,7 +644,7 @@ export const CuteVampireSquid: React.FC<CuteVampireSquidProps> = ({
       </g>
 
       {/* Giant Luminous Sapphire-Cyan Eyes */}
-      <VampireEyes lx={-26} rx={26} ey={-14} r={14.5} frame={frame} emotion={emotion} eyeColorMode={eyeColorMode} />
+      <VampireEyes lx={-26} rx={26} ey={-14} r={14.5} frame={frame} emotion={emotion} eyeColorMode={eyeColorMode} disableBlink={disableBlink} />
 
       {/* Gentle Friendly Smile */}
       <path d="M -11,14 Q 0,23 11,14" fill="none" stroke="#FDE68A" strokeWidth={3.2} />

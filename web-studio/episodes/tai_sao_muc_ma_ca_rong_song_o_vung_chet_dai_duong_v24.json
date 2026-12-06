@@ -93,7 +93,7 @@
     {
       "id": "b04",
       "text": "Nhà thám hiểm Carl Chun tưởng tìm thấy quái vật hung dữ, nào ngờ tôi chỉ nhỏ bằng một quả bóng bầu dục mà thôi.",
-      "ttsText": "Nhà thám hiểm Các Chun tưởng tìm thấy quái vật hung dữ, nào ngờ tôi chỉ nhỏ bằng một quả bóng bầu dục mà thôi.",
+      "ttsText": "Nhà thám hiểm Các Chun từng tưởng tìm thấy quái vật hung dữ, nào ngờ tôi chỉ nhỏ bằng một quả bóng bầu dục mà thôi.",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "WARM_CREAM",
       "customVisual": "VAMP_NAME_MYTH",
@@ -414,8 +414,8 @@
     },
     {
       "id": "b15",
-      "text": "Vắng bóng cá mồi như vậy thì tôi ăn gì để sống? Hãy nhìn hai sợi râu mảnh dài thượt tôi vừa thả ra nhé!",
-      "ttsText": "Vắng bóng cá mồi như vậy thì tôi ăn gì để sống? Hãy nhìn hai sợi râu mảnh dài thượt tôi vừa thả ra nhé!",
+      "text": "Vắng bóng cá mồi như vậy thì tôi ăn gì để sống? Hãy nhìn hai sợi râu mảnh dài ngoằng tôi vừa thả ra nhé!",
+      "ttsText": "Vắng bóng cá mồi như vậy thì tôi ăn gì để sống? Hãy nhìn hai sợi râu mảnh dài ngoằng tôi vừa thả ra nhé!",
       "stageType": "ABYSS_OMZ_STAGE",
       "abyssEnv": "MARINE_SNOW_DRIFT",
       "abyssDetail": "VAMP_ABYSS_B15_FILAMENT_FISH",
@@ -1055,7 +1055,7 @@
     {
       "id": "b37",
       "text": "Đôi mắt kỷ lục, sống khỏe ở vùng 3% oxy, ăn tuyết biển, lộn áo quả dứa và phun chất nhầy neon phát sáng!",
-      "ttsText": "Đôi mắt kỷ lục, sống khỏe ở vùng ba phần trăm ô xy, ăn tuyết biển, lộn áo quả dứa và phun chất nhầy nê ông phát sáng!",
+      "ttsText": "Đôi mắt kỷ lục, sống khỏe ở vùng ba phần trăm ô xy, ăn tuyết biển, lộn áo quả dứa và phun chất nhầy nê ôn phát sáng!",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "SKY_BLUE",
       "customVisual": "VAMP_TEAM_7_SHOWCASE",
@@ -1085,7 +1085,7 @@
     {
       "id": "b38",
       "text": "Đứng cạnh Gấu nước, Tôm tích, Sứa bất tử, Axolotl, Thú mỏ vịt và Chuột chũi, tôi xứng đáng một ghế trong đội hình phá luật!",
-      "ttsText": "Đứng cạnh Gấu nước, Tôm tích, Sứa bất tử, A Xô Lốt, Thú mỏ vịt và Chuột chũi, tôi xứng đáng một ghế trong đội hình phá luật!",
+      "ttsText": "Đứng cạnh Gấu nước, Tôm tích, con Sứa bất tử, A Xô Lốt, Thú mỏ vịt và Chuột chũi, tôi xứng đáng một ghế trong đội hình phá luật!",
       "stageType": "ABYSS_OMZ_STAGE",
       "abyssEnv": "NEON_CLOUD_ESCAPE",
       "abyssDetail": "VAMP_ABYSS_B38_TEAM7_NEON",
@@ -1113,7 +1113,7 @@
     {
       "id": "b39",
       "text": "Nếu được mượn một tuyệt kỹ từ tôi: lộn áo choàng quả dứa hay phun pháo hoa chất nhầy neon, bạn sẽ chọn chiêu nào?",
-      "ttsText": "Nếu được mượn một tuyệt kỹ từ tôi: lộn áo choàng quả dứa hay phun pháo hoa chất nhầy nê ông, bạn sẽ chọn chiêu nào?",
+      "ttsText": "Nếu được mượn một tuyệt kỹ từ tôi: lộn áo choàng quả dứa hay phun pháo hoa chất nhầy nê ôn, bạn sẽ chọn chiêu nào?",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "LAVENDER_NIGHT",
       "customVisual": "VAMP_TEAM_7_SHOWCASE",
@@ -1143,7 +1143,7 @@
     {
       "id": "b40",
       "text": "À khoan nhé! Tôi chỉ phun chất nhầy phát sáng để dọa địch thôi, còn nhân vật Tập 8 mới đúng là \"tay chơi\" thứ thiệt!",
-      "ttsText": "À khoan nhé! Tôi chỉ phun chất nhầy phát sáng để dọa địch thôi, còn nhân vật Tập tám mới đúng là tay chơi thứ thiệt!",
+      "ttsText": "À khoan nhé! Tôi chỉ phun chất nhầy phát sáng để dọa địch thôi, còn nhân vật ở Tập tám mới đúng là tay chơi thứ thiệt!",
       "stageType": "ABYSS_OMZ_STAGE",
       "abyssEnv": "TWILIGHT_DEPTHS",
       "abyssDetail": "VAMP_ABYSS_B40_WAIT_RIVAL",
@@ -1376,8 +1376,8 @@
     },
     {
       "id": "b48",
-      "text": "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá siêu sinh vật phá luật nào cho Tập 9?",
-      "ttsText": "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá siêu sinh vật phá luật nào cho Tập chín?",
+      "text": "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá loài vật kỳ dị nào cho Tập 9?",
+      "ttsText": "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá loài vật kỳ dị nào cho Tập chín?",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "WARM_CREAM",
       "customVisual": "VAMP_OUTRO_POLL",
@@ -1407,7 +1407,7 @@
     {
       "id": "b49",
       "text": "Chọn 1 là Ếch gỗ đóng băng 65% cơ thể qua mùa đông, hay chọn 2 là Sên biển ăn cắp lục lạp để tự quang hợp?",
-      "ttsText": "Chọn một là Ếch gỗ đóng băng sáu mươi lăm phần trăm cơ thể qua mùa đông, hay chọn hai là Sên biển ăn cắp lục lạp để tự quang hợp?",
+      "ttsText": "Chọn một là Ếch gỗ đóng băng sáu mươi lăm phần trăm cơ thể qua mùa đông, hoặc chọn hai là Sên biển ăn cắp lục lạp để tự quang hợp?",
       "stageType": "CLEAN_EXPLAINER",
       "explainerPalette": "SKY_BLUE",
       "customVisual": "VAMP_OUTRO_POLL",

@@ -420,7 +420,7 @@ export const VampEyeRecordVisual: React.FC<VampVisualProps> = (props) => {
         <rect x={-320} y={-214} width={640} height={430} rx={36} fill="#0F172A" stroke="#38BDF8" strokeWidth={5.5} />
         <circle cx={0} cy={-44} r={150} fill="#071526" stroke="#38BDF8" strokeWidth={5} />
         <g clipPath="url(#clip-vamp-b08-cyan)">
-          <CuteVampireSquid x={0} y={-34} scale={1.12} frame={frame} pose="closeup_eyes" eyeColorMode="cyan" accessory="none" />
+          <CuteVampireSquid x={0} y={-34} scale={1.12} frame={frame} pose="closeup_eyes" eyeColorMode="cyan" accessory="none" disableBlink={true} />
         </g>
         <SafePill cx={0} cy={156} leadingIcon="spark" text="Ánh sáng yếu: XANH NGỌC BÍCH" fontSize={19} height={50} fill="#082F49" stroke="#38BDF8" textColor="#BAE6FD" minWidth={450} padEachSide={36} />
       </g>
@@ -441,7 +441,7 @@ export const VampEyeRecordVisual: React.FC<VampVisualProps> = (props) => {
         <rect x={-320} y={-214} width={640} height={430} rx={36} fill="#0F172A" stroke="#EF4444" strokeWidth={5.5} />
         <circle cx={0} cy={-44} r={150} fill="#2A080C" stroke="#EF4444" strokeWidth={5} />
         <g clipPath="url(#clip-vamp-b08-red)">
-          <CuteVampireSquid x={0} y={-34} scale={1.12} frame={frame} pose="closeup_eyes" eyeColorMode="crimson" accessory="none" />
+          <CuteVampireSquid x={0} y={-34} scale={1.12} frame={frame} pose="closeup_eyes" eyeColorMode="crimson" accessory="none" disableBlink={true} />
         </g>
         <SafePill cx={0} cy={156} leadingIcon="spark" text="Đèn chiếu thẳng: ĐỎ THẪM RỰC" fontSize={19} height={50} fill="#450A0A" stroke="#EF4444" textColor="#FECACA" minWidth={450} padEachSide={36} />
       </g>
@@ -1534,7 +1534,7 @@ export const VampBeetleTeaserVisual: React.FC<VampVisualProps> = (props) => {
           <rect x={-265} y={-110} width={530} height={220} rx={30} fill="#FFFFFF" stroke="#0284C7" strokeWidth={5} />
           <circle cx={-172} cy={0} r={54} fill="#082F49" stroke="#38BDF8" strokeWidth={4} />
           <text x={-172} y={10} textAnchor="middle" fill="#38BDF8" fontSize={28} fontWeight={900} fontFamily={FONT}>
-            H₁
+            HQ
           </text>
           <text x={-90} y={-14} textAnchor="start" fill="#0369A1" fontSize={28} fontWeight={900} fontFamily={FONT}>
             HYDROQUINONE
@@ -1678,6 +1678,22 @@ export const VampOutroPollVisual: React.FC<VampVisualProps> = (props) => {
 
   return (
     <g id={`vamp-visual-outro-poll-step${activeStep}`}>
+      {/* Beat 49 (step 1): Unmistakable vivid SKY_BLUE full-bleed backdrop (distinct from Beat 48 WARM_CREAM, 0 blur!) */}
+      {activeStep === 1 && (
+        <g id="vamp-b49-sky-blue-backdrop" data-palette="SKY_BLUE" stroke="none">
+          <defs>
+            <linearGradient id="vamp-b49-sky-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#BAE6FD" />
+              <stop offset="55%" stopColor="#7DD3FC" />
+              <stop offset="100%" stopColor="#38BDF8" />
+            </linearGradient>
+          </defs>
+          <rect x={0} y={0} width={1920} height={1080} fill="url(#vamp-b49-sky-grad)" />
+          <circle cx={190} cy={220} r={110} fill="#E0F2FE" opacity={0.42} />
+          <circle cx={1740} cy={240} r={130} fill="#E0F2FE" opacity={0.36} />
+          <circle cx={960} cy={175} r={85} fill="#FFFFFF" opacity={0.24} />
+        </g>
+      )}
       <BottomSubtitleContrastBand accent={activeStep === 0 ? "#D97706" : "#0284C7"} />
 
       {/* Left Candidate #1: Frozen Wood Frog (strictly clipped!) */}

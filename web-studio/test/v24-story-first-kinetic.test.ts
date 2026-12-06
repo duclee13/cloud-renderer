@@ -2649,24 +2649,95 @@ test("V24 #14: Episode 18 Vampire Squid (52 beats ANIMAL_POV, 0 timeBadge, 7-pos
           "Beat 43 renders Bombardier Beetle silhouette + r>=125 circular badge with 3 clean lines"
         );
       }
+      if (beat.id === "b44") {
+        assert.ok(
+          svg.includes(">HQ<") && !svg.includes(">H₁<"),
+          "Beat 44 HYDROQUINONE tank circle uses accurate chemical symbol HQ (never H₁)"
+        );
+      }
       if (beat.id === "b48" || beat.id === "b49") {
         assert.ok(svg.includes("ẾCH GỖ ĐÓNG BĂNG") && svg.includes("SÊN BIỂN QUANG HỢP"), `${beat.id} renders Outro Poll candidates`);
+      }
+      if (beat.id === "b49") {
+        assert.equal(beat.explainerPalette, "SKY_BLUE", "Beat 49 uses SKY_BLUE palette distinct from Beat 48 WARM_CREAM");
+        assert.ok(
+          svg.includes('data-palette="SKY_BLUE"') &&
+            svg.includes('id="vamp-b49-sky-blue-backdrop"') &&
+            svg.includes('id="vamp-subtitle-contrast-band"'),
+          "Beat 49 renders unmistakable SKY_BLUE backdrop while preserving dark bottom subtitle contrast band"
+        );
       }
     }
   }
 
-  // Verify 4 Ep18 QA fixes!
+  // Verify Beat 8 (VAMP_EYE_RECORD step 1) keeps BOTH sapphire-cyan & crimson eyes wide-open even on blink frame (64 + 43 = 107 % 110 >= 105)
+  const b08BlinkFrameSvg = renderToStaticMarkup(
+    React.createElement(
+      "svg",
+      { viewBox: "0 0 1920 1080" },
+      React.createElement(UniversalAutoStage, {
+        spec: ep.beats[7],
+        frame: 64,
+        localFrame: 64,
+        durationFrames: 180,
+        u: 0.35,
+        fps: 45,
+      })
+    )
+  );
+  const openEyesOnBlinkFrame = (b08BlinkFrameSvg.match(/id="vamp-squid-eyes"/g) || []).length;
+  assert.equal(
+    openEyesOnBlinkFrame,
+    2,
+    "Beat 8 must pass disableBlink={true} to both comparison squids so cyan & crimson eyes stay wide-open on blink frames"
+  );
+  assert.ok(
+    b08BlinkFrameSvg.includes('fill="#38BDF8"') && b08BlinkFrameSvg.includes('fill="#EF4444"'),
+    "Beat 8 shows both sapphire-cyan (#38BDF8) and deep-crimson (#EF4444) open irises on blink frames"
+  );
+
+  // Verify Ep18 Render-1 QA & Final Hotfix TTS/subtitle fixes!
+  assert.ok(ep.beats[3].ttsText.includes("Nhà thám hiểm Các Chun từng tưởng"), "Beat 4 ttsText updated with 'từng tưởng'");
+  assert.ok(
+    ep.beats[14].text.includes("dài ngoằng tôi vừa thả ra nhé!") &&
+      ep.beats[14].ttsText.includes("dài ngoằng tôi vừa thả ra nhé!"),
+    "Beat 15 text & ttsText updated to 'dài ngoằng tôi vừa thả ra nhé!'"
+  );
   assert.equal(
     ep.beats[22].text,
     "Dưới đáy biển tối om, mực đen hoàn toàn vô dụng. Tôi bắn hẳn đám mây chất nhầy phát sáng kéo dài gần 10 phút!",
     "Beat 23 tightened subtitle matches QA spec"
   );
+  assert.ok(
+    ep.beats[36].ttsText.includes("nê ôn") && !ep.beats[36].ttsText.includes("nê ông"),
+    "Beat 37 ttsText uses 'nê ôn'"
+  );
+  assert.ok(ep.beats[37].ttsText.includes("Tôm tích, con Sứa bất tử"), "Beat 38 ttsText adds 'con Sứa bất tử'");
+  assert.ok(
+    ep.beats[38].ttsText.includes("nê ôn") && !ep.beats[38].ttsText.includes("nê ông"),
+    "Beat 39 ttsText uses 'nê ôn'"
+  );
+  assert.ok(ep.beats[39].ttsText.includes("còn nhân vật ở Tập tám mới đúng"), "Beat 40 ttsText adds 'ở Tập tám'");
   assert.equal(
     ep.beats[42].text,
     "Hắn chỉ nhỏ bằng đốt ngón tay, nhưng giấu hẳn một nhà máy chế tạo chất nổ ngay trong chiếc bụng bé xíu!",
     "Beat 43 tightened subtitle matches QA spec"
   );
   assert.ok(ep.beats[43].ttsText.includes("hi đờ rô quy nôn"), "Beat 44 ttsText uses hi đờ rô quy nôn");
+  assert.equal(
+    ep.beats[47].text,
+    "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá loài vật kỳ dị nào cho Tập 9?",
+    "Beat 48 text updated to 'loài vật kỳ dị nào'"
+  );
+  assert.equal(
+    ep.beats[47].ttsText,
+    "Còn sau Bọ cánh cứng pháo thủ, bạn muốn kênh Hóa Ra Vậy khám phá loài vật kỳ dị nào cho Tập chín?",
+    "Beat 48 ttsText synced with text"
+  );
+  assert.ok(
+    ep.beats[48].ttsText.includes("hoặc chọn hai") && !ep.beats[48].ttsText.includes("hay chọn hai"),
+    "Beat 49 ttsText uses 'hoặc chọn hai'"
+  );
   assert.equal(ep.beats[50].sfxCue, "none", "Beat 51 merged like/subscribe/bell beat mutes sfxCue");
   assert.equal(
     ep.beats[51].text,
