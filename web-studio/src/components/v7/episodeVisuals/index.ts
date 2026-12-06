@@ -309,6 +309,20 @@ import {
   OctoShortLifespanVisual,
   OctoMotherSacrificeVisual,
 } from './octopusCamoVisualsV24';
+import {
+  BeetleSizeMythVisual,
+  BeetleTwoChambersVisual,
+  BeetleBoilingReactionVisual,
+  Beetle500PulsesVisual,
+  BeetleSelfProtectVisual,
+  Beetle270TurretVisual,
+  BeetleToadEscapeVisual,
+  BeetleMitBiomimicryVisual,
+  BeetleHabitatLossVisual,
+  BeetlePowerSummaryVisual,
+  BeetleSlugTeaserVisual,
+  BeetleOutroPollVisual,
+} from './beetleVisualsV24';
 
 export type EpisodeVisualProps = {
   progress: number;
@@ -606,4 +620,18 @@ export const EPISODE_VISUAL_REGISTRY: Record<string, React.FC<EpisodeVisualProps
   VAMP_TEAM_7_SHOWCASE: VampTeam7ShowcaseVisual,
   VAMP_BEETLE_TEASER: VampBeetleTeaserVisual,
   VAMP_OUTRO_POLL: VampOutroPollVisual,
+
+  // Episode 19 / Video 7 Hóa Ra Vậy V24.0 Cinematic Animal POV (12 Full-Bleed Science Visuals: Bombardier Beetle)
+  BEETLE_SIZE_MYTH: BeetleSizeMythVisual,
+  BEETLE_TWO_CHAMBERS: BeetleTwoChambersVisual,
+  BEETLE_BOILING_REACTION: BeetleBoilingReactionVisual,
+  BEETLE_500_PULSES: Beetle500PulsesVisual,
+  BEETLE_SELF_PROTECT: BeetleSelfProtectVisual,
+  BEETLE_270_TURRET: Beetle270TurretVisual,
+  BEETLE_TOAD_ESCAPE: BeetleToadEscapeVisual,
+  BEETLE_MIT_BIOMIMICRY: BeetleMitBiomimicryVisual,
+  BEETLE_HABITAT_LOSS: BeetleHabitatLossVisual,
+  BEETLE_POWER_SUMMARY: BeetlePowerSummaryVisual,
+  BEETLE_SLUG_TEASER: BeetleSlugTeaserVisual,
+  BEETLE_OUTRO_POLL: BeetleOutroPollVisual,
 };

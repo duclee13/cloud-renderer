@@ -44,6 +44,7 @@ import { DeepPelagicStage } from "../DeepPelagicStage";
 import { XochimilcoLakeStage } from "../XochimilcoLakeStage";
 import { AussieCreekStage } from "../AussieCreekStage";
 import { AbyssOmzStage } from "../AbyssOmzStage";
+import { ForestFloorStage } from "../ForestFloorStage";
 import { KineticHeadlineLayer } from "../KineticHeadlineLayer";
 import { OctopusV24ExplainerKit, isOctopusV24ExplainerMode } from "./OctopusV24ExplainerKit";
 import { FrogV24ExplainerKit, isFrogV24ExplainerMode } from "./FrogV24ExplainerKit";
@@ -2751,6 +2752,7 @@ export const UniversalAutoStage: React.FC<{
     effectiveStageType === "XOCHIMILCO_LAKE_STAGE" ||
     effectiveStageType === "AUSSIE_CREEK_STAGE" ||
     effectiveStageType === "ABYSS_OMZ_STAGE" ||
+    effectiveStageType === "FOREST_FLOOR_STAGE" ||
     effectiveStageType === "BACKYARD_BALCONY_PET" ||
     effectiveStageType === "WATER_POND_OCEAN";
 
@@ -2776,7 +2778,8 @@ export const UniversalAutoStage: React.FC<{
           spec.customVisual.startsWith("JELLY_") ||
           spec.customVisual.startsWith("AXO_") ||
           spec.customVisual.startsWith("PLATY_") ||
-          spec.customVisual.startsWith("VAMP_"))
+          spec.customVisual.startsWith("VAMP_") ||
+          spec.customVisual.startsWith("BEETLE_"))
     );
     return (
       <g id={`universal-auto-stage-${spec.id}`} data-fullscreen-visual="true">
@@ -3622,6 +3625,18 @@ export const UniversalAutoStage: React.FC<{
           <AbyssOmzStage
             env={spec.abyssEnv}
             detail={spec.abyssDetail}
+            cameraFraming={spec.cameraFraming}
+            timeOfDay={spec.timeOfDay}
+            frame={stageRenderFrame}
+            localFrame={localFrame}
+            durationFrames={durationFrames}
+            uid={spec.id}
+          />
+        )}
+        {effectiveStageType === "FOREST_FLOOR_STAGE" && (
+          <ForestFloorStage
+            env={spec.forestFloorEnv}
+            detail={spec.forestFloorDetail}
             cameraFraming={spec.cameraFraming}
             timeOfDay={spec.timeOfDay}
             frame={stageRenderFrame}

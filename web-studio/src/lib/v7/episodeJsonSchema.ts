@@ -21,6 +21,7 @@ export type AutoStageType =
   | "XOCHIMILCO_LAKE_STAGE"
   | "AUSSIE_CREEK_STAGE"
   | "ABYSS_OMZ_STAGE"
+  | "FOREST_FLOOR_STAGE"
   | "OCEAN_UNDERWATER"
   | "BACKYARD_BALCONY_PET"
   | "SCIENCE_LAB_ROOM"
@@ -686,6 +687,38 @@ export type AbyssDetailId =
   | "VAMP_ABYSS_B51_LIKE_SUB_BELL"
   | "VAMP_ABYSS_B52_NEON_OUTRO";
 
+/** V24.0 Tập 19: 6 môi trường thảm rừng ẩm & phòng lab cho FOREST_FLOOR_STAGE */
+export type ForestFloorEnvId =
+  | "SUNLIT_FOREST_FLOOR"
+  | "NIGHT_UNDERGROWTH"
+  | "PREDATOR_STANDOFF"
+  | "BLAST_SMOKE_ZONE"
+  | "TOAD_SWAMP_EDGE"
+  | "BIOMIMICRY_LAB";
+
+/** V24.0 Tập 19: 19 cảnh nhân vật CuteBombardierBeetle trên sân khấu FOREST_FLOOR_STAGE */
+export type ForestFloorDetailId =
+  | "NONE"
+  | "BEETLE_B01_GUARD_INTRO"
+  | "BEETLE_B02_TOP_DOWN_SPRINT"
+  | "BEETLE_B05_SPIDER_STANDOFF"
+  | "BEETLE_B10_CANNON_BLAST"
+  | "BEETLE_B11_WHY_NO_BURN"
+  | "BEETLE_B15_CLOSEUP_TURRET"
+  | "BEETLE_B18_TOAD_AMBUSH"
+  | "BEETLE_B22_TOAD_ESCAPE"
+  | "BEETLE_B23_MIT_BLUEPRINT"
+  | "BEETLE_B26_CROP_GUARDIAN"
+  | "BEETLE_B27_EMOTIONAL_THREAT"
+  | "BEETLE_B30_SMALL_BUT_MIGHTY"
+  | "BEETLE_B32_TEAM7_BLAST"
+  | "BEETLE_B34_WAIT_EP8"
+  | "BEETLE_B35_EMERALD_PORTAL"
+  | "BEETLE_B41_SEE_YOU_EP8"
+  | "BEETLE_B44_COMMENT_GLOW"
+  | "BEETLE_B45_LIKE_SUB_BELL"
+  | "BEETLE_B46_WARM_OUTRO";
+
 /** V23.0: Chủ đề giao diện bảng nghiên cứu cho HOST_EXPLAIN_OVERLAY (mặc định LAB_WHITEBOARD) */
 export type HostBoardTheme = "LAB_WHITEBOARD" | "NATURE_FIELD_BOARD";
 
@@ -825,6 +858,10 @@ export interface AutoEpisodeBeat {
   abyssEnv?: AbyssEnvId;
   /** V24.0 Tập 18: Chi tiết 24 cảnh trên sân khấu ABYSS_OMZ_STAGE */
   abyssDetail?: AbyssDetailId;
+  /** V24.0 Tập 19: 6 môi trường thảm rừng ẩm & phòng lab cho FOREST_FLOOR_STAGE */
+  forestFloorEnv?: ForestFloorEnvId;
+  /** V24.0 Tập 19: Chi tiết 19 cảnh trên sân khấu FOREST_FLOOR_STAGE */
+  forestFloorDetail?: ForestFloorDetailId;
   /** V24.0 Tập 14: Góc máy điện ảnh Anti-Monotony cho mỗi beat */
   cameraFraming?: CameraFramingId;
   /** V22.5: Chế độ Freeze-Frame Host giải thích (phủ màn trắng sữa 0.84 phẳng lên nền freezeStage) */
@@ -907,6 +944,7 @@ export const VALID_STAGE_TYPES: readonly AutoStageType[] = [
   "XOCHIMILCO_LAKE_STAGE",
   "AUSSIE_CREEK_STAGE",
   "ABYSS_OMZ_STAGE",
+  "FOREST_FLOOR_STAGE",
   "OCEAN_UNDERWATER",
   "BACKYARD_BALCONY_PET",
   "SCIENCE_LAB_ROOM",
@@ -2418,6 +2456,54 @@ function sanitizeAbyssDetailId(raw: unknown): AbyssDetailId | undefined {
     : undefined;
 }
 
+export const VALID_FOREST_FLOOR_ENVS: readonly ForestFloorEnvId[] = [
+  "SUNLIT_FOREST_FLOOR",
+  "NIGHT_UNDERGROWTH",
+  "PREDATOR_STANDOFF",
+  "BLAST_SMOKE_ZONE",
+  "TOAD_SWAMP_EDGE",
+  "BIOMIMICRY_LAB",
+];
+
+const VALID_FOREST_FLOOR_DETAILS: readonly ForestFloorDetailId[] = [
+  "NONE",
+  "BEETLE_B01_GUARD_INTRO",
+  "BEETLE_B02_TOP_DOWN_SPRINT",
+  "BEETLE_B05_SPIDER_STANDOFF",
+  "BEETLE_B10_CANNON_BLAST",
+  "BEETLE_B11_WHY_NO_BURN",
+  "BEETLE_B15_CLOSEUP_TURRET",
+  "BEETLE_B18_TOAD_AMBUSH",
+  "BEETLE_B22_TOAD_ESCAPE",
+  "BEETLE_B23_MIT_BLUEPRINT",
+  "BEETLE_B26_CROP_GUARDIAN",
+  "BEETLE_B27_EMOTIONAL_THREAT",
+  "BEETLE_B30_SMALL_BUT_MIGHTY",
+  "BEETLE_B32_TEAM7_BLAST",
+  "BEETLE_B34_WAIT_EP8",
+  "BEETLE_B35_EMERALD_PORTAL",
+  "BEETLE_B41_SEE_YOU_EP8",
+  "BEETLE_B44_COMMENT_GLOW",
+  "BEETLE_B45_LIKE_SUB_BELL",
+  "BEETLE_B46_WARM_OUTRO",
+];
+
+function sanitizeForestFloorEnvId(raw: unknown): ForestFloorEnvId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_FOREST_FLOOR_ENVS as readonly string[]).includes(norm)
+    ? (norm as ForestFloorEnvId)
+    : undefined;
+}
+
+function sanitizeForestFloorDetailId(raw: unknown): ForestFloorDetailId | undefined {
+  if (typeof raw !== "string") return undefined;
+  const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
+  return (VALID_FOREST_FLOOR_DETAILS as readonly string[]).includes(norm)
+    ? (norm as ForestFloorDetailId)
+    : undefined;
+}
+
 function sanitizeCameraFramingId(raw: unknown): CameraFramingId | undefined {
   if (typeof raw !== "string") return undefined;
   const norm = raw.trim().toUpperCase().replace(/[\s-]+/g, "_");
@@ -2589,6 +2675,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
     const creekDetail = sanitizeCreekDetailId(rb?.creekDetail ?? rb?.platyDetail);
     const abyssEnv = sanitizeAbyssEnvId(rb?.abyssEnv ?? rb?.env);
     const abyssDetail = sanitizeAbyssDetailId(rb?.abyssDetail ?? rb?.vampDetail);
+    const forestFloorEnv = sanitizeForestFloorEnvId(rb?.forestFloorEnv ?? rb?.env);
+    const forestFloorDetail = sanitizeForestFloorDetailId(rb?.forestFloorDetail ?? rb?.beetleDetail);
     const cameraFraming = sanitizeCameraFramingId(rb?.cameraFraming);
     const oceanBubble =
       typeof rb?.oceanBubble === "string" && rb.oceanBubble.trim()
@@ -2724,6 +2812,8 @@ export function sanitizeAndValidateEpisode(rawJson: unknown, fallbackTopic = "Ch
       ...(creekDetail && creekDetail !== "NONE" ? { creekDetail } : {}),
       ...(abyssEnv ? { abyssEnv } : {}),
       ...(abyssDetail && abyssDetail !== "NONE" ? { abyssDetail } : {}),
+      ...(forestFloorEnv ? { forestFloorEnv } : {}),
+      ...(forestFloorDetail && forestFloorDetail !== "NONE" ? { forestFloorDetail } : {}),
       ...(cameraFraming ? { cameraFraming } : {}),
       ...(oceanBubble ? { oceanBubble } : {}),
       ...(oceanSpeaker ? { oceanSpeaker } : {}),

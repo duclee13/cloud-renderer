@@ -2575,3 +2575,15 @@ export {
   type CuteVampireSquidPose,
   type VampireSquidAccessoryType,
 } from "./VampireSquidSpriteKit";
+
+export {
+  CuteBombardierBeetle as CuteBombardierBeetleHero,
+  EmeraldSeaSlugHero,
+  CuteTexasHornedLizard,
+  CuteForestToad,
+  CuteGiantSpider,
+  CuteFireAnt,
+  type CuteBombardierBeetleProps,
+  type CuteBombardierBeetlePose,
+  type BombardierBeetleAccessoryType,
+} from "./BombardierBeetleSpriteKit";

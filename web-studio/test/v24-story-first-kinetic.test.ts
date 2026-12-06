@@ -51,6 +51,10 @@ import {
   type CuteVampireSquidPose,
 } from "../src/components/AnimalSpriteKit";
 import {
+  CuteBombardierBeetle,
+  type CuteBombardierBeetlePose,
+} from "../src/components/BombardierBeetleSpriteKit";
+import {
   UniversalAutoStage,
   shouldHideTopChapterBanner,
 } from "../src/components/v7/UniversalAutoStage";
@@ -2777,4 +2781,298 @@ test("V24 #14: Episode 18 Vampire Squid (52 beats ANIMAL_POV, 0 timeBadge, 7-pos
   const registered = validatorMod.loadRegisteredCustomVisuals();
   const report = validatorMod.validateEpisodeData(rawJson, registered);
   assert.equal(report.errors.length, 0, `Ep18 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
+});
+
+test("V24 #15: Episode 19 Bombardier Beetle (46 beats ANIMAL_POV, 0 timeBadge, 7-pose CuteBombardierBeetle, 6-env ForestFloorStage + auto Top-Down, 12 Full-Bleed Science Visuals, Ep20 Slug Teaser & 0 emojis)", async () => {
+  const FORBIDDEN_EMOJIS = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
+
+  // 1. Verify all 7 CuteBombardierBeetle poses render cleanly with exclusive brass_goggles_pin & 0 forbidden SVG
+  const allPoses: CuteBombardierBeetlePose[] = [
+    "guard_stance",
+    "closeup_turret",
+    "top_down_sprint",
+    "aim_swivel",
+    "cannon_blast",
+    "toad_escape",
+    "armor_pride",
+  ];
+  for (const pose of allPoses) {
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(CuteBombardierBeetle, {
+          x: 960,
+          y: 540,
+          frame: 24,
+          pose,
+          accessory: "brass_goggles_pin",
+        })
+      )
+    );
+    assert.ok(svg.includes(`data-pose="${pose}"`), `CuteBombardierBeetle renders pose=${pose}`);
+    assert.ok(
+      svg.includes('id="animal-accessory-brass_goggles_pin"'),
+      `CuteBombardierBeetle renders exclusive brass_goggles_pin on pose=${pose}`
+    );
+    assert.ok(svg.includes('stroke="#0F172A"'), "CuteBombardierBeetle uses #0F172A outline");
+    assert.ok(svg.includes('stroke-width="3.5"'), "CuteBombardierBeetle uses strokeWidth=3.5");
+    assertZeroForbiddenSvg(svg, `CuteBombardierBeetle(${pose})`);
+    assert.ok(!FORBIDDEN_EMOJIS.test(svg), `CuteBombardierBeetle(${pose}) must contain 0 emojis`);
+  }
+
+  // 2. Verify disableBlink keeps eyes open even on exact blink frame (70 + 37 = 107 % 110 >= 105)
+  const blinkOnSvg = renderToStaticMarkup(
+    React.createElement(
+      "svg",
+      { viewBox: "0 0 1920 1080" },
+      React.createElement(CuteBombardierBeetle, {
+        x: 960,
+        y: 540,
+        frame: 70,
+        pose: "guard_stance",
+        disableBlink: false,
+      })
+    )
+  );
+  const blinkOffSvg = renderToStaticMarkup(
+    React.createElement(
+      "svg",
+      { viewBox: "0 0 1920 1080" },
+      React.createElement(CuteBombardierBeetle, {
+        x: 960,
+        y: 540,
+        frame: 70,
+        pose: "guard_stance",
+        disableBlink: true,
+      })
+    )
+  );
+  assert.ok(!blinkOnSvg.includes('id="beetle-eyes"'), "Control check: frame=70 blinks when disableBlink=false");
+  assert.ok(blinkOffSvg.includes('id="beetle-eyes"'), "disableBlink=true keeps beetle eyes wide-open on blink frames");
+
+  // 3. Load & verify synced Episode 19 JSON (studio + root copies)
+  const epStudioPath = path.resolve(
+    __dirname,
+    "../episodes/tai_sao_bo_canh_cung_phao_thu_ban_dung_dich_soi_100_do_v24.json"
+  );
+  const epRootPath = path.resolve(
+    __dirname,
+    "../../tai_sao_bo_canh_cung_phao_thu_ban_dung_dich_soi_100_do_v24.json"
+  );
+  assert.ok(fs.existsSync(epStudioPath), "Missing web-studio/episodes/tai_sao_bo_canh_cung_phao_thu_ban_dung_dich_soi_100_do_v24.json");
+  assert.ok(fs.existsSync(epRootPath), "Missing synced root tai_sao_bo_canh_cung_phao_thu_ban_dung_dich_soi_100_do_v24.json");
+
+  const rawText = fs.readFileSync(epStudioPath, "utf8");
+  const rootText = fs.readFileSync(epRootPath, "utf8");
+  assert.equal(rawText, rootText, "Root copy and web-studio copy of Ep19 V24 JSON must stay synced");
+  assert.ok(!rawText.includes('"timeBadge"'), "Ep19 JSON must completely omit timeBadge on all 46 beats");
+
+  const rawJson = JSON.parse(rawText);
+  const ep = sanitizeAndValidateEpisode(rawJson);
+
+  assert.equal(ep.storyMode, "ANIMAL_POV");
+  assert.equal(ep.bgmEnabled, true);
+  assert.equal(ep.sfxEnabled, true);
+  assert.equal(ep.beats.length, 46, "Ep19 must have exactly 46 beats");
+
+  const expectedBeetleVisuals = new Set([
+    "BEETLE_SIZE_MYTH",
+    "BEETLE_TWO_CHAMBERS",
+    "BEETLE_BOILING_REACTION",
+    "BEETLE_500_PULSES",
+    "BEETLE_SELF_PROTECT",
+    "BEETLE_270_TURRET",
+    "BEETLE_TOAD_ESCAPE",
+    "BEETLE_MIT_BIOMIMICRY",
+    "BEETLE_HABITAT_LOSS",
+    "BEETLE_POWER_SUMMARY",
+    "BEETLE_SLUG_TEASER",
+    "BEETLE_OUTRO_POLL",
+  ]);
+  const seenVisuals = new Set<string>();
+  const seenEnvs = new Set<string>();
+  const seenPoses = new Set<string>();
+  let forestStageCount = 0;
+  let fullBleedVisualCount = 0;
+  let prevBeatPose: string | null = null;
+  let prevExplainerPalette: string | null = null;
+
+  for (const beat of ep.beats) {
+    assert.notEqual(beat.stageType, "HOST_EXPLAIN_OVERLAY", `${beat.id} must not use HOST_EXPLAIN_OVERLAY`);
+    assert.equal(beat.chapterBanner, undefined, `${beat.id} must hide HỒI X banner`);
+    assert.equal(beat.timeBadge, undefined, `${beat.id} must NOT define timeBadge`);
+    assert.ok(beat.kineticHeadline && beat.kineticHeadline.text.length > 0, `${beat.id} specifies kineticHeadline`);
+    assert.ok(beat.cameraFraming, `${beat.id} specifies cameraFraming`);
+    assert.ok(
+      !/[0-9fjwzFJWZ—–]/.test(beat.ttsText),
+      `${beat.id} ttsText must be pure Vietnamese without digits, f/j/w/z, or em-dash: ${beat.ttsText}`
+    );
+    assert.equal(beat.transitionIn, "CUT", `${beat.id} uses 0-frame CUT`);
+    assert.equal(beat.transitionFrames, 0, `${beat.id} transitionFrames === 0`);
+
+    const svg = renderToStaticMarkup(
+      React.createElement(
+        "svg",
+        { viewBox: "0 0 1920 1080" },
+        React.createElement(UniversalAutoStage, {
+          spec: beat,
+          frame: 70,
+          localFrame: 30,
+          durationFrames: 180,
+          u: 0.25,
+          fps: 45,
+        })
+      )
+    );
+    assert.ok(svg.includes('id="layer-kinetic-headline"'), `${beat.id} renders KineticHeadlineLayer`);
+    assert.ok(!svg.includes('id="layer-v24-time-badge"'), `${beat.id} must NEVER render top-left timeBadge pill`);
+    assertZeroForbiddenSvg(svg, `Ep19 ${beat.id}`);
+    assert.ok(!FORBIDDEN_EMOJIS.test(svg), `Ep19 ${beat.id} rendered SVG must contain 0 forbidden emojis`);
+
+    if (beat.stageType === "FOREST_FLOOR_STAGE") {
+      prevExplainerPalette = null;
+      forestStageCount++;
+      assert.ok(beat.forestFloorEnv, `${beat.id} specifies forestFloorEnv`);
+      seenEnvs.add(beat.forestFloorEnv!);
+      assert.ok(svg.includes('id="stage-forest-floor"'), `${beat.id} renders ForestFloorStage`);
+      assert.ok(svg.includes(`data-camera-framing="${beat.cameraFraming}"`), `${beat.id} wires cameraFraming into ForestFloorStage`);
+
+      const poseMatch = svg.match(/id="animal-cute-bombardier-beetle-([a-z_]+)"/);
+      assert.ok(poseMatch, `${beat.id} renders CuteBombardierBeetle pose`);
+      const poseName = poseMatch![1];
+      seenPoses.add(poseName);
+      if (prevBeatPose !== null) {
+        assert.notEqual(
+          poseName,
+          prevBeatPose,
+          `${beat.id} must not repeat same CuteBombardierBeetle pose "${poseName}" on adjacent character beat`
+        );
+      }
+      prevBeatPose = poseName;
+
+      // Protagonist micro-prop strictly 1 per character scene
+      const gogglesCount = (svg.match(/id="animal-accessory-brass_goggles_pin"/g) || []).length;
+      assert.equal(gogglesCount, 1, `${beat.id} protagonist must wear exactly 1 brass_goggles_pin`);
+
+      // Mandatory Top-Down background sync on ALL top_down_sprint beats (b02, b26, b45)
+      if (poseName === "top_down_sprint") {
+        assert.ok(
+          svg.includes('data-forest-view="top-down"') &&
+            svg.includes(`id="forest-floor-static-${beat.forestFloorEnv}-TOP_DOWN"`),
+          `${beat.id} uses top_down_sprint so FOREST_FLOOR_STAGE MUST render synchronized overhead top-down backdrop`
+        );
+      }
+    } else {
+      prevBeatPose = null;
+      fullBleedVisualCount++;
+      assert.equal(beat.stageType, "CLEAN_EXPLAINER", `${beat.id} uses CLEAN_EXPLAINER`);
+      assert.ok(beat.explainerPalette, `${beat.id} specifies explainerPalette`);
+      if (prevExplainerPalette !== null) {
+        assert.notEqual(
+          beat.explainerPalette,
+          prevExplainerPalette,
+          `${beat.id} must alternate explainerPalette with adjacent CLEAN_EXPLAINER beat (both ${beat.explainerPalette})`
+        );
+      }
+      prevExplainerPalette = beat.explainerPalette!;
+
+      assert.ok(beat.customVisual && expectedBeetleVisuals.has(beat.customVisual), `${beat.id} uses registered BEETLE_* visual`);
+      assert.ok(beat.customVisual! in EPISODE_VISUAL_REGISTRY, `${beat.id} visual registered in EPISODE_VISUAL_REGISTRY`);
+      seenVisuals.add(beat.customVisual!);
+      assert.ok(svg.includes('id="stage-clean-explainer"'), `${beat.id} mounts CleanExplainerStage underlay`);
+      assert.ok(svg.includes('data-hide-horizon="true"'), `${beat.id} hides y=790 horizon line on BEETLE_* visual`);
+      assert.ok(!svg.includes('y1="790"'), `${beat.id} must not render horizontal line at y=790`);
+      assert.ok(svg.includes('id="beetle-subtitle-contrast-band"'), `${beat.id} renders dark bottom contrast band for white subtitles`);
+
+      // Diagrams & comparison cards strictly accessory="none"
+      const gogglesCount = (svg.match(/id="animal-accessory-brass_goggles_pin"/g) || []).length;
+      assert.equal(gogglesCount, 0, `${beat.id} science diagram must use accessory='none'`);
+
+      if (beat.id === "b06" || beat.id === "b07") {
+        assert.ok(
+          svg.includes(">HQ<") && svg.includes(">H₂O₂<") && !svg.includes(">H₁<"),
+          `${beat.id} uses accurate chemical symbols HQ and H₂O₂ (never H₁)`
+        );
+      }
+      if (beat.id === "b33") {
+        assert.ok(
+          svg.includes('id="clip-beetle-b33-left"') &&
+            svg.includes('id="clip-beetle-b33-right"') &&
+            svg.includes('id="v24-beetle-b33-hoac-badge"') &&
+            svg.includes(">HOẶC<") &&
+            !svg.includes(">OR<") &&
+            svg.includes('data-leading-icon="bolt"') &&
+            svg.includes('data-leading-icon="flame"'),
+          "Beat 33 clips both split frames, shows Vietnamese HOẶC, and syncs leading icons"
+        );
+      }
+      if (beat.id === "b36") {
+        assert.ok(
+          svg.includes('id="beetle-b36-journey-arrow"') && svg.includes("<polygon"),
+          "Beat 36 renders visible journey arrowhead from Humid Forest to North American Marsh"
+        );
+      }
+      if (beat.id === "b37") {
+        assert.ok(
+          svg.includes('id="v24-emerald-slug-silhouette-teaser"') &&
+            svg.includes('id="v24-beetle-b37-ep20-badge"') &&
+            svg.includes(">TẬP SAU<") &&
+            svg.includes(">SÊN BIỂN<") &&
+            svg.includes(">QUANG HỢP<"),
+          "Beat 37 renders Emerald Sea Slug silhouette + r>=125 circular badge with 3 clean lines"
+        );
+      }
+      if (beat.id === "b42" || beat.id === "b43") {
+        assert.ok(
+          svg.includes("ẾCH GỖ ĐÓNG BĂNG") && svg.includes("THẰN LẰN SỪNG TEXAS"),
+          `${beat.id} renders Outro Poll candidates`
+        );
+      }
+      if (beat.id === "b43") {
+        assert.equal(beat.explainerPalette, "SKY_BLUE", "Beat 43 uses SKY_BLUE distinct from Beat 42 WARM_CREAM");
+        assert.ok(
+          svg.includes('data-palette="SKY_BLUE"') &&
+            svg.includes('id="beetle-b43-sky-blue-backdrop"') &&
+            svg.includes('id="beetle-subtitle-contrast-band"'),
+          "Beat 43 renders unmistakable SKY_BLUE backdrop with dark bottom subtitle band"
+        );
+      }
+    }
+  }
+
+  assert.equal(forestStageCount, 19, "Ep19 must have 19 FOREST_FLOOR_STAGE beats");
+  assert.equal(fullBleedVisualCount, 27, "Ep19 must have 27 full-bleed BEETLE_* science visual beats");
+  assert.equal(seenVisuals.size, 12, "All 12 BEETLE_* full-bleed science visuals are covered");
+  assert.equal(seenEnvs.size, 6, "All 6 ForestFloorStage environments are covered");
+  assert.equal(seenPoses.size, 7, "All 7 distinct CuteBombardierBeetle poses are covered");
+
+  // 4. Verify 0 pop/headline_pop on ALL EMOTIONAL beats (Beat 27 & 28) & muted Beat 45
+  for (const emoIdx of [26, 27]) {
+    assert.equal(ep.beats[emoIdx].bgmMood, "EMOTIONAL", `Beat ${emoIdx + 1} must use EMOTIONAL mood`);
+    assert.equal(ep.beats[emoIdx].sfxCue, "none", `Beat ${emoIdx + 1} must set sfxCue="none"`);
+  }
+  assert.equal(ep.beats[44].sfxCue, "none", "Beat 45 merged like/subscribe/bell beat mutes sfxCue");
+
+  const timeline = ep.beats.map((b, idx) => ({
+    id: b.id,
+    startFrame: idx * 180,
+    durationFrames: 180,
+    stageType: b.stageType,
+    autoStageSpec: b,
+  }));
+  const sfxPlan = resolveAutoSfxPlan(timeline, 45, true, ep.storyMode);
+  for (const ev of sfxPlan) {
+    const beat = ep.beats[ev.beatIndex];
+    if (beat.bgmMood === "EMOTIONAL" || beat.bgmMood === "SILENT") {
+      assert.notEqual(ev.cueId, "pop", `${beat.id} (${beat.bgmMood}) must NEVER play pop`);
+      assert.notEqual(ev.cueId, "headline_pop", `${beat.id} (${beat.bgmMood}) must NEVER play headline_pop`);
+    }
+  }
+
+  // 5. Run validate_episode.mjs programmatic validation -> must achieve 0 critical errors!
+  const validatorMod = await import("../scripts/validate_episode.mjs");
+  const registered = validatorMod.loadRegisteredCustomVisuals();
+  const report = validatorMod.validateEpisodeData(rawJson, registered);
+  assert.equal(report.errors.length, 0, `Ep19 validate_episode.mjs must report 0 errors: ${JSON.stringify(report.errors)}`);
 });
